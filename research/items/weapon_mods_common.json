@@ -1,0 +1,1311 @@
+{
+ "DA_WeaponMod_AcceleratingShot": {
+  "summary": "Shots deal more damage but leave the gun very slowly, then speed up.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nEvery shot starts at only **5% of its normal speed** and then accelerates (acceleration +5), up to 100,000 units/s (1 km/s) unless the projectile has its own top speed. To make up for the slow start, shot lifetime is **x6** if the projectile normally lives 0.5 s or less, otherwise **x2**.",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Start speed",
+    "x0.05"
+   ],
+   [
+    "Acceleration",
+    "+5"
+   ],
+   [
+    "Max speed",
+    "100,000 units/s (1 km/s) unless the projectile has its own"
+   ],
+   [
+    "Lifetime",
+    "x6 (base lifetime 0.5 s or less) or x2"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; speed and lifetime changes are the same at every level.",
+   "The x0.05 is applied before the other speed mods, so [Fast Shot](Fast_Shot.md) (+0.25 per level) and [Big Shot](Big_Shot.md) (-0.4) are added to 0.05, not to 1. With Big Shot the start speed is floored at 1%; even level 1 Fast Shot makes the start 6x faster.",
+   "Shots get back to normal speed after about 0.6 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Accelerating (type 4): SpeedMultiplier x0.05, AccelerationBonus +5, LifetimeMultiplier +5 if DA lifetime <= 0.5 else +1",
+   "0x140c7a460: movement init, max speed 100000 when acceleration > 0 and DA MaxSpeed = 0",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff",
+   "0x140c7981d: projectile movement acceleration (probably velocity x (1 + accel x dt) per frame), not fully traced"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ZigZagShot": {
+  "summary": "Shots deal more damage but fly in a zig-zag path.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also get **+2 ZigZag pattern strength**, so they fly in a zig-zag path. Player weapons normally have no pattern.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "ZigZag pattern strength",
+    "+2 (same at every level)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; the movement pattern is the same at every level.",
+   "Pattern mods stack: each adds its own pattern to the same shot ([Spiral Shot](Spiral_Shot.md), [Snake Shot](Snake_Shot.md), [Chaotic Shot](Chaotic_Shot.md))."
+  ],
+  "notes": [
+   "How far a strength of 2 makes the shot swerve was not traced (projectile movement code)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: ZigZagScale on the projectile movement component (PMC+0x10C) += 2",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SpiralShot": {
+  "summary": "Shots deal more damage but fly in a spiral (corkscrew) path.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also get **+2 Spiral pattern strength**, so they fly in a spiral (corkscrew) path. Player weapons normally have no pattern.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Spiral pattern strength",
+    "+2 (same at every level)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; the movement pattern is the same at every level.",
+   "Pattern mods stack: each adds its own pattern to the same shot ([Zig Zag Shot](Zig_Zag_Shot.md), [Snake Shot](Snake_Shot.md), [Chaotic Shot](Chaotic_Shot.md))."
+  ],
+  "notes": [
+   "How far a strength of 2 makes the shot swerve was not traced (projectile movement code)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: SpiralScale on the projectile movement component (PMC+0x110) += 2",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SnakeShot": {
+  "summary": "Shots deal more damage but fly in a snake-like (wavy) path.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also get **+2 Snake pattern strength**, so they fly in a snake-like (wavy) path. Player weapons normally have no pattern.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Snake pattern strength",
+    "+2 (same at every level)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; the movement pattern is the same at every level.",
+   "Pattern mods stack: each adds its own pattern to the same shot ([Zig Zag Shot](Zig_Zag_Shot.md), [Spiral Shot](Spiral_Shot.md), [Chaotic Shot](Chaotic_Shot.md))."
+  ],
+  "notes": [
+   "How far a strength of 2 makes the shot swerve was not traced (projectile movement code)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: SnakeScale on the projectile movement component (PMC+0x114) += 2",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ChaoticShot": {
+  "summary": "Shots deal more damage but fly in a random, chaotic path.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also get **+2 Chaotic pattern strength**, so they fly in a random, chaotic path. Player weapons normally have no pattern.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Chaotic pattern strength",
+    "+2 (same at every level)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; the movement pattern is the same at every level.",
+   "Pattern mods stack: each adds its own pattern to the same shot ([Zig Zag Shot](Zig_Zag_Shot.md), [Spiral Shot](Spiral_Shot.md), [Snake Shot](Snake_Shot.md)).",
+   "The [Shrapnel Shotgun](Shrapnel_Shotgun.md) starts with this mod at level 1."
+  ],
+  "notes": [
+   "How far a strength of 2 makes the shot swerve was not traced (projectile movement code)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: ChaoticScale on the projectile movement component (PMC+0x118) += 2",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_BoomerangShot": {
+  "summary": "Shots deal more damage and fly back toward where they were fired.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also get **+1 boomerang strength**: after a short time they turn around and fly back toward the point where they were fired. Every shot lives at least **2.5 s** so it has time to come back.",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Boomerang strength",
+    "+1 (same at every level)"
+   ],
+   [
+    "Minimum lifetime",
+    "2.5 s"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Boomerang (type 9): lifetime = max(lifetime, 2.5); BoomerangScale (PMC+0x11C) += 1",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_BouncingShot": {
+  "summary": "Shots bounce off walls and floors and hit harder after each bounce.",
+  "effect": "Each level gives your shots **+1 bounce**: a shot that hits a wall or the floor bounces instead of stopping. Shot lifetime is **x1.5**.\n\nFor each of its first bounces (as many as your level) the shot gains **+150% x level of its base damage**. Example: at level 2 each of the first 2 bounces adds +300% of base damage, so after 2 bounces the shot deals its normal damage + 600% of base.\n\nHitting an enemy still ends the shot (unless it can pierce).",
+  "stats": [
+   [
+    "Extra bounces",
+    "+1 per level"
+   ],
+   [
+    "Damage per bounce",
+    "+150% x level of base damage, for the first (level) bounces"
+   ],
+   [
+    "Lifetime",
+    "x1.5"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x the per-bounce bonus (150% x level).",
+  "secondary_l1": "1.5x your weapon's base damage",
+  "details": [
+   "The per-bounce bonus is a share of the projectile's base damage, not of your boosted damage, and it is not part of the shared \"+% damage\" total.",
+   "Shots bounce off walls and floors, not off enemies.",
+   "The bonus is also added to the shot's touch (proximity) damage, if the projectile has any."
+  ],
+  "interactions": [
+   "[Heavy Shot](Heavy_Shot.md) only appears in loot once you own a Bounce-tagged item such as this one.",
+   "The Bouncing [enhancement](Enhancements.md) on extra projectiles is a separate effect."
+  ],
+  "notes": [
+   "Exactly which bounces get the bonus depends on whether the bounce counter is read before or after the bounce."
+  ],
+  "code": [
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Bouncing (type 3): LifetimeMultiplier += 0.5; NumBounces += level",
+   "0x140d4d037 (in OnHit 0x140d4c090): if bounce count < level: damage += buff x DA.ExplosionDamage (buff = 1.5 x level); proximity damage likewise"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_BigShot": {
+  "summary": "Bigger shots that deal more damage but fly 40% slower.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots are also **bigger** (larger hitbox and model), so they are easier to land, and they fly **40% slower** (flat, same at every level).\n\nThe size bonus has diminishing returns: +50% at level 1, +97% at level 2, +141% at level 3, +222% at level 5, +384% at level 10, never more than +833%. The in-game text says the size grows by the same % as the damage; that is only true at level 1.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Size",
+    "+50% / +97% / +141% / +183% / +222% (levels 1-5), max +833%"
+   ],
+   [
+    "Speed",
+    "-40% (flat)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Size bonus = 8.33 x (1 - 0.94^level).",
+   "Size changes the shot's hitbox and look, not its explosion radius (so it does not enlarge [Splash Damage](Splash_Damage.md) either).",
+   "The -40% is added to the other speed mods: with [Fast Shot](Fast_Shot.md) level 2 the speed is 1 + 0.5 - 0.4 = 110%. With [Accelerating Shot](Accelerating_Shot.md) the start speed is 0.05 - 0.4, floored at 1%."
+  ],
+  "notes": [
+   "Text says shots are +50% per level larger; the code uses the diminishing curve above."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Big Shot (type 27): SizeMultiplier += (buff/L) x 16.6667 x (1 - 0.94^L); SpeedMultiplier -= 0.4",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff",
+   "0x140d4acb0 (projectile init 0x140d49520): explosion radius x RadiusMultiplier only; SizeMultiplier scales the collision radius and mesh"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_HeavyShot": {
+  "summary": "Shots deal more damage but drop with gravity.",
+  "effect": "Each level adds **+50% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nShots also become **heavy**: they get +2 gravity (player bullets normally fly straight), so they curve down over distance. Each level also makes the shot's gravity **15% stronger**.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Gravity",
+    "+2 gravity scale, x(1 + 0.15 per level)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Only appears in loot once you own a Bounce-tagged item such as [Bouncing Shot](Bouncing_Shot.md).",
+   "The gravity multiplier is shared with [Fast Shot](Fast_Shot.md), which adds +25% per level to it, so Fast Shot makes heavy shots drop faster, not slower."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Heavy Shot (type 31): GravityScale (PMC+0x130) += 2; GravityMultiplier += Debuff (0.15 x L)",
+   "0x140d4add3: GravityScale x= max(GravityMultiplier, 0)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_GlueShot": {
+  "summary": "Shots stick to enemies and explode a moment later for extra damage.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nA shot that hits an enemy **sticks** to it and **explodes 0.5 s later** instead of dealing its damage at once. The explosion radius is at least **1.5 m (150 units)** and at least 1.25x the shot's own collision radius (so [Big Shot](Big_Shot.md) makes it bigger); enemies standing close by can be hit too.",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Delay",
+    "0.5 s after sticking"
+   ],
+   [
+    "Explosion radius",
+    "at least 1.5 m (150 units) and 1.25x the shot's collision radius"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "A shot that can still pierce ([Piercing Shot](Piercing_Shot.md)) pierces normally and only sticks to the last enemy it can hit.",
+   "The delayed explosion can still trigger [Double Tap](Double_Tap.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Glue Shot (type 26): bGlueToHitCharacters = true",
+   "0x140d4cbd3 (OnHit): stick, lifetime = 0.5 s, radius = max(radius, 150, 1.25 x [projectile+0x220]+0x468 = ProjectileCollision (USphereComponent) SphereRadius), explode via timer 0x140d4bf50",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_TimeShot": {
+  "summary": "Shots deal more damage, but most of it is dealt over time.",
+  "effect": "Each level adds **+100% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nYour shots are tagged as **damage over time (DOT)**. When one hits, only **5%** of its damage lands at once; the other **95%** goes into the enemy's DOT pool. Every 0.15 s the pool deals **7.5% of what is left** (at least 1). About 40% of the pool is dealt in the first second, half after about 1.3 s and 90% after about 4.4 s.\n\n[Time Ring](Time_Ring.md) multiplies the part that goes into the pool by 2.5.",
+  "stats": [
+   [
+    "Damage",
+    "+100% per level"
+   ],
+   [
+    "Dealt at once",
+    "5%"
+   ],
+   [
+    "Into the DOT pool",
+    "95% (x2.5 with Time Ring)"
+   ],
+   [
+    "Pool payout",
+    "7.5% of what is left (min 1) every 0.15 s"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "1x your weapon's base damage",
+  "details": [
+   "For the pooled 95%, your global damage bonuses are applied to each pool tick when it lands, not when the shot hits. Pool ticks are DOT-type damage: they crit at only 15% of your normal chance (see [Critical Hits](Critical_Hits.md)).",
+   "The pool is shared with every other DOT source on that enemy ([Time Bolt](Time_Bolt.md), [Time Claws](Time_Claws.md), [Time Explosion](Time_Explosion.md)). See [Status Effects](Status_Effects.md#damage-over-time-pool).",
+   "If the enemy dies before the pool is empty, the rest is lost."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Time Shot (type 22): adds damage tag DOT (2) to the shot",
+   "0x140c99fd0 (ACrabC take damage): hit with DOT tag -> 95% into the pool ACrabC+0x68C (x Time Ring GetBuff 2.5), 5% dealt now",
+   "0x140c9c320: status tick every 0.15 s; DOT pool (ACrabC+0x68C) deals max(0.075 x pool, 1) as DOT damage (type 6)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SteadyShot": {
+  "summary": "Shots deal more damage while you are aiming.",
+  "effect": "Each level adds **+75% damage** to shots fired **while aiming** (holding the aim button), checked when each shot is fired. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).",
+  "stats": [
+   [
+    "Damage while aiming",
+    "+75% per level"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Each shot gets either this bonus (aiming) or [Trick Shot](Trick_Shot.md)'s (hip fire), never both. Owning both gives a bonus in both stances."
+  ],
+  "interactions": [
+   "[Full Focus](Full_Focus.md) also rewards aiming (critical hit chance)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): SteadyShot (16) if the pawn's aiming flag (ACrabC+0x9F4, 0x140cf63a0) is set, else TrickShot (18)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_TrickShot": {
+  "summary": "Shots deal more damage when you fire without aiming (hip fire).",
+  "effect": "Each level adds **+50% damage** to shots fired **while not aiming** (hip fire), checked when each shot is fired. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).",
+  "stats": [
+   [
+    "Damage while not aiming",
+    "+50% per level"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.5x your weapon's base damage",
+  "details": [
+   "Each shot gets either this bonus (hip fire) or [Steady Shot](Steady_Shot.md)'s (aiming), never both. Owning both gives a bonus in both stances."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): TrickShot (18) when the aiming flag is not set",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_AerialShot": {
+  "summary": "Shots deal more damage while you are in the air.",
+  "effect": "Each level adds **+75% damage** to shots fired **while you are airborne** (any time your feet are off the ground: jumping, falling, dashing in the air), checked when each shot is fired. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).",
+  "stats": [
+   [
+    "Damage while airborne",
+    "+75% per level"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): AerialShot (19) added if the pawn's movement component reports falling (0x140c98a90)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them"
+  ],
+  "confidence": "code",
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content)."
+  ]
+ },
+ "DA_WeaponMod_Uppercut": {
+  "summary": "Every fifth shot deals a lot more damage.",
+  "effect": "Each level adds **+250% damage** to every fifth shot. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nYour weapon counts every shot it fires; a shot gets the bonus when the count is a multiple of 5. The count goes up right after each shot, so the boosted shots are the **1st, 6th, 11th, 16th...** shot of that weapon.",
+  "stats": [
+   [
+    "Damage on every 5th shot",
+    "+250% per level"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "2.5x your weapon's base damage",
+  "details": [
+   "A shot is one trigger pull (or one burst shot); all bullets of a shotgun blast share the bonus.",
+   "The counter is never reset by stopping fire or reloading; it probably only restarts when a new weapon is created (for example on a new island)."
+  ],
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content)."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): Uppercut (30) added if weapon TimesFired (0x340) % 5 == 0",
+   "0x140d4f821: TimesFired++ after the shot's projectiles are spawned",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_WindUp": {
+  "summary": "Shots deal more damage the longer you keep firing.",
+  "effect": "Each shot fired since you started holding the trigger adds **+5% damage** to your next shots, counting up to **40 shots per level** (so the bonus caps at +200% at level 1, +400% at level 2...). It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nThe counter resets to 0 when you stop firing (also when the magazine runs empty and you reload).",
+  "stats": [
+   [
+    "Damage per shot in a row",
+    "+5%"
+   ],
+   [
+    "Max shots counted",
+    "40 per level (max +200% per level)"
+   ]
+  ],
+  "details": [
+   "The first shot after you start firing gets +0%; the counter goes up right after each shot.",
+   "The counter is shared with [Escalating Shot](Escalating_Shot.md), so the two ramp up together."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md) and [Efficient Shot](Efficient_Shot.md) let you keep firing longer before the counter resets."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): WindUp: min(round(buff), weapon counter 0x2FC) x 0.05",
+   "0x140d53580: counter 0x2FC++ after each shot",
+   "0x140d52ee0: StopFire resets 0x2FC to 0"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_StreakShot": {
+  "summary": "Shots deal more damage for each shot in a row that hits.",
+  "effect": "Each hit in a row adds **+5% damage per level** to your next shots, counting up to **100 hits in a row** (max +500% per level). It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nWhen one of your bullets explodes and damages at least one target, the streak goes up by 1. When one explodes and damages nothing (for example it hits a wall or the floor), the streak resets to 0.",
+  "stats": [
+   [
+    "Damage per hit in a row",
+    "+5% per level"
+   ],
+   [
+    "Max streak",
+    "100"
+   ]
+  ],
+  "details": [
+   "Each bullet counts on its own: a shotgun blast where some pellets hit and some hit the floor can add and reset in the same shot.",
+   "Only your normal bullets count. Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) and copies from [Split Shot](Split_Shot.md) / [Scatter Shot](Scatter_Shot.md) do not change the streak.",
+   "Probably only a bullet's first hit counts, not later hits after piercing.",
+   "The streak is kept on the weapon and also reset by some game events (probably at the start of an island)."
+  ],
+  "notes": [
+   "Bullets that time out in the air without exploding probably do not reset the streak. Not tested in game."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): StreakShot: min(streak, 100) x buff",
+   "0x140d46430: streak (weapon+0x350) = streak + 1 if the explosion damaged something, else 0 (main shots only, first impact)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_MagShot": {
+  "summary": "Shots deal more damage the fuller your magazine is.",
+  "effect": "Each bullet in your magazine when you fire adds **+3% damage** to that shot, counting up to **100 bullets per level** (max +300% per level). It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nThe bullet being fired still counts. So a full 30-round magazine gives +90% on the first shot and +3% on the last.",
+  "stats": [
+   [
+    "Damage per bullet in the magazine",
+    "+3%"
+   ],
+   [
+    "Max bullets counted",
+    "100 per level (max +300% per level)"
+   ]
+  ],
+  "details": [
+   "Levels only raise the cap, not the +3% per bullet: with a magazine under 100 bullets, more levels do nothing. Very large magazines (e.g. the [Minigun](Minigun.md), 200) benefit from level 2+."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md) and [Ammo Cache](Ammo_Cache.md) raise the bullet count and so the bonus; [High Caliber](High_Caliber.md) lowers it.",
+   "[Efficient Shot](Efficient_Shot.md) refunds bullets and keeps the magazine fuller."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring): MagShot: min(round(buff), ammo in magazine (weapon+0x2F8)) x 0.03",
+   "0x140d53580: ammo is decreased after the projectiles are spawned"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_HeavyHitter": {
+  "summary": "Shots deal much more damage but your fire rate is lower.",
+  "effect": "Each level adds **+150% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nEach level also takes **-20% fire rate** (linear). It is subtracted from your total fire-rate bonus (together with [Rapid Fire](Rapid_Fire.md) and others); the total can never drop below 5% of the weapon's base fire rate.",
+  "stats": [
+   [
+    "Damage",
+    "+150% per level"
+   ],
+   [
+    "Fire rate",
+    "-20% per level (added to other fire-rate bonuses; total min 5%)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "1.5x your weapon's base damage",
+  "details": [
+   "At level 5 the penalty is -100%, so without other fire-rate bonuses the weapon fires at the 5% floor."
+  ],
+  "interactions": [
+   "[Rapid Fire](Rapid_Fire.md) (+12% per level) cancels part of the penalty; [Escalating Shot](Escalating_Shot.md) multiplies the whole total by 0.66."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d4eb00: fire-rate multiplier = 1 - HeavyHitter.debuff + RapidFire + ...; floor 0.05",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_HighCaliber": {
+  "summary": "Shots deal more damage but your magazine is smaller.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nYour magazine shrinks with diminishing returns (each level takes 25% of what is left): -25% at level 1, -44% at level 2, -58% at level 3, -68% at level 4, -76% at level 5. It always keeps at least 1 bullet.",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Magazine size",
+    "-25% / -44% / -58% / -68% / -76% (levels 1-5)"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Magazine = round(base size x (1 + Big Mag - High Caliber)), at least 1; [Ammo Cache](Ammo_Cache.md) then doubles it. [Big Mag](Big_Mag.md) (+40% per level) can cancel the penalty."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d4eb00: magazine = round(BaseClipSize x (1 + BigMag.buff - HighCaliber.debuff)), min 1, x2 with Ammo Cache",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_RecoilShot": {
+  "summary": "Shots deal more damage but kick harder.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nEach level also adds **+50% recoil** (how much the camera kicks per shot), up to +500% (level 10).",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Recoil",
+    "+50% per level, max +500%"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Recoil per shot = weapon recoil x (1 + min(0.5 x level, 5)) x (1 - [Grip Tape](Grip_Tape.md)). The upward kick is a random 50-100% of that, the sideways kick a random -100% to +100%."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d4f5dd (Fire 0x140d4f410): recoil scale = 1 + min(RecoilShot.debuff, 5), x (1 - GripTape)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_BlindFire": {
+  "summary": "Shots deal more damage but spread out a lot more.",
+  "effect": "Each level adds **+75% damage** to your shots. It is added to all your other \"+% damage\" weapon mods (see [Weapon Mods](Weapon_Mods.md)).\n\nEach level also adds **+25% spread** (linear, no cap). It widens the weapon's base spread, the extra spread from firing quickly, and the gap between bullets in a formation (shotguns, [Double Shot](Double_Shot.md), [Reload Arc](Reload_Arc.md)...).",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Spread and formation spacing",
+    "+25% per level"
+   ]
+  ],
+  "secondary": "Your weapon's base bullet damage x this mod's damage bonus. It is only a preview: other bonuses are not counted.",
+  "secondary_l1": "0.75x your weapon's base damage",
+  "details": [
+   "Spread scale = (1 + 0.25 x level) x (1 - [Grip Tape](Grip_Tape.md))."
+  ],
+  "code": [
+   "0x140d08090: weapon damage multiplier = 1 + sum of the '+% damage' weapon mods (then x Brawler / Ring of Power / Trigger Ring)",
+   "0x140d4eecb (BuildShotFormation 0x140d4ee40): spread scale x (1 + BlindFire.debuff)",
+   "0x140d3f9a0 -> 0x140d3ec90 / 0x140d50060: SecondaryBuff = weapon base damage x buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_FastShot": {
+  "summary": "Shots fly faster and keep their full damage over a longer distance.",
+  "effect": "Each level makes your shots **25% faster** (added to other speed changes) and adds +25% to their gravity multiplier (only matters if the shot has gravity, e.g. with [Heavy Shot](Heavy_Shot.md)).\n\nIt also stretches your weapon's **damage falloff distances** (where a bullet starts losing damage, and where it reaches the 50% minimum). The game compares squared distances, so the real gain is smaller than the text says: x1.17 at level 1, x1.32 at level 2, x1.46 at level 3, x1.58 at level 4, x1.70 at level 5 (square root of 1 + 0.375 x level).",
+  "stats": [
+   [
+    "Speed",
+    "+25% per level"
+   ],
+   [
+    "Falloff distances",
+    "x1.17 / x1.32 / x1.46 / x1.58 / x1.70 (levels 1-5)"
+   ],
+   [
+    "Gravity multiplier",
+    "+25% per level"
+   ]
+  ],
+  "details": [
+   "Falloff only applies to small direct hits (damage radius up to 199 units); explosions are not affected. See [Shooting](Shooting.md).",
+   "[Sweet Spot](Sweet_Spot.md) removes falloff completely, so this part of Fast Shot then does nothing.",
+   "[Big Shot](Big_Shot.md) (-40% speed) and [Accelerating Shot](Accelerating_Shot.md) (x0.05 start speed) are combined with the +25% per level."
+  ],
+  "notes": [
+   "Text says the falloff range grows by 25% per level; the code multiplies the squared distances by (1 + 1.5 x 0.25 x level), a smaller real gain."
+  ],
+  "code": [
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Fast Shot (type 11): SpeedMultiplier += buff; GravityMultiplier += buff",
+   "0x140d0fd2e (ApplyRadialDamage 0x140d0fc30): falloff factor = 1 + 1.5 x FastShot buff, only if radius <= 199",
+   "0x140d10665: squared falloff distances (weapon+0x294/0x298, squared in 0x140d5181d) x factor"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SharpShot": {
+  "summary": "Every bullet deals extra flat damage.",
+  "effect": "Each level adds **+4 flat damage** to every one of your bullets (each shotgun pellet gets it).\n\nThe flat damage is added **after** the \"+% damage\" weapon mods, so those do not multiply it. Your global damage bonuses and [critical hits](Critical_Hits.md) still do. It is strongest on weapons that fire many weak bullets, like the [SMG](SMG.md) (2 damage per bullet).",
+  "stats": [
+   [
+    "Flat damage",
+    "+4 per level per bullet"
+   ]
+  ],
+  "details": [
+   "Bullet damage = base x weapon damage multiplier + Sharp Shot.",
+   "Only your normal bullets get it; extra projectiles like [Time Bolt](Time_Bolt.md) do not.",
+   "Special case: with the [Poison Cannon](Poison_Cannon.md), Sharp Shot also adds its flat damage to each tick of the cannon's poison cloud."
+  ],
+  "code": [
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Sharp Shot (type 25): FlatDamageBonus += buff",
+   "0x140d4ac80: damage = DamageMultiplier x base + FlatDamageBonus",
+   "0x140c9ee50: damage area of the weapon named 'Poison Cannon': tick damage += Sharp Shot buff"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_PiercingShot": {
+  "summary": "Shots pass through enemies.",
+  "effect": "Each level lets every shot **pierce 1 more enemy**: it damages the enemy and keeps flying. It stops at the next enemy once its pierces are used up, or at a wall.",
+  "stats": [
+   [
+    "Pierces",
+    "+1 per level"
+   ]
+  ],
+  "details": [
+   "Each pierced enemy takes the shot's full damage.",
+   "[Glue Shot](Glue_Shot.md) and [Double Tap](Double_Tap.md) only happen at the last enemy, when no pierce is left.",
+   "Probably only the first enemy hit counts for [Streak Shot](Streak_Shot.md) and [Efficient Shot](Efficient_Shot.md).",
+   "On [Arcade](Arcade.md) islands every player is given 255 levels of this mod at the start of the island."
+  ],
+  "code": [
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Piercing Shot (type 35): MaxPiercings (PMC+0x148) += round(buff) (buff = level)",
+   "0x140d4c9c3: pierce: add the actor to the ignore list and explode, then continue",
+   "0x140cca204-0x140cca258 (island start): on Arcade, finds weapon mod type 0x23 (Piercing Shot) in Spawnables and adds it with level 0xFF via 0x140d02c10"
+  ],
+  "confidence": "code",
+  "interactions": [],
+  "notes": []
+ },
+ "DA_WeaponMod_KnockbackShot": {
+  "summary": "Shots knock enemies back; slow, strong weapons knock harder.",
+  "effect": "Your shots gain knockback (player weapons normally have none). Knocked-back enemies can take [knockback damage](Knockback.md).\n\nThe added strength depends on your level L and your weapon's trigger roll multiplier R (high on slow weapons, see [Weapon Mods](Weapon_Mods.md)): **500 + 100 x L x R**, and **x2.5 if R is above 5**.\n\nExamples: [LMG](LMG.md) (R 1): 600 at level 1, 700 at level 2. [Auto Rifle](Auto_Rifle.md) (R 2.5): 750 / 1000. [Sniper](Sniper.md) (R 7): 3000 / 4750.",
+  "stats": [
+   [
+    "Knockback added",
+    "500 + 100 x level x R (x2.5 if R > 5)"
+   ]
+  ],
+  "notes": [
+   "The text says knockback strength goes up by 100% per level; the code adds the flat amount above."
+  ],
+  "code": [
+   "0x140d45be0: applies weapon mods to each main shot when it spawns: Knockback Shot (type 12): knockback (proj+0x400) += buff x R x 100 + 500, x2.5 if R > 5 (R from 0x140d50c20)"
+  ],
+  "confidence": "code",
+  "interactions": []
+ },
+ "DA_WeaponMod_BigMag": {
+  "summary": "Your magazine holds more bullets.",
+  "effect": "Each level adds **+40% magazine size** (of the weapon's base size). It is added together with [High Caliber](High_Caliber.md)'s penalty, then rounded; [Ammo Cache](Ammo_Cache.md) doubles the result.",
+  "stats": [
+   [
+    "Magazine size",
+    "+40% per level"
+   ]
+  ],
+  "details": [
+   "Magazine = round(base size x (1 + 0.4 x level - High Caliber penalty)), at least 1."
+  ],
+  "interactions": [
+   "More bullets per magazine helps [Mag Shot](Mag_Shot.md), [Wind Up](Wind_Up.md) and [Escalating Shot](Escalating_Shot.md)."
+  ],
+  "code": [
+   "0x140d4eda3 (UpdateWeaponStats 0x140d4eb00): magazine = round(BaseClipSize x (1 + BigMag.buff - HighCaliber.debuff)), min 1"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_RapidFire": {
+  "summary": "Your weapon fires faster.",
+  "effect": "Each level adds **+12% fire rate**. It is added to the other fire-rate bonuses and penalties ([Heavy Hitter](Heavy_Hitter.md) -20% per level, [Juiced](Juiced.md), [Supercharged](Supercharged.md), relics...).",
+  "stats": [
+   [
+    "Fire rate",
+    "+12% per level (additive)"
+   ]
+  ],
+  "details": [
+   "The fire-rate total has a floor of 5% and a hard limit of 500 shots per second.",
+   "[Escalating Shot](Escalating_Shot.md) multiplies the whole total by 0.66."
+  ],
+  "code": [
+   "0x140d4eb71 (UpdateWeaponStats 0x140d4eb00): fire-rate multiplier += RapidFire.buff; shot interval = 1 / min(mult x BaseFireRate, 500)"
+  ],
+  "confidence": "code",
+  "interactions": [],
+  "notes": []
+ },
+ "DA_WeaponMod_EscalatingShot": {
+  "summary": "Lower fire rate that climbs with every shot while you keep firing.",
+  "effect": "While you own this mod your total fire rate is multiplied by **0.66** (the text says -33%).\n\nEvery shot fired since you started holding the trigger adds **+1% x level** to the fire-rate total (before the x0.66), with no cap except the game's limit of 500 shots per second. Example at level 1: the first shot fires at 66% speed, after 50 shots 99%, after 100 shots 132%.\n\nThe shot counter resets to 0 when you stop firing (also when the magazine runs empty and you reload).",
+  "stats": [
+   [
+    "Fire rate",
+    "x0.66"
+   ],
+   [
+    "Per shot in a row",
+    "+1% per level (before the x0.66)"
+   ]
+  ],
+  "details": [
+   "The x0.66 also shrinks your other fire-rate bonuses like [Rapid Fire](Rapid_Fire.md).",
+   "The counter is shared with [Wind Up](Wind_Up.md).",
+   "The [Minigun](Minigun.md) starts with this mod at level 1."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md) and [Efficient Shot](Efficient_Shot.md) let you keep firing longer."
+  ],
+  "code": [
+   "0x140d4eb99 (UpdateWeaponStats 0x140d4eb00): + EscalatingShot.buff x counter (weapon+0x2FC); x0.66 if owned (0x140d4ecee)",
+   "0x140d53580: counter++ and stats recalculated after each shot; 0x140d52ee0 StopFire resets the counter"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_GripTape": {
+  "summary": "Less spread and recoil; level 5 removes them completely.",
+  "effect": "Each level reduces your weapon's **spread** and **recoil** by **20%** (linear): -20% at level 1, -40% at level 2 ... **-100% at level 5**, which removes spread and recoil completely. After that the mod is maxed and is no longer offered.\n\nIt shrinks the weapon's base spread, the extra spread from firing quickly, the gap between bullets in a formation (shotguns, [Double Shot](Double_Shot.md), [Reload Arc](Reload_Arc.md)), both kinds of recoil, and the 25 degree cone of projectiles that burst into smaller ones (like the [Popcorn Shotgun](Popcorn_Shotgun.md)).",
+  "stats": [
+   [
+    "Spread / recoil",
+    "-20% per level, max -100% (level 5)"
+   ],
+   [
+    "Burst cone",
+    "25 degrees x (1 - reduction)"
+   ]
+  ],
+  "details": [
+   "Multiplies with [Blind Fire](Blind_Fire.md)'s spread increase and [Recoil Shot](Recoil_Shot.md)'s recoil increase.",
+   "Not chance based; the weapon's trigger roll multiplier does not affect it."
+  ],
+  "code": [
+   "0x140d4eeff (BuildShotFormation 0x140d4ee40): spread scale x (1 - GripTape.buff)",
+   "0x140d4f610 (Fire 0x140d4f410): recoil x (1 - GripTape.buff)",
+   "0x140d471f3 (Explode 0x140d46990): sub-projectile cone = 25 x (1 - GripTape.buff)",
+   "0x140d4eeff -> 0x140d08490 -> 0x140d153e0: normal GetBuff; Grip Tape data is bLimited linear (20 per level), so it reaches 1.0 at level 5"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_FullFocus": {
+  "summary": "Higher critical hit chance while aiming.",
+  "effect": "While you are **aiming**, your [critical hit](Critical_Hits.md) chance goes up by **15 percentage points per level** (linear): +15 at level 1, +30 at level 2 ... capped at **+100** (level 7). Once capped, the mod is maxed and is no longer offered.",
+  "stats": [
+   [
+    "Crit chance while aiming",
+    "+15 points per level, max +100"
+   ]
+  ],
+  "details": [
+   "Added to your other crit chance (base 1% plus perks like [Sharpshooter](Sharpshooter.md)), checked when the hit lands.",
+   "Not affected by the weapon's trigger roll multiplier."
+  ],
+  "interactions": [
+   "[Steady Shot](Steady_Shot.md) also rewards aiming (damage)."
+  ],
+  "code": [
+   "0x140d04107 (crit roll 0x140d04010) and 0x140d04f15 (crit chance for UI 0x140d04e90): + FullFocus buff if the aiming flag (0x140cf63a0) is set",
+   "0x140d04110 -> 0x140d153e0: normal GetBuff; data is bLimited linear (15 per level, max 100)"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_LuckyShot": {
+  "summary": "All chance-based weapon mods trigger more often.",
+  "effect": "Multiplies the trigger chance of **every chance-based weapon mod** by **1 + 0.33 x level** (x1.33 at level 1, x1.66 at level 2, x1.99 at level 3...). Example: [Fire Shot](Fire_Shot.md) at 3% becomes about 4%.\n\nThis covers [Double Shot](Double_Shot.md), [Double Tap](Double_Tap.md), [Efficient Shot](Efficient_Shot.md), the elemental shots, [Random Shot](Random_Shot.md), [Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md) and all other chance-based weapon mods.",
+  "stats": [
+   [
+    "Chance multiplier",
+    "1 + 0.33 per level"
+   ]
+  ],
+  "details": [
+   "Added together with [Dice Shot](Dice_Shot.md) and [Ring Of Favoritism](Ring_Of_Favoritism.md) in one multiplier, which then multiplies with the weapon's trigger roll multiplier.",
+   "It does not count toward a chance mod's \"maxed\" check, so it never stops you from picking more levels of a chance mod.",
+   "It does not affect perks; [Ring Of Luck](Ring_Of_Luck.md) is the perk version."
+  ],
+  "code": [
+   "0x140d154e3 (RollWeaponMod 0x140d15470): multiplier = 1 + LuckyShot.buff + DiceShot.buff (+ Ring of Favoritism)",
+   "0x140d156a0: same multiplier for the inventory text",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them"
+  ],
+  "confidence": "code",
+  "interactions": [],
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content)."
+  ]
+ },
+ "DA_WeaponMod_DoubleShot": {
+  "summary": "Chance for a shot to fire as two side-by-side bullets.",
+  "effect": "Each time you fire, there is a **7.2% x level** chance (before multipliers) to fire in a **double formation**: two bullets side by side, spaced by the weapon's formation spacing.\n\nOn a one-bullet weapon the bullet is replaced by the pair (2 bullets instead of 1). On a weapon that already fires a pattern (shotguns, arcs...), the pair is added on top of it.",
+  "stats": [
+   [
+    "Chance per shot",
+    "7.2% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Extra bullets",
+    "2 instead of 1 (one-bullet weapons) or +2 (pattern weapons)"
+   ]
+  ],
+  "details": [
+   "The real chance is 7.2% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 7.2% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per shot (trigger pull or burst shot), not per bullet. Each extra bullet is a full normal bullet with all your mods.",
+   "Several formation mods can trigger on the same shot, each adding its own pattern ([Triple Shot](Triple_Shot.md), [Arc Shot](Arc_Shot.md), [X Shot](X_Shot.md), [Square Shot](Square_Shot.md)).",
+   "Spacing grows with [Blind Fire](Blind_Fire.md) and shrinks with [Grip Tape](Grip_Tape.md).",
+   "Must be [unlocked](Unlocks.md) before it can drop."
+  ],
+  "code": [
+   "0x140d4f025 (BuildShotFormation 0x140d4ee40): weapon roll (0x140d50b50) for DoubleShot -> AppendFormation(Double, spacing); the weapon's own Single formation is then skipped",
+   "0x140d18090: Double = 2 points at -spacing and +spacing",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_DoubleTap": {
+  "summary": "Chance for a bullet to explode a second time on its target.",
+  "effect": "When one of your bullets makes its final hit, there is a **6% x level** chance (before multipliers) that it **hits twice**: the bullet sticks to what it hit and **explodes again 0.2 s later** with the same damage, elements and knockback. The second explosion has a radius of at least **1.5 m (150 units)**, so it can also hit enemies right next to the target.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "6% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Delay of second hit",
+    "0.2 s"
+   ],
+   [
+    "Second hit radius",
+    "at least 1.5 m (150 units)"
+   ]
+  ],
+  "details": [
+   "The real chance is 6% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 6% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled for each bullet at its last impact (not while it still has pierces or bounces left). A bullet can only double tap once. It also works on walls and the floor.",
+   "A bullet that hits a wall while it still has pierces left is simply destroyed, without a roll.",
+   "Only your normal bullets can roll it; extra projectiles ([Time Bolt](Time_Bolt.md) etc.) get a similar effect only from the Repeating [enhancement](Enhancements.md) (50%)."
+  ],
+  "interactions": [
+   "[Glue Shot](Glue_Shot.md): the glued explosion can double tap too.",
+   "[Piercing Shot](Piercing_Shot.md): only the last enemy can be double tapped."
+  ],
+  "code": [
+   "0x140d4900e (Explode 0x140d46990): projectile roll (0x140d49480) for DoubleTap; on success: stop, attach to the hit character, radius = max(radius, 150), explode again after 0.2 s (0x140d4bf50)",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_EfficientShot": {
+  "summary": "Chance to get a bullet back when a shot hits.",
+  "effect": "Each time one of your bullets hits and damages something, there is a **4% x level** chance (before multipliers) to put **1 bullet back** into your magazine.",
+  "stats": [
+   [
+    "Chance per hitting bullet",
+    "4% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Ammo refund",
+    "+1 bullet"
+   ]
+  ],
+  "details": [
+   "The real chance is 4% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 4% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled per bullet, only at its first impact (probably: not after piercing), and only if that impact damaged at least one target.",
+   "Only your normal bullets count (not extra projectiles or [Split Shot](Split_Shot.md) / [Scatter Shot](Scatter_Shot.md) copies).",
+   "No refund while reloading or when the magazine is already empty; never above the magazine size."
+  ],
+  "interactions": [
+   "Keeps [Mag Shot](Mag_Shot.md)'s magazine fuller and lets [Wind Up](Wind_Up.md) / [Escalating Shot](Escalating_Shot.md) run longer."
+  ],
+  "code": [
+   "0x140d46570 (0x140d46430): projectile roll for EfficientShot after a damaging first impact",
+   "0x140d4ead0: add ammo only if not reloading and ammo > 0, capped at magazine size",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_FireShot": {
+  "summary": "Chance for each bullet to apply 30 fire stacks.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **30 [fire](Status_Effects.md#fire) stacks**. When it hits, it burns the enemies it damages.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Fire stacks per proc",
+    "30"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; each shotgun pellet rolls on its own. Levels only raise the chance, not the stacks.",
+   "The stacks stay on the bullet for all its hits (pierces, bounce explosions, [Double Tap](Double_Tap.md)) and add to fire stacks it already carries (from [Random Shot](Random_Shot.md) or the weapon).",
+   "Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) never roll it.",
+   "The [Flamethrower](Flamethrower.md) starts with this mod at level 1."
+  ],
+  "interactions": [
+   "[Firestarter](Firestarter.md) and [Fire Ring](Fire_Ring.md) multiply the stacks; [Ice Ring](Ice_Ring.md) sets them to 0."
+  ],
+  "code": [
+   "0x140d45be0: projectile roll (0x140d49480) for FireShot (type 37) -> AddDebuff(Fire, 30) on the shot's damage info",
+   "0x140c80410: AddDebuff merges stacks of the same type",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_IceShot": {
+  "summary": "Chance for each bullet to apply 40 ice stacks.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **40 [ice](Status_Effects.md#ice) stacks**. When it hits, it freezes the enemies it damages.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Ice stacks per proc",
+    "40"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; each shotgun pellet rolls on its own. Levels only raise the chance, not the stacks.",
+   "The stacks stay on the bullet for all its hits (pierces, bounce explosions, [Double Tap](Double_Tap.md)) and add to ice stacks it already carries (from [Random Shot](Random_Shot.md) or the weapon).",
+   "Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) never roll it.",
+   "The [Ice Staff](Ice_Staff.md) starts with this mod at level 1."
+  ],
+  "interactions": [
+   "[Ice Cold](Ice_Cold.md) and [Ice Ring](Ice_Ring.md) multiply the stacks; [Fire Ring](Fire_Ring.md) sets them to 0."
+  ],
+  "code": [
+   "0x140d45be0: projectile roll (0x140d49480) for IceShot (type 36) -> AddDebuff(Ice, 40) on the shot's damage info",
+   "0x140c80410: AddDebuff merges stacks of the same type",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_LightningShot": {
+  "summary": "Chance for each bullet to apply 100 lightning stacks.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **100 [lightning](Status_Effects.md#lightning) stacks**. When it hits, it shocks the enemies it damages.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Lightning stacks per proc",
+    "100"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; each shotgun pellet rolls on its own. Levels only raise the chance, not the stacks.",
+   "The stacks stay on the bullet for all its hits (pierces, bounce explosions, [Double Tap](Double_Tap.md)) and add to lightning stacks it already carries (from [Random Shot](Random_Shot.md) or the weapon).",
+   "Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) never roll it.",
+   "The [Lightning Scepter](Lightning_Scepter.md) starts with this mod at level 1."
+  ],
+  "interactions": [
+   "[High Voltage](High_Voltage.md) and [Lightning Ring](Lightning_Ring.md) multiply the stacks; [Poison Ring](Poison_Ring.md) sets them to 0."
+  ],
+  "code": [
+   "0x140d45be0: projectile roll (0x140d49480) for LightningShot (type 38) -> AddDebuff(Lightning, 100) on the shot's damage info",
+   "0x140c80410: AddDebuff merges stacks of the same type",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_PoisonShot": {
+  "summary": "Chance for each bullet to apply 20 poison stacks.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **20 [poison](Status_Effects.md#poison) stacks**. When it hits, it poisons the enemies it damages.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Poison stacks per proc",
+    "20"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; each shotgun pellet rolls on its own. Levels only raise the chance, not the stacks.",
+   "The stacks stay on the bullet for all its hits (pierces, bounce explosions, [Double Tap](Double_Tap.md)) and add to poison stacks it already carries (from [Random Shot](Random_Shot.md) or the weapon).",
+   "Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) never roll it.",
+   "The [Poison Cannon](Poison_Cannon.md) starts with this mod at level 1."
+  ],
+  "interactions": [
+   "[Poison Ring](Poison_Ring.md) multiplies the stacks and [Toxic](Toxic.md) raises the poison cap; [Lightning Ring](Lightning_Ring.md) sets them to 0."
+  ],
+  "code": [
+   "0x140d45be0: projectile roll (0x140d49480) for PoisonShot (type 39) -> AddDebuff(Poison, 20) on the shot's damage info",
+   "0x140c80410: AddDebuff merges stacks of the same type",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_ArcaneShot": {
+  "summary": "Chance for each bullet to apply 30 arcane stacks.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **30 [arcane](Status_Effects.md#arcane) stacks**. When it hits, it applies arcane to the enemies it damages.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Arcane stacks per proc",
+    "30"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; each shotgun pellet rolls on its own. Levels only raise the chance, not the stacks.",
+   "The stacks stay on the bullet for all its hits (pierces, bounce explosions, [Double Tap](Double_Tap.md)) and add to arcane stacks it already carries (from [Random Shot](Random_Shot.md) or the weapon).",
+   "Extra projectiles ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md)...) never roll it.",
+   "The [Arcane Wand](Arcane_Wand.md) starts with this mod at level 2."
+  ],
+  "interactions": [
+   "[Potent Magic](Potent_Magic.md) and [Arcane Ring](Arcane_Ring.md) multiply the stacks."
+  ],
+  "code": [
+   "0x140d45be0: projectile roll (0x140d49480) for ArcaneShot (type 40) -> AddDebuff(Arcane, 30) on the shot's damage info",
+   "0x140c80410: AddDebuff merges stacks of the same type",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_RandomShot": {
+  "summary": "Chance for each bullet to apply 25 stacks of a random element.",
+  "effect": "Each bullet you fire has a **3% x level** chance (before multipliers) to carry **25 stacks of a random element**: [ice](Status_Effects.md#ice), [fire](Status_Effects.md#fire), [lightning](Status_Effects.md#lightning), [poison](Status_Effects.md#poison) or [arcane](Status_Effects.md#arcane), each 20% likely.",
+  "stats": [
+   [
+    "Chance per bullet",
+    "3% per level, x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Stacks per proc",
+    "25 of one random element (20% each)"
+   ]
+  ],
+  "details": [
+   "The real chance is 3% x level x your weapon's trigger roll multiplier x (1 + [Lucky Shot](Lucky_Shot.md) + [Dice Shot](Dice_Shot.md)), see [Weapon Mods](Weapon_Mods.md#trigger-chances). The inventory shows this final chance (max 100%). Once 3% x level x the weapon multiplier reaches 100%, the mod is maxed and no longer offered.",
+   "Rolled once per bullet when it is fired; the element is picked at the same time. The stacks add to any of that element the bullet already carries (e.g. from [Fire Shot](Fire_Shot.md)).",
+   "Extra projectiles never roll it."
+  ],
+  "code": [
+   "0x140d461d5 (0x140d45be0): projectile roll for RandomShot (type 41) -> AddDebuff(random 1..5, 25)",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "interactions": [
+   "Element items such as [Ice Cold](Ice_Cold.md) or the element rings multiply the stacks like for any hit (see [Status Effects](Status_Effects.md#element-strength))."
+  ],
+  "notes": []
+ },
+ "DA_WeaponMod_TimeBolt": {
+  "summary": "Chance to also fire a bolt that deals its damage over time.",
+  "effect": "Each time you fire, there is a chance to also fire a **Time Bolt**: a small, fast extra projectile that deals **60 damage** (more at higher levels) **over time**.\n\nThis is a \"half scaling\" mod: chance and damage grow by half the level-1 value per level (3% / 4.5% / 6% / 7.5% / 9% chance and 60 / 90 / 120 / 150 / 180 damage at levels 1-5).\n\nLike [Time Shot](Time_Shot.md), only 5% of the bolt's damage lands at once; 95% goes into the enemy's damage-over-time pool, which deals 7.5% of what is left every 0.15 s ([Time Ring](Time_Ring.md): pool part x2.5).",
+  "stats": [
+   [
+    "Chance per shot",
+    "3% x (1 + 0.5 x (level - 1)), x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Damage",
+    "60 x (1 + 0.5 x (level - 1))"
+   ],
+   [
+    "Bolt",
+    "speed 10,000 units/s, lives 1 s (100 m range), damage radius 0.5 m (50 units)"
+   ],
+   [
+    "Damage type",
+    "Lesser, damage over time"
+   ]
+  ],
+  "secondary": "Bolt damage = 60 x (1 + 0.5 x (level - 1)).",
+  "secondary_l1": "60",
+  "details": [
+   "Rolled once per shot (trigger pull or burst shot); one bolt per success, fired from the muzzle toward your aim. It explodes when it hits something or after 1 s.",
+   "It is an extra (Lesser) projectile: it gets none of your weapon mods (no \"+% damage\", [Sharp Shot](Sharp_Shot.md), elements or [Double Tap](Double_Tap.md)) and its damage does not depend on your weapon. Your global damage bonuses still apply and it can crit (Lesser crits are limited, see [Critical Hits](Critical_Hits.md)). It does get this mod's [enhancements](Enhancements.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525f3 (0x140d525a0): weapon roll for TimeBolt -> SpawnShots(single, DA_Projectile_TimeBolt, lesser type 3)",
+   "0x140d4a394 (0x140d49520): lesser type 3: add DOT tag, DamageMultiplier = 1 + 0.5 x (L - 1) (0x140d49280), copy the mod's enhancements",
+   "0x140d3eee4: SecondaryBuff = level scale x TimeBoltDA damage (60)",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100",
+   "0x140c99fd0: DOT-tagged hits put 95% into the target pool (x Time Ring 2.5), 5% now"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_UltraShot": {
+  "summary": "Chance to also fire a strong extra bullet.",
+  "effect": "Each time you fire, there is a chance to also fire an **Ultra Shot**: a small, fast extra bullet that deals **40 damage** (more at higher levels).\n\nThis is a \"half scaling\" mod: chance and damage grow by half the level-1 value per level (4% / 6% / 8% / 10% / 12% chance and 40 / 60 / 80 / 100 / 120 damage at levels 1-5). Its damage does not depend on your weapon, so it helps most on weapons with weak shots.",
+  "stats": [
+   [
+    "Chance per shot",
+    "4% x (1 + 0.5 x (level - 1)), x weapon trigger roll multiplier, x Lucky Shot / Dice Shot"
+   ],
+   [
+    "Damage",
+    "40 x (1 + 0.5 x (level - 1))"
+   ],
+   [
+    "Bullet",
+    "speed 10,000 units/s, lives 1 s (100 m range), damage radius 0.5 m (50 units)"
+   ],
+   [
+    "Damage type",
+    "Lesser"
+   ]
+  ],
+  "secondary": "Bullet damage = 40 x (1 + 0.5 x (level - 1)).",
+  "secondary_l1": "40",
+  "details": [
+   "Rolled once per shot (trigger pull or burst shot); one bullet per success, fired from the muzzle toward your aim. It explodes when it hits something or after 1 s.",
+   "It is an extra (Lesser) projectile: it gets none of your weapon mods (no \"+% damage\", [Sharp Shot](Sharp_Shot.md), elements or [Double Tap](Double_Tap.md)) and its damage does not depend on your weapon. Your global damage bonuses still apply and it can crit (Lesser crits are limited, see [Critical Hits](Critical_Hits.md)). It does get this mod's [enhancements](Enhancements.md)."
+  ],
+  "code": [
+   "0x140d52641 (0x140d525a0): weapon roll for UltraShot -> SpawnShots(single, DA_Projectile_UltraShot, lesser type 4)",
+   "0x140d4a3f5 (0x140d49520): lesser type 4: DamageMultiplier = 1 + 0.5 x (L - 1), copy the mod's enhancements",
+   "0x140d3ef02: SecondaryBuff = level scale x UltraShotDA damage (40)",
+   "0x140d15470: chance = buff x (1 + Lucky Shot + Dice Shot [+ Ring of Favoritism]) x WeaponModTriggerRollMultiplier; always true at >= 100"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_WeaponMod_ReloadArc": {
+  "summary": "Starting a reload fires a fan of 3 powerful exploding projectiles.",
+  "effect": "When you **start reloading**, you fire **3 projectiles in a small fan**. Each explodes when it hits something or after 2 s, dealing **100 x level** damage in a **15 m (1500 units)** radius (falling to 25% at the edge, see [Explosions](Explosions.md)). **2 s cooldown.**",
+  "stats": [
+   [
+    "Projectiles",
+    "3 (small arc)"
+   ],
+   [
+    "Damage",
+    "100 per level, each"
+   ],
+   [
+    "Explosion radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Projectile",
+    "speed 8,500 units/s, lives 2 s"
+   ],
+   [
+    "Cooldown",
+    "2 s (counts down once per second, so 1-2 s in practice)"
+   ]
+  ],
+  "details": [
+   "Triggers when a reload starts, including the automatic reload when the magazine runs empty. It may also fire when a reload ends or is cut short, if the cooldown is over.",
+   "The fan's width follows your spread: wider with [Blind Fire](Blind_Fire.md), narrower with [Grip Tape](Grip_Tape.md).",
+   "It is an extra (Lesser) projectile: it gets none of your weapon mods (no \"+% damage\", [Sharp Shot](Sharp_Shot.md), elements or [Double Tap](Double_Tap.md)) and its damage does not depend on your weapon. Your global damage bonuses still apply and it can crit (Lesser crits are limited, see [Critical Hits](Critical_Hits.md)). It does get this mod's [enhancements](Enhancements.md)."
+  ],
+  "notes": [
+   "The 15 m radius comes from the projectile data (ExplosionRadius 1500); worth an in-game check."
+  ],
+  "code": [
+   "0x140d53320 (from StartReload 0x140d52dd0 and 0x140d50d90): cooldown check 0x140d06180, AppendFormation(SmallArc, 10 x spread scale), SpawnShots(DA_Projectile_ReloadArc, lesser type 5)",
+   "0x140d4a425 (0x140d49520): lesser type 5: DamageMultiplier = level",
+   "0x140d3ef20: PrimaryBuff = level x ReloadArcDA damage (100)",
+   "0x140d0c630: inventory cooldowns tick down once per second"
+  ],
+  "confidence": "code",
+  "interactions": []
+ },
+ "DA_WeaponMod_SonicBoom": {
+  "summary": "Reloading blasts nearby enemies with damage and knockback.",
+  "effect": "When you reload, a blast around you deals **300 x level** damage and knocks enemies back with strength **2000 x level**. **5 s cooldown.**\n\nThe blast radius is **50 m (5000 units)**, with normal [explosion falloff](Explosions.md) (25% damage and 50% knockback at the edge). It needs no line of sight.",
+  "stats": [
+   [
+    "Damage",
+    "300 per level"
+   ],
+   [
+    "Knockback",
+    "2000 per level"
+   ],
+   [
+    "Radius",
+    "50 m (5000 units), with falloff"
+   ],
+   [
+    "Cooldown",
+    "5 s (counts down once per second, so 4-5 s in practice)"
+   ]
+  ],
+  "details": [
+   "Damage type Lesser: it does not use your weapon's damage or weapon mods, but your global damage bonuses apply and it can crit (Lesser crits are limited).",
+   "[AOE Ring](AOE_Ring.md) (x2) and [Magnify](Magnify.md) enlarge the radius like any area you cause.",
+   "Runs on the server."
+  ],
+  "interactions": [
+   "Knocked-back enemies can take [knockback damage](Knockback.md)."
+  ],
+  "notes": [
+   "The exact moment (reload start) was not traced; the trigger is a weapon function reached on reload.",
+   "50 m is unusually large for \"nearby enemies\" (not tested in game)."
+  ],
+  "code": [
+   "0x140d005d0: cooldown check (0x140d06180), damage = SonicBoom.buff, type Lesser, knockback = 2000 x level, ApplyRadialDamage (0x140d10a10 -> 0x140d0fc30) with radius 5000 at the player",
+   "0x140d51ae0 (ACrabWeapon vtable entry) -> 0x140d005d0"
+  ],
+  "confidence": "code"
+ }
+}

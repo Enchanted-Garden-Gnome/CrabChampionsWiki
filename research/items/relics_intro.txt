@@ -1,0 +1,21 @@
+Relics are passive items. Each one gives a fixed bonus or a special rule for the rest of the run, as long as you keep it.
+
+**How relics differ from perks and mods**
+
+- **No levels.** A relic always works at level 1. The game reads its value with level 1 every time, so getting more copies or upgrades never makes it stronger.
+- **One of each.** A relic you already own is removed from every loot roll, so it is never offered again.
+- **Never upgraded or enhanced.** Upgrade loot never offers relics, and no relic can take [enhancements](Enhancements.md).
+- **Up to 10 relics.** You have 10 relic slots. Slot counts for mods and perks can change, but the relic limit is a fixed 10 in the code.
+- **Values are simple.** A relic's number is just its base value, for example "60%" on [Ability Ring](Ability_Ring.md). Some relics have no number and are described by what they do. A few texts do not match what the game really does (for example [Time Ring](Time_Ring.md) and [Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md)); see [Known Differences](Known_Differences.md).
+
+**Where relics come from**
+
+Relics are part of the normal [loot](Loot.md) system. Each relic belongs to a loot pool (Skill, Health, Speed, Luck, Economy, Elemental, Damage, Critical or Greed) and appears in [chests](Chests.md) and [shops](Shop.md) of that pool. Relic chests contain only relics. Greed relics come from the Greed chest, the Greed [totem](Totems.md) (usable while you have a free perk slot or fewer than 10 relics) and rarely from shops; like all Greed items they can't be dropped (see [Rarity](Rarity.md#greed)).
+
+Relics come in Common, Epic, Legendary and Greed [rarity](Rarity.md). Most relics have a spawn weight of 0.3. A few are more common (0.5 or 1), and [Portal Amulet](Portal_Amulet.md) is very rare (0.05). [Ring Of Rocket Jumping](Ring_Of_Rocket_Jumping.md) and [Sweet Spot](Sweet_Spot.md) must be [unlocked](Unlocks.md) before they can drop.
+
+Some relics are left out of loot when they could not help you. For example [Blacksmith Amulet](Blacksmith_Amulet.md) is never offered if none of your items can take more enhancements.
+
+**Multiplayer**
+
+Relics belong to one player. Some relics that change the island or the shop count once per owner, so two players with the same relic stack it: [Portal Ring](Portal_Ring.md), [Blessed Ring](Blessed_Ring.md), [Tony's Amulet](Tonys_Amulet.md), [Ring Of Healing](Ring_Of_Healing.md), [Ring Of Value](Ring_Of_Value.md), [Ring Of Potential](Ring_Of_Potential.md), [Mega Greed](Mega_Greed.md) and [Corrupt Stocktaker](Corrupt_Stocktaker.md). [Ring Of Destruction](Ring_Of_Destruction.md) triggers for every owner when any player breaks a rock.

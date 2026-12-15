@@ -1,0 +1,196 @@
+[
+ {
+  "id": "BP_Anvil",
+  "path": "Blueprint/Other/BP_Anvil",
+  "parent": "CrabAnvil",
+  "AnvilLocationWC": {},
+  "EnhancementType": "None",
+  "OwningPS": null,
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "INTERACT",
+  "InteractCooldown": 0.5,
+  "native_class": "CrabAnvil"
+ },
+ {
+  "id": "BP_CameraShake_PortalTransition_OLD",
+  "path": "Blueprint/Cinematic/BP_CameraShake_PortalTransition_OLD",
+  "parent": "CameraShakeBase",
+  "native_class": "CameraShakeBase"
+ },
+ {
+  "id": "BP_Checkpoint",
+  "path": "Blueprint/Other/BP_Checkpoint",
+  "parent": "CrabCheckpoint",
+  "CheckpointCollision": {},
+  "bIsFinalCheckpoint": false,
+  "native_class": "CrabCheckpoint"
+ },
+ {
+  "id": "BP_CosmeticActor_Torch_Fire",
+  "path": "Blueprint/CosmeticActor/BP_CosmeticActor_Torch_Fire",
+  "parent": "CrabCosmeticActor",
+  "native_class": "CrabCosmeticActor"
+ },
+ {
+  "id": "BP_CosmeticActor_Torch_Ice",
+  "path": "Blueprint/CosmeticActor/BP_CosmeticActor_Torch_Ice",
+  "parent": "CrabCosmeticActor",
+  "native_class": "CrabCosmeticActor"
+ },
+ {
+  "id": "BP_Cosmetic_C",
+  "path": "Blueprint/Other/BP_Cosmetic_C",
+  "parent": "CrabCosmeticC",
+  "native_class": "CrabCosmeticC"
+ },
+ {
+  "id": "BP_CrabBounds",
+  "path": "Blueprint/Other/BP_CrabBounds",
+  "parent": "CrabBounds",
+  "BoundsSC": {},
+  "BoundsLowZ": -5000,
+  "BoundsHighZ": 20000,
+  "native_class": "CrabBounds"
+ },
+ {
+  "id": "BP_Crown",
+  "path": "Blueprint/Other/BP_Crown",
+  "parent": "CrabCrown",
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": -100,
+  "InteractMessage": "BECOME A CHAMPION",
+  "InteractCooldown": 0.5,
+  "native_class": "CrabCrown"
+ },
+ {
+  "id": "BP_EQC_BestEnemyC",
+  "path": "Blueprint/Enemy/EQS/BP_EQC_BestEnemyC",
+  "parent": "CrabEnemyEQC",
+  "EQCType": "BestEnemyC",
+  "native_class": "CrabEnemyEQC"
+ },
+ {
+  "id": "BP_EQC_BestEnemyCoreLoc",
+  "path": "Blueprint/Enemy/EQS/BP_EQC_BestEnemyCoreLoc",
+  "parent": "CrabEnemyEQC",
+  "EQCType": "BestEnemyCoreLoc",
+  "native_class": "CrabEnemyEQC"
+ },
+ {
+  "id": "BP_EQSTestingPawn",
+  "path": "Blueprint/Enemy/EQS/BP_EQSTestingPawn",
+  "parent": "EQSTestingPawn",
+  "native_class": "EQSTestingPawn"
+ },
+ {
+  "id": "BP_LaunchPad",
+  "path": "Blueprint/Other/BP_LaunchPad",
+  "parent": "CrabLaunchPad",
+  "LaunchPadRoot": {},
+  "LaunchCollisionRadius": 500,
+  "LaunchSpeed": 7500,
+  "bOverrideXYVelocity": true,
+  "native_class": "CrabLaunchPad"
+ },
+ {
+  "id": "BP_PhysicsActor_Coconut",
+  "path": "Blueprint/Other/BP_PhysicsActor_Coconut",
+  "parent": "CrabPhysicsActor",
+  "MinScale": 0.5,
+  "MaxScale": 1,
+  "bRandomizeInitialRotation": true,
+  "bExplodeWhenTakingDamage": true,
+  "bIsExploded": false,
+  "native_class": "CrabPhysicsActor"
+ },
+ {
+  "id": "BP_PhysicsActor_Crown",
+  "path": "Blueprint/Other/BP_PhysicsActor_Crown",
+  "parent": "CrabPhysicsActor",
+  "MinScale": 1,
+  "MaxScale": 1,
+  "bRandomizeInitialRotation": true,
+  "bExplodeWhenTakingDamage": false,
+  "bIsExploded": false,
+  "native_class": "CrabPhysicsActor"
+ },
+ {
+  "id": "BP_Pickup_Lobby",
+  "path": "Blueprint/Pickup/BP_Pickup_Lobby",
+  "parent": "CrabInteractPickup",
+  "PickupLocationWC": {},
+  "PickupInfo": {
+   "PickupDA": null,
+   "InventoryInfo": {
+    "Level": 1,
+    "Enhancements": [],
+    "AccumulatedBuff": 0
+   },
+   "MaxPickups": 255,
+   "CurrencyType": "Crystal",
+   "Cost": 0,
+   "SalvageReward": -1,
+   "OwningPS": null,
+   "CosmeticSpawnLoc": {
+    "X": 0,
+    "Y": 0,
+    "Z": 0
+   },
+   "MiscPickupType": "None"
+  },
+  "NumTimesPickedUp": 0,
+  "bIsPickupDeactivated": false,
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "PICK UP",
+  "InteractCooldown": 0.5,
+  "native_class": "CrabInteractPickup"
+ },
+ {
+  "id": "BP_Randomizer",
+  "path": "Blueprint/Other/BP_Randomizer",
+  "parent": "CrabRandomizer",
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 250,
+  "InteractMessage": "RANDOMIZE STARTING LOADOUT",
+  "InteractCooldown": 0.5,
+  "native_class": "CrabRandomizer"
+ },
+ {
+  "id": "BP_SmartLink_Jump",
+  "path": "Blueprint/Other/BP_SmartLink_Jump",
+  "parent": "NavLinkProxy",
+  "Speed": 1500,
+  "Height": 2500,
+  "native_class": "NavLinkProxy"
+ },
+ {
+  "id": "BP_StatsPedestal",
+  "path": "Blueprint/Other/BP_StatsPedestal",
+  "parent": "CrabStatsPedestal",
+  "StatsWC": {},
+  "LobbyStats": {
+   "PlayerName": "PlayerName",
+   "Difficulty": "Difficulty",
+   "Attempts": -1,
+   "Wins": -1,
+   "WinStreak": -1,
+   "HighestIslandReached": -1,
+   "NumCompletedChallenges": -1,
+   "NumUnlockedWeapons": -1,
+   "NumUnlockedAbilities": -1,
+   "NumUnlockedMeleeWeapons": -1,
+   "NumUnlockedWeaponMods": -1,
+   "NumUnlockedAbilityMods": -1,
+   "NumUnlockedMeleeMods": -1,
+   "NumUnlockedPerks": -1,
+   "NumUnlockedRelics": -1
+  },
+  "native_class": "CrabStatsPedestal"
+ }
+]

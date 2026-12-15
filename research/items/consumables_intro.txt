@@ -1,0 +1,7 @@
+Consumables are pickups that are used the moment you pick them up. They never take an [inventory](Inventory.md) slot and have no level. There are three kinds (`ECrabConsumableType`):
+
+- **Armor**: adds armor plates ([Armor](Armor.md)). Found in Health and Random chests, Secret chests, totems, enemy drops and shops.
+- **Crystal**: a [Crystal Bundle](Crystal_Bundle.md) worth 2x the common [shop](Shop.md) price. Only in Economy chests.
+- **Key**: [Key](Key.md), [Double Key](Double_Key.md) and [Quad Key](Quad_Key.md) give 1, 2 or 4 [keys](Keys.md) for permanent unlocks. Only from the Key chest.
+
+Consumables never appear in Epic, Legendary, Spiked, Relic or Regeneration chests. See [Loot](Loot.md#consumables-in-pools) for the exact rules.

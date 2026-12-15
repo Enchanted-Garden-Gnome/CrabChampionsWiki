@@ -1,0 +1,287 @@
+[
+ {
+  "id": "BP_Portal_Arcade",
+  "path": "Blueprint/Portal/BP_Portal_Arcade",
+  "parent": "CrabPortal",
+  "IslandType": "Arcade",
+  "Description": "Eliminate as many enemies as possible before the time runs out!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Arena",
+  "path": "Blueprint/Portal/BP_Portal_Arena",
+  "parent": "CrabPortal",
+  "IslandType": "Arena",
+  "Description": "Defeat all enemies!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Biome",
+  "path": "Blueprint/Portal/BP_Portal_Biome",
+  "parent": "CrabPortal",
+  "IslandType": "Biome",
+  "Description": "Progress to the next biome",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Boss",
+  "path": "Blueprint/Portal/BP_Portal_Boss",
+  "parent": "CrabPortal",
+  "IslandType": "Boss",
+  "Description": "Defeat the boss to become a champion",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_ContinueRun",
+  "path": "Blueprint/Portal/BP_Portal_ContinueRun",
+  "parent": "CrabPortal",
+  "IslandType": "ContinueRun",
+  "Description": "Resume your previously saved run",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_CrabIsland",
+  "path": "Blueprint/Portal/BP_Portal_CrabIsland",
+  "parent": "CrabPortal",
+  "IslandType": "CrabIsland",
+  "Description": "Celebrate victory!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Demolition",
+  "path": "Blueprint/Portal/BP_Portal_Demolition",
+  "parent": "CrabPortal",
+  "IslandType": "Demolition",
+  "Description": "Destroy all enemy nests!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Elite",
+  "path": "Blueprint/Portal/BP_Portal_Elite",
+  "parent": "CrabPortal",
+  "IslandType": "Elite",
+  "Description": "Defeat an elite enemy to get an Epic reward chest",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Gauntlet",
+  "path": "Blueprint/Portal/BP_Portal_Gauntlet",
+  "parent": "CrabPortal",
+  "IslandType": "Gauntlet",
+  "Description": "Clear increasingly challenging waves of enemies for more and more loot!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Holdout",
+  "path": "Blueprint/Portal/BP_Portal_Holdout",
+  "parent": "CrabPortal",
+  "IslandType": "Holdout",
+  "Description": "Survive as many waves as possible without getting hit!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Horde",
+  "path": "Blueprint/Portal/BP_Portal_Horde",
+  "parent": "CrabPortal",
+  "IslandType": "Horde",
+  "Description": "Survive a horde of enemies! Enemies gain health, movement speed and damage after each wave",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Loop",
+  "path": "Blueprint/Portal/BP_Portal_Loop",
+  "parent": "CrabPortal",
+  "IslandType": "Loop",
+  "Description": "Loop back to the first biome and test your build against much more powerful enemies (this run will still count as a victory even if you get eliminated)",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_NewRun",
+  "path": "Blueprint/Portal/BP_Portal_NewRun",
+  "parent": "CrabPortal",
+  "IslandType": "NewRun",
+  "Description": "Start a shiny new run! (This will clear the autosave of a previous run if you had one)",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Parkour",
+  "path": "Blueprint/Portal/BP_Portal_Parkour",
+  "parent": "CrabPortal",
+  "IslandType": "Parkour",
+  "Description": "Get to the finish line as fast as possible for the best rewards!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ },
+ {
+  "id": "BP_Portal_Shop",
+  "path": "Blueprint/Portal/BP_Portal_Shop",
+  "parent": "CrabPortal",
+  "IslandType": "Shop",
+  "Description": "Visit Tony the Shopkeeper and buy loot!",
+  "PortalInfo": {
+   "bIsInited": false,
+   "ChallengeModifiers": [],
+   "Blessing": "None",
+   "RewardLootPool": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "ENTER PORTAL",
+  "InteractCooldown": 0,
+  "native_class": "CrabPortal"
+ }
+]

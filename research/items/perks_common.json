@@ -1,0 +1,1651 @@
+{
+ "DA_Perk_AntiCrit": {
+  "summary": "More damage, but a lower critical hit chance.",
+  "effect": "Each level adds **+20% damage** and removes **10 percentage points of critical hit chance** (both straight lines: level 2 = +40% damage, -20 points).\n\nThe damage adds to your other \"+% damage\" bonuses ([Vitality](Vitality.md), [Damage Combo](Damage_Combo.md), [Power Armor](Power_Armor.md), [Minimalist](Minimalist.md), [Equalizer](Equalizer.md), [Weightlifter](Weightlifter.md)...) instead of multiplying them (see [Damage](Damage.md)).\n\nThe crit penalty is subtracted from your total crit chance (base 1% + [Sharpshooter](Sharpshooter.md) + [Hot Shot](Hot_Shot.md) + ...). At 0% or less you never crit (see [Critical Hits](Critical_Hits.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+20% per level (added to the shared damage bonus)"
+   ],
+   [
+    "Crit chance",
+    "-10 points per level (flat, not a percentage of your chance)"
+   ]
+  ],
+  "details": [
+   "The penalty is a flat number of points: with 30% crit chance, one level leaves you with 20%, not 27%.",
+   "While your crit chance shown in the stats is above 1%, loot does not offer Anti Crit."
+  ],
+  "interactions": [
+   "Bad together with crit perks such as [Sharpshooter](Sharpshooter.md), [Power Punch](Power_Punch.md) and [Critical Thinking](Critical_Thinking.md).",
+   "[Critical Thinking](Critical_Thinking.md) lowers non-crit damage, and Anti Crit makes non-crits more common."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0 (PS damage multiplier): adds GetBuff(AntiCrit) to the additive damage sum",
+   "0x140d04010 (crit roll) and 0x140d04e90 (crit chance shown in the stats screen): subtract GetDebuff(AntiCrit)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Banana": {
+  "summary": "Raises your max health multiplier.",
+  "effect": "Each level adds **+20% to your max health multiplier** (straight line: level 2 = +40%).\n\nYour max health is worked out like this:\n\n`max health = (250 base + Mango + Ring of Tankiness + permanent max health gains) x (1 + Banana + other multiplier bonuses) x (1 - penalties)`\n\nThe other multiplier bonuses are [Leap Of Faith](Leap_Of_Faith.md), [Bribe](Bribe.md), [Double Trouble](Double_Trouble.md), [Juggernaut](Juggernaut.md) and [Big Bones](Big_Bones.md); they all add together with Banana. The penalties come from [Glass Cannon](Glass_Cannon.md) and [Workaholic](Workaholic.md). Because Banana multiplies everything in the first bracket, it also boosts [Mango](Mango.md) and every permanent max health gain (from [Fortitude](Fortitude.md), [Personal Space](Personal_Space.md), [Bullseye](Bullseye.md), [Valued Customer](Valued_Customer.md), [Liquid Core](Liquid_Core.md) and others).",
+  "stats": [
+   [
+    "Max health multiplier",
+    "+20% per level (additive with other multiplier bonuses)"
+   ],
+   [
+    "Spawn weight",
+    "3 (three times as likely as a normal perk)"
+   ]
+  ],
+  "details": [
+   "Example: 250 base health with Banana level 2 gives 250 x 1.4 = 350 max health.",
+   "The final multiplier can not go below 1% and max health can not go below 1."
+  ],
+  "interactions": [
+   "Multiplies [Mango](Mango.md) and all permanent max health gains, so it gets better the more max health you collect.",
+   "Feeds [Health Is Power](Health_Is_Power.md) through your higher max health."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d0a2f0: max health refresh = max(1, (BaseMaxHealth + Mango + RingOfTankiness) x max(0.01, (MaxHealthMultiplier + Banana + LeapOfFaith + Bribe + DoubleTrouble + Juggernaut + BigBones) x (1 - GlassCannon debuff - Workaholic debuff)))",
+   "0x140d07180: the same multiplier for the stats screen"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_BountyHunter": {
+  "summary": "Large enemies sometimes drop an extra loot pickup.",
+  "effect": "When you eliminate a **large enemy** (Hard, Elite or Boss category), there is a **4% chance** (diminishing: 4%, 7.8%, 11.5% at levels 1-3) that it drops **one extra loot pickup** for you. [Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.\n\nThe drop is a Common pickup from the special \"Lesser\" loot pool (see [Loot](Loot.md)). [Streamer Loot](Streamer_Loot.md) can upgrade it.",
+  "stats": [
+   [
+    "Chance",
+    "4% hyperbolic per level, x1.75 with Ring Of Luck"
+   ],
+   [
+    "Enemies",
+    "Hard, Elite and Boss category only"
+   ],
+   [
+    "Drop",
+    "1 Common pickup (Lesser loot pool)"
+   ]
+  ],
+  "details": [
+   "Only the player who lands the eliminating hit rolls, using their own Bounty Hunter level.",
+   "Lesser enemies (minions spawned by other enemies) never drop loot this way.",
+   "On Horde islands the game only checks for an enemy loot drop 25% of the time, so the real chance there is a quarter of the listed value.",
+   "Only one bonus drop per enemy: Bounty Hunter is rolled first; if it fails, [Rare Treasure](Rare_Treasure.md) gets its roll, then the Bountiful blessing (3%).",
+   "The perk's stored value counts the drops it has given."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[Streamer Loot](Streamer_Loot.md) can upgrade the drop.",
+   "[Rare Treasure](Rare_Treasure.md) only rolls when Bounty Hunter fails."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c81330 (enemy eliminated, server): gate roll 100% (25% if island type Horde); if EnemyCategory >= 3 and RollChance(BountyHunter) via 0x140d077e0 -> AddAccumulatedBuff(BountyHunter, 1) and 0x140ce1b40(loot pool 0x13 'Lesser', rarity 1, at enemy location, for the eliminator's PS)",
+   "0x140d14b30: perk chance roll = buff x (1 + RingOfLuck buff)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Bulletproof": {
+  "summary": "Gives you a chance to block incoming hits.",
+  "effect": "Raises your **block chance** by **6%** (diminishing: 6%, 11.6%, 16.9% at levels 1-3). A blocked hit does nothing at all (see [Health](Health.md#blocking)).\n\nTotal block chance = Bulletproof + [Survivor](Survivor.md) + [Ring Of Deflection](Ring_Of_Deflection.md). [Ring Of Confidence](Ring_Of_Confidence.md) doubles it against attackers closer than 25 m (2500 units). The result is **capped at 75%**, after the doubling.",
+  "stats": [
+   [
+    "Block chance",
+    "6% hyperbolic per level"
+   ],
+   [
+    "Cap",
+    "75% total block chance"
+   ],
+   [
+    "Ring Of Confidence range",
+    "25 m (2500 units)"
+   ]
+  ],
+  "details": [
+   "Pickup tag: Block (lets items that need a Block tag appear)."
+  ],
+  "interactions": [
+   "Adds with [Survivor](Survivor.md) and [Ring Of Deflection](Ring_Of_Deflection.md).",
+   "[Ring Of Confidence](Ring_Of_Confidence.md) doubles it against nearby attackers."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d046c0: block chance = Bulletproof + Survivor + RingOfDeflection, x2 if the flag is set and Ring Of Confidence is owned, min(.., 75)",
+   "0x140cf93b0: incoming damage handler; passes 'attacker within 2500 units' as the flag"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Bullseye": {
+  "summary": "Permanently gain max health when you kill an enemy very quickly.",
+  "effect": "When you eliminate an enemy **within 0.5 seconds of it first taking damage** (a \"one shot\"), your **base max health goes up by 2 per level**. The gain is permanent: it stays even if you later lose the perk, and it is multiplied by your max health multiplier (for example [Banana](Banana.md)).",
+  "stats": [
+   [
+    "Max health per one-shot kill",
+    "+2 per level"
+   ],
+   [
+    "One-shot window",
+    "0.5 s from the enemy's first damage to its elimination"
+   ]
+  ],
+  "details": [
+   "Enemy size does not matter (unlike [Personal Space](Personal_Space.md)).",
+   "Lesser enemies (minions spawned by other enemies) do not count.",
+   "Counts for the player whose hit eliminated the enemy; you must be alive.",
+   "The total gained is stored on the perk and shown as its stored value."
+  ],
+  "interactions": [
+   "[Banana](Banana.md) and other max health multipliers scale the gains.",
+   "Works on the same eliminations as [Personal Space](Personal_Space.md); both can trigger on one kill."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc4c50 (damage event, hit type 5 = elimination): if game time - enemy first-damage time (enemy+0x630) < 0.5 -> 0x140d02650(PS, GetBuff(Bullseye), type 6)",
+   "0x140d02650: BaseMaxHealth += amount, message 'Base max health increased by %d', adds to the perk's AccumulatedBuff, refreshes max health"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Charger": {
+  "summary": "Sometimes spawns charge zones that give loot when you stand in them.",
+  "effect": "When an island is set up, each player who has Charger rolls a **20% chance** (diminishing: 20%, 36%, 48.8% at levels 1-3; x1.75 with [Ring Of Luck](Ring_Of_Luck.md)). On the first success **1 to 3 charge zones** spawn (each count equally likely). No zones on shop islands.\n\nA charge zone is a 25 m (2500 units) circle. Standing in it for **5 seconds** fills it (500 points, -10 every 0.1 s while any player is inside; +1 every 0.1 s while empty).\n\nWhen a zone fills, **every player who has Charger** gets one Common loot pickup (Lesser loot pool, see [Loot](Loot.md)) within 5 m of the zone.",
+  "stats": [
+   [
+    "Spawn chance",
+    "20% hyperbolic per level, x1.75 with Ring Of Luck"
+   ],
+   [
+    "Zones",
+    "1-3 (doubled by Overcharge Ring)"
+   ],
+   [
+    "Zone radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Time to charge",
+    "5 s standing inside (500 points, -10 per 0.1 s)"
+   ],
+   [
+    "Recovery when empty",
+    "+1 point per 0.1 s"
+   ],
+   [
+    "Reward",
+    "1 Common pickup per Charger owner"
+   ]
+  ],
+  "details": [
+   "Several Charger owners in a team give several chances, but zones only spawn once per island (the first success decides the count).",
+   "Any player can stand in the zone to charge it, but only players who own Charger get the loot.",
+   "The loot is generated like other loot, so [Streamer Loot](Streamer_Loot.md) can upgrade it.",
+   "Pickup tag: Charger."
+  ],
+  "interactions": [
+   "[Overcharge Ring](Overcharge_Ring.md) doubles the number of zones and gives each reward a 15% chance to be Epic (and 1% of those become Legendary).",
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75."
+  ],
+  "notes": [
+   "Only the shop exclusion was checked; probably every combat island runs this setup step."
+  ],
+  "code": [
+   "0x140ce5a30 (island setup): per player, if no zones yet and island type != Shop and RollChance(Charger) -> count = 1 + min(2, rand 0..2); doubled if any player has Overcharge Ring; spawns SpawnablesDA.ChargerHarvestArea (BP_HarvestArea_Charger) at free destructible spawn points",
+   "BP_HarvestArea_Charger data: Radius 2500, UpdateRate 0.1, InitialCountdown 500, AmountToDecrement 10, AmountToIncrement 1, type Loot",
+   "0x140cd4830 (harvest area tick): when the countdown reaches 0 and type is Loot, each PS with Charger gets 0x140ce1b40(pool Lesser, rarity 1, or 2 on a 15% roll then 3 on a 1% roll with Overcharge Ring) at the zone +-500 units"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CriticalArrow": {
+  "summary": "Critical hits can call down arrows that damage enemies.",
+  "effect": "Every time one of your hits is a [critical hit](Critical_Hits.md), there is a **12% chance** (diminishing: 12%, 22.6%, 31.9% at levels 1-3; x1.75 with [Ring Of Luck](Ring_Of_Luck.md)) to fire a **critical arrow**.\n\nThe arrow lands on the ground at a random spot up to 4 m (400 units) from the hit on each horizontal axis. After **0.33 s** it explodes in a **5 m (500 units) radius** for **40 damage per level** (the text's second number), falling to 25% at the edge (see [Explosions](Explosions.md)). Your damage bonuses apply to it.",
+  "stats": [
+   [
+    "Chance per crit",
+    "12% hyperbolic per level, x1.75 with Ring Of Luck"
+   ],
+   [
+    "Arrow damage",
+    "40 x level (Lesser damage type, not scaled by island)"
+   ],
+   [
+    "Radius",
+    "5 m (500 units)"
+   ],
+   [
+    "Delay",
+    "0.33 s"
+   ],
+   [
+    "Landing spot",
+    "random, up to 4 m (400 units) away on each axis"
+   ]
+  ],
+  "secondary": "The text's second number = the arrow strike's damage (40) x Critical Arrow level.",
+  "secondary_l1": "40",
+  "details": [
+   "Only hits that can crit can trigger it: Ice, Fire, Lightning and Arcane damage never crit, so they never fire arrows.",
+   "The arrow is Lesser damage. Lesser hits can crit, but a Lesser crit less than 0.1 s after your last one is cancelled, and one 0.1-1 s after has a 50% chance to be cancelled. This stops arrows from chaining forever.",
+   "If there is no ground under the chosen spot, no arrow appears.",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make the explosion bigger.",
+   "Only offered once you own another item with the Critical pickup tag."
+  ],
+  "interactions": [
+   "More crit chance ([Sharpshooter](Sharpshooter.md), [Hot Shot](Hot_Shot.md)) means more arrows.",
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0 (outgoing damage, after a successful crit): 0x140d077e0(CriticalArrow) roll -> location = hit loc + rand(-400..400) on X and Y -> 0x140d1b6b0(strike class SpawnablesDA.CriticalArrow, damage multiplier = float(level), radius multiplier 1.0)",
+   "0x140d1b6b0: traces for ground (0x140d0ef10) then spawns the strike; 0x140d1c830 stores the multiplier",
+   "0x140d3ea30 (UI): SecondaryBuff = strike CDO Damage (+0x254) x level",
+   "BP_Strike_CriticalArrow: Radius 500, ExplosionDelay 0.33, Damage 40, DamageType Lesser, bScaleDamageByIsland false",
+   "0x140d04010: Lesser crits are rate limited using PS+0x574 (last Lesser crit time)",
+   "0x140d1c3e0: strike explosion damage = Damage x the hidden DamageMultiplier (+0x230) set at spawn (= level)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CriticalThinking": {
+  "summary": "Critical hits hit much harder, but normal hits deal less damage.",
+  "effect": "Your **critical hit multiplier is multiplied by (1 + 25% per level)**, but every hit that is **not** a critical hit deals less damage: -10% at level 1, -19% at level 2, -27.1% at level 3 (hyperbolic: non-crit damage is multiplied by 0.9 for each level).\n\nThe crit multiplier is `(2 + Power Punch) x (1 + Critical Thinking + Ring Of Precision)`. Example: base crits deal 2x; with Critical Thinking level 1 they deal 2.5x; with [Power Punch](Power_Punch.md) level 1 as well they deal 2.4 x 1.25 = 3x. See [Critical Hits](Critical_Hits.md).",
+  "stats": [
+   [
+    "Crit multiplier",
+    "x (1 + 25% per level), straight line"
+   ],
+   [
+    "Non-crit damage",
+    "x 0.9 per level (-10%, -19%, -27.1%, ...)"
+   ]
+  ],
+  "details": [
+   "The penalty hits everything that is not a crit, including Ice, Fire, Lightning and Arcane damage-type hits (these can never crit) and damage-over-time ticks that do not crit.",
+   "Its multiplier adds together with [Ring Of Precision](Ring_Of_Precision.md), and multiplies the base 2x + [Power Punch](Power_Punch.md) value.",
+   "Only offered once you own another item with the Critical pickup tag."
+  ],
+  "interactions": [
+   "Best with high crit chance ([Sharpshooter](Sharpshooter.md), [Hot Shot](Hot_Shot.md)).",
+   "Hurts elemental and status damage builds, because those hits never crit.",
+   "[Anti Crit](Anti_Crit.md) makes the penalty apply more often."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04010 (crit roll): crit multiplier = (GetBuff(PowerPunch) + 2) x (GetBuff(CriticalThinking) + RingOfPrecision + 1)",
+   "0x140d02fc0: if Critical Thinking owned and the damage tags contain no CriticalHit tag -> damage x (1 - GetDebuff(CriticalThinking))",
+   "0x140d04fd0: crit multiplier for the stats screen"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CrystalCombo": {
+  "summary": "Enemies drop more crystals the higher your combo level.",
+  "effect": "Adds **+15% crystals per level for each combo level** to the crystals enemies drop when you eliminate them. Your combo level starts at 1, so even without a combo you get +15% per perk level. Combo level rises to 2, 3, 4 and 5 after 25, 75, 200 and 400 eliminations in your combo; with [Combo Ring](Combo_Ring.md) it can go on to 6, 7 and 8 (700, 1100 and 1600). See [Combo](Combo.md).\n\nYour crystal multiplier is `1 + Crystal Combo x combo level + Bonus Crystals + Workaholic + Rising Star + Limited Loot`, all added together (see [Crystals](Crystals.md)).",
+  "stats": [
+   [
+    "Crystals",
+    "+15% per level per combo level"
+   ],
+   [
+    "Combo levels",
+    "1-5 (up to 8 with Combo Ring)"
+   ]
+  ],
+  "details": [
+   "Example: level 2 at combo level 4 gives +120% crystals.",
+   "Pickup tag: Combo."
+  ],
+  "interactions": [
+   "Adds with [Bonus Crystals](Bonus_Crystals.md), [Workaholic](Workaholic.md), [Rising Star](Rising_Star.md) and [Limited Loot](Limited_Loot.md).",
+   "[Snatcher](Snatcher.md) adds on top for close eliminations.",
+   "[Combo Ring](Combo_Ring.md) raises the maximum combo level."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d050a0: crystal multiplier = 1 + CrystalCombo x PS.Combo + BonusCrystals + Workaholic + RisingStar + LimitedLoot",
+   "0x140d05050: CrystalCombo x PS.Combo (stats screen)",
+   "0x140c85540: on elimination the enemy's crystal multiplier (+0x974) is set from 0x140d050a0",
+   "0x140d08560: combo levels 2/3/4/5 at 25/75/200/400 eliminations, 6/7/8 at 700/1100/1600 with Combo Ring"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CrystalFertilizer": {
+  "summary": "More crystal rocks and health rocks spawn on each island.",
+  "effect": "When an island is set up, it gets **2 extra \"reward destructibles\" per level** (per player who owns the perk; levels from all players add up). Reward destructibles are picked at random by their spawn weight from the biome's list: Medium Crystal (about 87%), Challenge Crystal (about 5%), Health Rock and Max Health Rock (about 3.5% each), Mega Crystal (about 0.5%) and Mega Challenge Crystal (about 0.1%). See [Destructibles](Destructibles.md).",
+  "stats": [
+   [
+    "Extra reward destructibles",
+    "+2 per level"
+   ],
+   [
+    "Most common result",
+    "Medium Crystal (weight 0.5 of 0.5735)"
+   ]
+  ],
+  "details": [
+   "The extra rocks are added after the island's own random count (0-3, doubled in [Desert](Desert.md); then a 15% chance for x2, otherwise a 1% chance for x4), so they are not multiplied.",
+   "The Crystallized blessing adds 10 more in the same way.",
+   "On an island with the Glasshouse [blessing](Blessings.md) all of them become Max Health Rocks.",
+   "[Mega Greed](Mega_Greed.md) makes the two Mega crystals 51x more likely here too."
+  ],
+  "interactions": [
+   "More rocks also means more triggers for [Liquid Core](Liquid_Core.md) and [Driller](Driller.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140ce5a30 (island setup): per player += round(GetBuff(CrystalFertilizer)); total added to the reward destructible count; +10 if Blessing is Crystallized; spawned from BiomeDA.RewardDestructibles via 0x140cddb40",
+   "0x140cddb40: removes rocks banned on this island type, then picks each rock by SpawnWeight (0x140d15990); Mega rocks x (1 + Mega Greed); Glasshouse (blessing 10) replaces the pick"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DamageCombo": {
+  "summary": "More damage the higher your combo level.",
+  "effect": "Adds **+15% damage per level for each combo level**. Your combo level starts at 1, so you always get at least +15% per perk level, and up to +75% per perk level at combo level 5 (+120% at combo level 8 with [Combo Ring](Combo_Ring.md)). See [Combo](Combo.md).\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+15% per level per combo level"
+   ],
+   [
+    "Combo levels",
+    "1-5 (up to 8 with Combo Ring)"
+   ]
+  ],
+  "details": [
+   "Combo level rises at 25, 75, 200 and 400 eliminations in your combo (700, 1100, 1600 with Combo Ring).",
+   "Pickup tag: Combo."
+  ],
+  "interactions": [
+   "[Combo Ring](Combo_Ring.md) raises the maximum combo level.",
+   "Pairs naturally with [Crystal Combo](Crystal_Combo.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0: additive damage sum += GetBuff(DamageCombo) x PS.Combo (+0x354)",
+   "0x140d05160: same value for the stats screen"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DangerClose": {
+  "summary": "More damage to enemies close to you.",
+  "effect": "Your hits deal **+30% damage per level** when the point of impact is **closer than 25 m (2500 units)** to you. A ring shows this range around you.\n\nThis bonus is added after the global (Greed) damage multiplier has been applied, so it is not multiplied by [Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md) and the like (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+30% per level"
+   ],
+   [
+    "Range",
+    "less than 25 m (2500 units) from you to the hit point"
+   ]
+  ],
+  "details": [
+   "The distance is measured from your character to where the hit lands, at the moment of the hit.",
+   "Works on every target you damage, not only enemies."
+  ],
+  "interactions": [
+   "Opposite of [Eagle Eye](Eagle_Eye.md) (55 m and more). Between 25 m and 55 m neither applies.",
+   "Shares the 25 m range ring with [Personal Space](Personal_Space.md), [Snatcher](Snatcher.md) and [Ring Of Confidence](Ring_Of_Confidence.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: 0x140d14820(2500, pawn location, hit location) -> add GetBuff(DangerClose) to the damage multiplier",
+   "0x140cf9d50: shows the 'CloseRangeRadius' 2500 ring if the player has Personal Space, Danger Close, Snatcher or Ring Of Confidence"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Driller": {
+  "summary": "Destroying rocks during a fight can give you loot.",
+  "effect": "When a destructible that can drop loot is destroyed while the island is in progress, the game first rolls the rock's own small loot chance (1% for most rocks). If that fails it rolls the **Driller chance**; on success **every player who has Driller** gets one Common loot pickup (Lesser loot pool) near the rock.\n\nThe Driller chance is **5%** per player (diminishing: 5%, 9.75%, 14.3% at levels 1-3) and is **shared**: it is the **average** of the Driller chances of all players who have the perk.",
+  "stats": [
+   [
+    "Chance",
+    "5% hyperbolic per level, averaged over all Driller owners"
+   ],
+   [
+    "Reward",
+    "1 Common pickup (Lesser pool) per Driller owner"
+   ],
+   [
+    "Drop spot",
+    "within 5 m (500 units) of the rock"
+   ]
+  ],
+  "details": [
+   "Only destructibles with a loot chance count: rocks (fire, ice, lightning, energy ring, black hole, health, max health), crystals, cacti, pots and nests. Barrels, landmines, crystal shards, hornet nests and mushrooms do not.",
+   "Only while the island is active (started, not yet cleared), and not in Arcade or Holdout.",
+   "If the rock's own loot roll succeeds, everyone gets loot and Driller does not roll.",
+   "Ring Of Luck does not affect Driller (it uses a plain roll).",
+   "Because the chance is an average, a teammate with a lower Driller level lowers your chance.",
+   "The stored value on the perk counts how many drops it gave you."
+  ],
+  "interactions": [
+   "[Crystal Fertilizer](Crystal_Fertilizer.md) spawns more crystals to break.",
+   "[Streamer Loot](Streamer_Loot.md) can upgrade the drop."
+  ],
+  "notes": [],
+  "code": [
+   "0x140ca0bb0 (destructible destroyed): if MatchState == StartedIsland and not Arcade/Holdout and ChanceToSpawnRandomPickup > 0: roll own chance, else roll 0x140ccff50; on Driller success each PS with Driller gets AddAccumulatedBuff(Driller, 1) and 0x140ce1b40(pool Lesser, rarity 1, rock location +-500)",
+   "0x140ccff50: sum of GetBuff(Driller) over players with Driller / number of such players"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_EagleEye": {
+  "summary": "More damage to enemies far away from you.",
+  "effect": "Your hits deal **+30% damage per level** when the point of impact is **55 m (5500 units) or more** away from you. A ring shows this distance around you.\n\nThis bonus is added after the global (Greed) damage multiplier has been applied, so it is not multiplied by [Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md) and the like (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+30% per level"
+   ],
+   [
+    "Range",
+    "55 m (5500 units) or more from you to the hit point"
+   ]
+  ],
+  "details": [
+   "The distance is measured from your character to where the hit lands.",
+   "Works on every target you damage, not only enemies."
+  ],
+  "interactions": [
+   "Opposite of [Danger Close](Danger_Close.md) (under 25 m). Between 25 m and 55 m neither applies."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: if not 0x140d14820(5500, pawn location, hit location) -> add GetBuff(EagleEye)",
+   "0x140cf9d50: 'DistantRangeRadius' 5500 ring indicator"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ElementalExpert": {
+  "summary": "More damage to enemies for each different status effect on them.",
+  "effect": "Your hits on an enemy deal **+15% damage per level for each different status effect** it has (Ice, Fire, Lightning, Poison, Arcane; see [Status Effects](Status_Effects.md)). With all five that is +75% per level.\n\nThis bonus is added after the global (Greed) damage multiplier has been applied, so it is not multiplied by [Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md) and the like (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+15% per level per status type on the enemy (max 5 types)"
+   ]
+  ],
+  "details": [
+   "The effects are counted before the hit applies its own stacks, so the hit that first sets an enemy on fire does not count fire yet.",
+   "An Ice damage-type hit always counts the Ice slot, even if the enemy has no ice stacks.",
+   "Only works against enemies."
+  ],
+  "interactions": [
+   "Compare [Elemental Specialist](Elemental_Specialist.md), which wants exactly one effect.",
+   "Stacking many elements (elemental mods, [Ice Cold](Ice_Cold.md), [Firestarter](Firestarter.md), ...) makes it stronger."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: reads the enemy DebuffState (+0x700: ice, fire, lightning, poison, arcane stacks) and adds GetBuff(ElementalExpert) for each stack count > 0; the ice slot also counts if CrabDamageType == Ice"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ElementalSpecialist": {
+  "summary": "Much more damage to enemies that have exactly one status effect.",
+  "effect": "Your hits deal **+50% damage per level** to an enemy that has **exactly one** status effect type (Ice, Fire, Lightning, Poison or Arcane; see [Status Effects](Status_Effects.md)). With none, or with two or more, there is no bonus.\n\nThis bonus is added after the global (Greed) damage multiplier has been applied, so it is not multiplied by [Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md) and the like (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Condition",
+    "exactly one status type on the enemy"
+   ]
+  ],
+  "details": [
+   "Effects are counted before the hit applies its own stacks.",
+   "Special case: an Ice damage-type hit on an enemy with no effects at all also counts as \"exactly one\".",
+   "Only works against enemies."
+  ],
+  "interactions": [
+   "Compare [Elemental Expert](Elemental_Expert.md), which rewards many effects.",
+   "Best with a build that uses a single element."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: if Elemental Specialist owned and exactly one of the 5 DebuffState stack counts is > 0 (or damage type is Ice and all are 0) -> add GetBuff(ElementalSpecialist)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Endurance": {
+  "summary": "Heal at the start of every island.",
+  "effect": "At the start of **every island**, you heal **250 health per level**. See [Health](Health.md).",
+  "stats": [
+   [
+    "Heal",
+    "250 per level at island start"
+   ]
+  ],
+  "details": [
+   "Happens on every island type, including shops.",
+   "The perk's stored value adds up the heal amount every time, even if you were already at full health."
+  ],
+  "interactions": [
+   "[Regenerator](Regenerator.md) is the other island-start healing perk."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc9d30 (match state StartedIsland, per player): if Endurance owned -> 0x140cf9fc0(pawn, Endurance, 1.0) = Heal(GetBuff x 1.0) and AddAccumulatedBuff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_EnhancedTurrets": {
+  "summary": "Your turrets deal more damage.",
+  "effect": "Projectiles fired by your turrets deal **+50% damage per level** (straight line). The turrets come from the ability mods [Sentry Turret](Sentry_Turret.md), [Sniper Turret](Sniper_Turret.md), [Mortar Turret](Mortar_Turret.md), [Wave Turret](Wave_Turret.md) and [Beam Turret](Beam_Turret.md). See [Turrets](Turrets.md).\n\nTurret projectile damage is `base damage x turret mod level x (1 + Enhanced Turrets)`.",
+  "stats": [
+   [
+    "Turret damage",
+    "x (1 + 50% per level)"
+   ]
+  ],
+  "details": [
+   "Only offered once you own another item with the Turret pickup tag."
+  ],
+  "interactions": [
+   "Scales every turret ability mod."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d49520 (projectile setup): if the owner is a turret, damage (+0x328) x= turret mod level (ability mod 36/37/59/60/61 by turret type) x (GetBuff(EnhancedTurrets) + 1)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Equalizer": {
+  "summary": "More damage while you hold an even number of perks.",
+  "effect": "Adds **+30% damage per level** while the number of **different perks** you hold is **even**. Equalizer counts itself, and perk levels do not matter (a level 5 perk is still one perk).\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+30% per level"
+   ],
+   [
+    "Condition",
+    "even number of different perks"
+   ]
+  ],
+  "details": [
+   "Picking up a new perk flips the bonus on or off; levelling up a perk you own does not."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d055f0 / 0x140d055a0: if Equalizer owned and (perk count & 1) == 0 -> add GetBuff(Equalizer)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ExplosiveArmor": {
+  "summary": "Breaking an enemy's armor plate makes it explode.",
+  "effect": "Whenever one of your hits **breaks an armor plate on an enemy**, it explodes: **60 damage per level** to everything within **25 m (2500 units)** of that enemy, knockback 2500, falling to 25% at the edge (see [Explosions](Explosions.md)). It is your Radial damage, so all your damage bonuses apply.",
+  "stats": [
+   [
+    "Damage",
+    "60 per level (Radial damage type)"
+   ],
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Knockback",
+    "2500"
+   ],
+   [
+    "Trigger",
+    "each enemy armor plate you break"
+   ]
+  ],
+  "details": [
+   "Enemies with several armor plates explode once per plate broken.",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make the explosion bigger.",
+   "See [Armor](Armor.md) for which enemies have armor plates.",
+   "Must be [unlocked](Unlocks.md) before it can appear."
+  ],
+  "interactions": [
+   "[Poisonous Armor](Poisonous_Armor.md) and [Flammable Armor](Flammable_Armor.md) trigger on the same armor breaks.",
+   "[Full Metal Jacket](Full_Metal_Jacket.md) changes how your hits treat armor."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c85540 (enemy damaged, hit type 2 = ArmorBreak): if the attacker's PS has Explosive Armor -> radial damage 0x140d10a10 at the enemy, radius 2500, Damage = GetBuff(ExplosiveArmor), type Radial, KnockbackStrength 2500.0, DamagingC = attacker; FX SpawnablesDA.GenericExplosionFX",
+   "0x140d0fc30: radial falloff to 25% damage (50% knockback) at the edge for radius > 199, unless Sweet Spot"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Firestarter": {
+  "summary": "Your hits apply more fire stacks.",
+  "effect": "Every hit you deal that applies **fire stacks** applies **25% more stacks per level** (straight line, rounded to the nearest whole stack). \"Strength\" means the number of stacks a hit applies, not the damage of each stack. See [Status Effects](Status_Effects.md).\n\nThe multiplier is `1 + this perk + [Fire Ring](Fire_Ring.md)`. If you own [Ice Ring](Ice_Ring.md), your hits apply **no** fire stacks at all, whatever your Firestarter level.",
+  "stats": [
+   [
+    "Fire stacks per hit",
+    "x (1 + 25% per level + Fire Ring), rounded"
+   ]
+  ],
+  "details": [
+   "Example: a hit that applies 4 fire stacks applies 5 with level 1 (4 x 1.25).",
+   "Only offered once you own another item with the Fire pickup tag."
+  ],
+  "interactions": [
+   "Adds with [Fire Ring](Fire_Ring.md).",
+   "[Ice Ring](Ice_Ring.md) cancels all your fire.",
+   "[Hot Steam](Hot_Steam.md) triggers when an enemy is set on fire."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: fire stack multiplier = 1 + FireRing + Firestarter, or 0 if Ice Ring is owned; each Fire debuff in the damage info: stacks = RoundToInt(stacks x multiplier)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Fortitude": {
+  "summary": "Permanently gain max health after every arena island.",
+  "effect": "After you clear each **Arena island**, your max health goes up by **40 per level**. The gain goes into your **base max health**, so it is permanent (it stays if you later lose the perk) and it is multiplied by your max health multiplier (for example [Banana](Banana.md)).",
+  "stats": [
+   [
+    "Max health per arena island",
+    "+40 per level"
+   ]
+  ],
+  "details": [
+   "Only islands of the Arena type count; Horde, Elite, Boss, Parkour, Shop and other island types do not (see [Islands](Islands.md)).",
+   "Uses your Fortitude level at the moment the island is cleared.",
+   "The total gained is stored on the perk."
+  ],
+  "interactions": [
+   "[Banana](Banana.md) multiplies the gains.",
+   "[Paycheck](Paycheck.md) and [Ring Of Wisdom](Ring_Of_Wisdom.md) trigger at the same moment."
+  ],
+  "notes": [
+   "Players may call several island types \"arena\"; the code checks only island type Arena (4)."
+  ],
+  "code": [
+   "0x140cc8fb0 (island cleared, per player): if island type == Arena and Fortitude owned -> 0x140d02650(PS, GetBuff(Fortitude), 3)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GiantSlayer": {
+  "summary": "Permanently gain damage after clearing elite or boss islands.",
+  "effect": "After you clear an **Elite** or **Boss island**, your base damage multiplier goes up permanently by **12% per level**. If an XL totem was active on that island (the island's XL level is above 0), you get the bonus **twice**. The gain stays even if you later lose the perk. See [Damage](Damage.md).",
+  "stats": [
+   [
+    "Damage per elite/boss island",
+    "+12% per level (x2 with an XL totem)"
+   ]
+  ],
+  "details": [
+   "The bonus goes into your base damage multiplier, which is part of the shared additive damage pool.",
+   "Uses your Giant Slayer level at the moment the island is cleared.",
+   "A message \"Giant Slayer increased damage by X%\" is shown; the total is stored on the perk."
+  ],
+  "interactions": [
+   "See [Totems](Totems.md) for the XL totem.",
+   "Islands: [Elite Enemies](Elite_Enemies.md), [Bosses](Bosses.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc8fb0: if island type is Elite (10) or Boss (11): 0x140d09030(PS, GiantSlayer, 1); again if GS.XLLevel (+0x2e8) > 0",
+   "0x140d09030: PS.DamageMultiplier (+0x3a0) += GetBuff (min 0.1), AddAccumulatedBuff, message '%s increased damage by %d%%'"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GoldenHammer": {
+  "summary": "Anvils with rarer enhancements show up more often.",
+  "effect": "When reward anvils are created, each anvil picks an enhancement type at random by weight (see [Enhancements](Enhancements.md)). Golden Hammer multiplies the weights of the rarer enhancements by **(1 + 50% per level)**:\n\n| Enhancements | Normal weight | With Golden Hammer |\n|---|---|---|\n| Bouncing ... Repeating (common ones) | 1 | 1 |\n| Doubling, Targeting, Damaging, Booming | 0.3 | 0.3 x (1 + 0.5 x level) |\n| Tripling, Splitting, Scattering, Expanding, Homing | 0.1 | 0.1 x (1 + 0.5 x level) |\n| Endangering, Random | 0.1 | 0.1 (not affected) |",
+  "stats": [
+   [
+    "Rare enhancement weights",
+    "x (1 + 50% per level)"
+   ]
+  ],
+  "details": [
+   "Only the anvil's owner's Golden Hammer is used.",
+   "Endangering and Random anvils are not made more likely."
+  ],
+  "interactions": [
+   "See [Enhancements](Enhancements.md) and [Chests](Chests.md)."
+  ],
+  "notes": [
+   "Tiers by enhancement type number: 1-17 weight 1, 18-21 weight 0.3 x Golden Hammer, 22-26 weight 0.1 x Golden Hammer, 27+ weight 0.1."
+  ],
+  "code": [
+   "0x140d04630: returns 1 + GetBuff(GoldenHammer)",
+   "0x140d15830: weighted pick of enhancement type using that value",
+   "0x140ce1cb0: reward anvil creation"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HardTarget": {
+  "summary": "You take less damage.",
+  "effect": "Lowers the damage you take by **8% per level** (straight line). It is added to your other incoming damage changes:\n\n`incoming damage = 1 + Hot Shot + Brute Force - Hard Target - Survivor - Ring Of Defense - Sand Shield (while sliding)`\n\nThe result can never go below **25%**, so you can never reduce damage by more than 75%. See [Health](Health.md).",
+  "stats": [
+   [
+    "Damage taken",
+    "-8% per level (additive)"
+   ],
+   [
+    "Floor",
+    "25% damage taken"
+   ]
+  ],
+  "details": [
+   "Hard Target alone reaches the 25% floor at level 10 (1 - 0.8 = 0.2, raised to 0.25)."
+  ],
+  "interactions": [
+   "Cancels the penalties of [Hot Shot](Hot_Shot.md) and [Brute Force](Brute_Force.md).",
+   "Adds with [Survivor](Survivor.md), [Ring Of Defense](Ring_Of_Defense.md) and [Sand Shield](Sand_Shield.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d05e10: incoming multiplier = 1 + HotShot debuff + BruteForce debuff - HardTarget - 0.01 x Survivor - RingOfDefense - SandShield (if sliding), max(.., 0.25)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HeavyImpact": {
+  "summary": "More knockback damage.",
+  "effect": "Adds **+100% damage per level** to your **Knockback damage** (the damage enemies take from being knocked back; see [Knockback](Knockback.md)). Other damage is not affected.\n\nThis bonus is added after the global (Greed) damage multiplier has been applied, so it is not multiplied by [Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md) and the like (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Knockback damage",
+    "+100% per level"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "Knockback sources such as [Knockback Shot](Knockback_Shot.md) and [Knockback Claws](Knockback_Claws.md) make it useful."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: if CrabDamageType == Knockback (5) -> add GetBuff(HeavyImpact)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HighVoltage": {
+  "summary": "Your hits apply more lightning stacks.",
+  "effect": "Every hit you deal that applies **lightning stacks** applies **25% more stacks per level** (straight line, rounded to the nearest whole stack). \"Strength\" means the number of stacks a hit applies, not the damage of each stack. See [Status Effects](Status_Effects.md).\n\nThe multiplier is `1 + this perk + [Lightning Ring](Lightning_Ring.md)`. If you own [Poison Ring](Poison_Ring.md), your hits apply **no** lightning stacks at all.",
+  "stats": [
+   [
+    "Lightning stacks per hit",
+    "x (1 + 25% per level + Lightning Ring), rounded"
+   ]
+  ],
+  "details": [
+   "Only offered once you own another item with the Lightning pickup tag."
+  ],
+  "interactions": [
+   "Adds with [Lightning Ring](Lightning_Ring.md).",
+   "[Poison Ring](Poison_Ring.md) cancels all your lightning."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: lightning stack multiplier = 1 + LightningRing + HighVoltage, or 0 if Poison Ring is owned"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HotShot": {
+  "summary": "Higher critical hit chance, but you take more damage.",
+  "effect": "Adds **+12 percentage points of critical hit chance per level** (straight line), but you take **20% more damage per level**. See [Critical Hits](Critical_Hits.md).\n\nThe damage penalty is added to your other incoming damage changes (see [Hard Target](Hard_Target.md)); total damage taken never goes below 25%.",
+  "stats": [
+   [
+    "Crit chance",
+    "+12 points per level"
+   ],
+   [
+    "Damage taken",
+    "+20% per level (additive)"
+   ]
+  ],
+  "details": [
+   "Damage-over-time hits only get 15% of your crit chance."
+  ],
+  "interactions": [
+   "[Hard Target](Hard_Target.md) and [Ring Of Defense](Ring_Of_Defense.md) offset the penalty.",
+   "Adds with [Sharpshooter](Sharpshooter.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04010 / 0x140d04e90: crit chance = 1 + Sharpshooter + FullFocus(aiming) + HotShot - AntiCrit - Overspill Goblet debuff (x0.15 for DOT)",
+   "0x140d05e10: incoming multiplier += GetDebuff(HotShot)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HotSteam": {
+  "summary": "Setting an enemy on fire also hits it with a burst of fire damage.",
+  "effect": "When an enemy **catches fire** (its fire stacks go from 0 to more than 0) and you are the one who set it on fire, it takes **300 Fire damage per level** at once. See [Status Effects](Status_Effects.md).",
+  "stats": [
+   [
+    "Burst damage",
+    "300 per level (Fire damage type)"
+   ],
+   [
+    "Trigger",
+    "enemy goes from 0 to >0 fire stacks"
+   ]
+  ],
+  "details": [
+   "Only the burning enemy is hit (not an area).",
+   "It triggers again every time the enemy is re-ignited after its fire has run out.",
+   "Fire damage can not crit, and [Critical Thinking](Critical_Thinking.md)'s non-crit penalty applies to it.",
+   "Only offered once you own another item with the Fire pickup tag."
+  ],
+  "interactions": [
+   "Anything that ignites many enemies feeds it: fire mods, [Firestarter](Firestarter.md), [Flammable Armor](Flammable_Armor.md)."
+  ],
+  "notes": [
+   "\"You set it on fire\" = the enemy's last fire causer (the last character that added fire stacks) is a player with Hot Steam."
+  ],
+  "code": [
+   "0x140c996b0 (debuff state changed, server): if FireStack > 0 and the previous FireStack < 1 and FireDamageCauser's PS has Hot Steam -> 0x140d10930 single-target damage, Damage = GetBuff(HotSteam), type Fire (8)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_IceCold": {
+  "summary": "Your hits apply more ice stacks.",
+  "effect": "Every hit you deal that applies **ice stacks** applies **25% more stacks per level** (straight line, rounded to the nearest whole stack). \"Strength\" means the number of stacks a hit applies, not the damage of each stack. See [Status Effects](Status_Effects.md).\n\nThe multiplier is `1 + this perk + [Ice Ring](Ice_Ring.md)`. If you own [Fire Ring](Fire_Ring.md), your hits apply **no** ice stacks at all.",
+  "stats": [
+   [
+    "Ice stacks per hit",
+    "x (1 + 25% per level + Ice Ring), rounded"
+   ]
+  ],
+  "details": [
+   "Only offered once you own another item with the Ice pickup tag."
+  ],
+  "interactions": [
+   "Adds with [Ice Ring](Ice_Ring.md).",
+   "[Fire Ring](Fire_Ring.md) cancels all your ice."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: ice stack multiplier = 1 + IceRing + IceCold, or 0 if Fire Ring is owned"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_LiquidCore": {
+  "summary": "Breaking rocks heals you, or raises max health when you are already healthy.",
+  "effect": "Whenever **any player** destroys a rock or crystal while an island is in progress, every player who has Liquid Core gets:\n\n- **25 healing per level**, or\n- if they are on **high health** (more than 75% of max health), **+5 base max health per level** instead (the text's second number). This gain is permanent (it stays if you lose the perk) and is multiplied by your max health multiplier (for example [Banana](Banana.md)).",
+  "stats": [
+   [
+    "Heal",
+    "25 per level"
+   ],
+   [
+    "Max health instead (above 75% health)",
+    "+5 per level (20% of the heal)"
+   ]
+  ],
+  "secondary": "The text's second number = 20% of the heal (5 max health per level).",
+  "secondary_l1": "5",
+  "details": [
+   "Counts destructibles that are not physics objects: rocks, crystals, cacti, nests, hornet nests, crystal asteroids. Barrels, pots and landmines do not count, and neither do Spore and Ultra mushrooms.",
+   "The rock must be destroyed by a player (any player, not only you).",
+   "Only while the island is active (started, not cleared), and not in Arcade or Holdout.",
+   "[Ring Of Deceit](Ring_Of_Deceit.md) makes you always count as high health, so you always get max health instead of healing.",
+   "Also appears in Regeneration chests, even though its pickup tag is High Health (the game adds it by name)."
+  ],
+  "interactions": [
+   "[Crystal Fertilizer](Crystal_Fertilizer.md) spawns more crystals to break.",
+   "[Banana](Banana.md) multiplies the max health gains."
+  ],
+  "notes": [
+   "The max health branch is not added to the perk's stored value; the healing is."
+  ],
+  "code": [
+   "0x140ca0bb0 (destructible destroyed): if DamagingC is a player, the destructible is not bIsPhysicallySimulated and not SporeMushroom/UltraMushroom: for every PS with Liquid Core: if not high health (0x140c98980: health > 0.75 x max) and no Ring Of Deceit -> Heal(GetBuff) via 0x140cf9fc0, else 0x140d02650(PS, GetBuff x 0.2, 0)",
+   "0x140d3e720 (UI): SecondaryBuff = PrimaryBuff x 0.2",
+   "0x140d167b0: Regeneration chest pool = Healing-tag pickups plus the pickup named 'Liquid Core'"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Magnify": {
+  "summary": "All your area damage covers a bigger area.",
+  "effect": "Raises the **area** of all area damage you cause by **30% per level**. Because it raises the area (not the radius), the radius grows by the square root: radius x sqrt(1 + 0.3 x level). Level 1 = radius x1.14, level 2 = x1.26, level 3 = x1.38, level 10 = x2.\n\nIt is multiplied with other radius increases such as [AOE Ring](AOE_Ring.md) (x2). See [Explosions](Explosions.md).",
+  "stats": [
+   [
+    "Area",
+    "+30% per level"
+   ],
+   [
+    "Radius",
+    "x sqrt(1 + 0.3 x level)"
+   ]
+  ],
+  "details": [
+   "Applies to every area hit that is credited to you: explosions from weapons and abilities, strikes (such as [Critical Arrow](Critical_Arrow.md)), [Explosive Armor](Explosive_Armor.md), [Powerslide](Powerslide.md), and enemy explosions boosted by [Slugger](Slugger.md).",
+   "Does not affect Hazard-type damage."
+  ],
+  "interactions": [
+   "Multiplies with [AOE Ring](AOE_Ring.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d0fc30 (radial damage gather): if DamagingC belongs to a player and damage type != Hazard: radius x= sqrt(1 + GetBuff(Magnify)); x2 with AOE Ring"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Mango": {
+  "summary": "More max health.",
+  "effect": "Adds **+250 max health per level** to your base max health (straight line). It is then multiplied by your max health multiplier, so [Banana](Banana.md) and similar perks boost it. See [Health](Health.md).\n\n`max health = (250 base + Mango + Ring of Tankiness + permanent gains) x max health multiplier`",
+  "stats": [
+   [
+    "Max health",
+    "+250 per level"
+   ],
+   [
+    "Spawn weight",
+    "3 (three times as likely as a normal perk)"
+   ]
+  ],
+  "details": [
+   "Level 1 doubles the starting 250 max health."
+  ],
+  "interactions": [
+   "Multiplied by [Banana](Banana.md).",
+   "Adds with [Ring Of Tankiness](Ring_Of_Tankiness.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04650: base max health = PS.BaseMaxHealth + GetBuff(Mango) + RingOfTankiness",
+   "0x140d0a2f0: final max health refresh"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Minimalist": {
+  "summary": "More damage for every empty inventory slot.",
+  "effect": "Adds **+1% damage per level for each empty inventory slot**. Slots counted: weapon mod, ability mod, melee mod and perk slots, plus **10 relic slots**. Normally that is 24 + 12 + 12 + 24 + 10 = **82 slots** (see [Inventory](Inventory.md)).\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+1% per level per empty slot"
+   ],
+   [
+    "Slots counted",
+    "weapon/ability/melee mod + perk slots + 10 relic slots (82 normally)"
+   ]
+  ],
+  "details": [
+   "Example: holding 6 items (Minimalist included) leaves 76 empty slots, so level 1 gives +76% damage.",
+   "Every new mod, perk or relic lowers the bonus by 1% per level; levelling up an item you already own does not.",
+   "With the Locked Slots [difficulty modifier](Difficulty_Modifiers.md) each mod/perk type starts with only 8 slots (42 counted in total); buying more slots raises the bonus."
+  ],
+  "interactions": [
+   "Works against builds that collect many different items."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0 / 0x140d07380: empty = NumWeaponModSlots + NumAbilityModSlots + NumMeleeModSlots + NumPerkSlots + 10 - (counts of weapon mods, ability mods, melee mods, perks, relics); bonus = GetBuff(Minimalist) x empty"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Paycheck": {
+  "summary": "Get crystals after every arena island.",
+  "effect": "After you clear each **Arena island**, you gain crystals equal to **25% per level of the current price of a Common pickup** in the shop (the text's second number shows today's amount). Shop prices grow during the run, so the payout grows too: at level 1 it is 66 crystals on island 1, 107 on island 10, 176 on island 20 and 250 on island 28. See [Shop](Shop.md) and [Crystals](Crystals.md).",
+  "stats": [
+   [
+    "Crystals per arena island",
+    "25% per level of a Common pickup's crystal price, rounded"
+   ]
+  ],
+  "secondary": "The text's second number = round(Common pickup price x 25% x level), the crystals you would get now.",
+  "secondary_l1": "66 crystals on island 1",
+  "details": [
+   "Only Arena-type islands count (not Horde, Elite, Boss, Shop, Parkour...).",
+   "A message \"Paycheck increased crystals by X\" appears; the stored value on the perk is the total crystals earned."
+  ],
+  "interactions": [
+   "Triggers at the same time as [Fortitude](Fortitude.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc8fb0 (island cleared, island type Arena): crystals = 0x140cd1330(GS, PS) -> 0x140d02830 add crystals, AddAccumulatedBuff(Paycheck)",
+   "0x140cd1330: RoundToInt(0x140cd13b0(rarity 1) x GetBuff(Paycheck))",
+   "0x140cd13b0: shop price function (rarity Common, crystal currency)",
+   "Price constants are 90 / 225 / 630 (the code shows 180 / 450 / 1260 because the x2 of the rounding is folded in); checked against real runs."
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PerformanceBonus": {
+  "summary": "A chance for an extra reward chest when you take no damage on an island.",
+  "effect": "If you clear an island **without taking any damage**, there is a **20% chance** (diminishing: 20%, 36%, 48.8% at levels 1-3; x1.75 with [Ring Of Luck](Ring_Of_Luck.md)) to get **one extra reward chest** of the same kind as your normal island reward.",
+  "stats": [
+   [
+    "Chance",
+    "20% hyperbolic per level, x1.75 with Ring Of Luck"
+   ],
+   [
+    "Condition",
+    "0 damage taken on this island"
+   ]
+  ],
+  "details": [
+   "Does not work on Parkour islands.",
+   "\"Flawless\" uses the damage you took on this island; any damage taken breaks it.",
+   "A message \"Performance Bonus gave you an extra chest!\" appears; the stored value counts extra chests."
+  ],
+  "interactions": [
+   "[Duplication Ring](Duplication_Ring.md) gives a similar flawless extra chest on elite and boss islands.",
+   "[Quality Shipments](Quality_Shipments.md) can upgrade the extra chest."
+  ],
+  "notes": [],
+  "code": [
+   "0x140ce1cb0 (island rewards, per player): flawless = PS.DamageTakenOnThisIsland == 0 and island type != Parkour; RollChance(PerformanceBonus) via 0x140d077e0 -> extra chest added, AddAccumulatedBuff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PersonalSpace": {
+  "summary": "Permanently gain max health for close-range kills.",
+  "effect": "When you eliminate an enemy that is **closer than 25 m (2500 units)** to you, your max health goes up by **1 per level**, multiplied by the enemy's size:\n\n| Enemy category | Max health per level |\n|---|---|\n| Easy | 1 |\n| Medium | 2 |\n| Hard (\"large\") | 5 |\n| Elite | 10 |\n| Boss | 10 |\n\nThe gain goes into your **base max health**, so it is permanent (it stays if you later lose the perk) and it is multiplied by your max health multiplier (for example [Banana](Banana.md)).",
+  "stats": [
+   [
+    "Max health per close kill",
+    "+1 per level x size (1/2/5/10/10)"
+   ],
+   [
+    "Range",
+    "less than 25 m (2500 units)"
+   ]
+  ],
+  "details": [
+   "Lesser enemies (minions spawned by other enemies) do not count.",
+   "Shows the 25 m range ring.",
+   "The total gained is stored on the perk."
+  ],
+  "interactions": [
+   "Can trigger together with [Bullseye](Bullseye.md) on the same kill.",
+   "[Banana](Banana.md) multiplies the gains."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc4c50 (elimination): distance enemy-player < 2500 -> 0x140d02650(PS, GetBuff(PersonalSpace) x size, 5); size from EnemyCategory: 2 -> 2, 3 -> 5, 4/5 -> 10, else 1"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PoisonousArmor": {
+  "summary": "Breaking an enemy's armor plate releases a burst of poison.",
+  "effect": "Whenever one of your hits **breaks an armor plate on an enemy**, a poison burst hits everything within **25 m (2500 units)** of that enemy, applying **40 [poison](Status_Effects.md#poison) stacks per level**. It deals no damage itself.",
+  "stats": [
+   [
+    "Poison stacks",
+    "40 per level"
+   ],
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ]
+  ],
+  "details": [
+   "Triggers once per armor plate broken.",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make the burst bigger.",
+   "The burst is your hit, so [Poison Ring](Poison_Ring.md) multiplies its stacks (x3.5) and [Lightning Ring](Lightning_Ring.md) removes them, like on your other hits."
+  ],
+  "interactions": [
+   "Same trigger as [Explosive Armor](Explosive_Armor.md) and [Flammable Armor](Flammable_Armor.md).",
+   "[Toxic](Toxic.md) raises how many poison stacks an enemy can hold."
+  ],
+  "notes": [
+   "Whether the stack count falls off with distance like damage was not checked."
+  ],
+  "code": [
+   "0x140c85540 (hit type ArmorBreak): radial 0x140d10a10, radius 2500, Damage 0, type Radial, Debuff {Poison, RoundToInt(GetBuff(PoisonousArmor))}, FX PoisonExplosionFX"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PotentMagic": {
+  "summary": "Your hits apply more arcane stacks.",
+  "effect": "Every hit you deal that applies **arcane stacks** applies **25% more stacks per level** (straight line, rounded). \"Strength\" means the number of stacks a hit applies. See [Status Effects](Status_Effects.md).\n\nThe multiplier is `1 + Potent Magic + [Arcane Ring](Arcane_Ring.md)`. Unlike the other elements, arcane has no ring that cancels it.",
+  "stats": [
+   [
+    "Arcane stacks per hit",
+    "x (1 + 25% per level + Arcane Ring), rounded"
+   ]
+  ],
+  "details": [
+   "Only offered once you own another item with the Arcane pickup tag."
+  ],
+  "interactions": [
+   "Adds with [Arcane Ring](Arcane_Ring.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: arcane stack multiplier = 1 + PotentMagic + ArcaneRing"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PowerArmor": {
+  "summary": "More damage for each armor plate you have.",
+  "effect": "Adds **+15% damage per level for each armor plate you currently have**. Losing plates lowers the bonus right away; repairing them restores it. See [Armor](Armor.md).\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+15% per level per current armor plate"
+   ]
+  ],
+  "details": [
+   "Counts your current (unbroken) plates, not your maximum.",
+   "Only offered once you own another item with the Armor pickup tag."
+  ],
+  "interactions": [
+   "[Tempered](Tempered.md) makes plates last longer, keeping the bonus up.",
+   "Armor sources such as [Ring Of Armor](Ring_Of_Armor.md) and [Ethereal Armor](Ethereal_Armor.md) raise it."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0: += GetBuff(PowerArmor) x HC.CurrentArmorPlates (0x140c988f0 -> HC+0xfc)",
+   "0x140d07960: same for the stats screen"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PowerPunch": {
+  "summary": "Critical hits deal more damage.",
+  "effect": "Raises your critical hit multiplier by **0.4 per level**: crits deal 2.4x instead of 2x at level 1, 2.8x at level 2, and so on. The full crit multiplier is `(2 + Power Punch) x (1 + Critical Thinking + Ring Of Precision)`. See [Critical Hits](Critical_Hits.md).",
+  "stats": [
+   [
+    "Crit multiplier",
+    "+0.4 per level (on top of the base 2x)"
+   ]
+  ],
+  "details": [
+   "The \"40%\" is added to the 2x base, so level 1 is a 20% increase of crit damage, not 40%.",
+   "Only offered once you own another item with the Critical pickup tag."
+  ],
+  "interactions": [
+   "Multiplied by [Critical Thinking](Critical_Thinking.md) and [Ring Of Precision](Ring_Of_Precision.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04010 / 0x140d04fd0: crit multiplier = (GetBuff(PowerPunch) + 2) x (GetBuff(CriticalThinking) + RingOfPrecision + 1)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Powerslide": {
+  "summary": "Sliding damages enemies around you.",
+  "effect": "While you are **sliding**, you deal **15 damage per level** to everything within **30 m (3000 units)** of you **every 0.1 seconds** (150 damage per second per level before bonuses), with a small knockback (500). Damage falls from 100% at the centre to 25% at the edge (see [Explosions](Explosions.md)). See [Movement](Movement.md) for sliding.",
+  "stats": [
+   [
+    "Damage",
+    "15 per level per tick (Lesser damage type)"
+   ],
+   [
+    "Tick",
+    "every 0.1 s while sliding"
+   ],
+   [
+    "Radius",
+    "30 m (3000 units)"
+   ],
+   [
+    "Knockback",
+    "500"
+   ]
+  ],
+  "details": [
+   "The damage is yours, so your damage bonuses apply; it is Lesser damage, so its crits are limited to about one per second (see [Critical Arrow](Critical_Arrow.md)).",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) enlarge the radius."
+  ],
+  "interactions": [
+   "[Fireslide](Fireslide.md) uses the same 0.1 s slide pulse to apply fire.",
+   "[Sand Shield](Sand_Shield.md) protects you while sliding."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cfd590 (server, re-arms itself every 0.1 s while bIsSliding and Powerslide or Fireslide is owned): radial 0x140d10a10, radius 3000, Damage = GetBuff(Powerslide), type Lesser (4), KnockbackStrength 500"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_QualityShipments": {
+  "summary": "Island reward chests can be upgraded to Big or Gigantic chests.",
+  "effect": "Each island reward chest you get first rolls a **12% chance** (diminishing: 12%, 22.6%, 31.9% at levels 1-3; x1.75 with [Ring Of Luck](Ring_Of_Luck.md)) to become **Big** (2x loot choices). Only if that works, a second roll of **one tenth of that chance** (1.2% at level 1, no luck bonus) makes it **Gigantic** (4x loot choices) instead. See [Chests](Chests.md).\n\nSo the Gigantic chance in the text only applies after a successful upgrade; the real overall Gigantic chance is tiny (about 0.14% at level 1).",
+  "stats": [
+   [
+    "Upgrade chance",
+    "12% (diminishing), x1.75 with Ring Of Luck"
+   ],
+   [
+    "Gigantic instead of Big",
+    "1/10 of the upgrade chance, of upgraded chests (no luck bonus)"
+   ]
+  ],
+  "secondary": "The text's second number = one tenth of the first chance: the Gigantic roll made after a successful upgrade.",
+  "secondary_l1": "1.2",
+  "details": [
+   "Key chests are never upgraded.",
+   "Applies to the reward chests given when an island is cleared (including the extra one from [Performance Bonus](Performance_Bonus.md))."
+  ],
+  "interactions": [
+   "[Big Chests](Big_Chests.md) is another way to get bigger chests."
+  ],
+  "notes": [
+   "Only the island reward path was read; whether other chest spawns use this code was not checked."
+  ],
+  "code": [
+   "0x140ce1cb0: chest type = 1 (Normal); if RollChance(QualityShipments) (luck) and chest loot pool != KeyChest: type = 2 + (roll(GetBuff x 0.1) ? 1 : 0)",
+   "0x140d3e720 (UI): SecondaryBuff = PrimaryBuff x 0.1"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Regenerator": {
+  "summary": "Regenerate health at the start of each island.",
+  "effect": "At the start of each island you **regenerate 1.25 health per level every 0.25 seconds** (**5 health per second per level**, the number shown in the text) while you are below max health.\n\n**It only lasts 45 seconds**: the game switches regeneration off 45 seconds after the island starts, or when the island is cleared if that happens first. It does not work on shop islands. See [Health](Health.md).",
+  "stats": [
+   [
+    "Healing",
+    "1.25 per level every 0.25 s (5 per second per level)"
+   ],
+   [
+    "Duration",
+    "first 45 s of each island (stops early when the island is cleared)"
+   ],
+   [
+    "Islands",
+    "all except Shop"
+   ]
+  ],
+  "details": [
+   "The text shows 1.25 x 4 = 5 health per second per level.",
+   "The stored value on the perk adds up all healing ticks."
+  ],
+  "interactions": [
+   "[Endurance](Endurance.md) is the other island-start healing perk."
+  ],
+  "notes": [
+   "The 45 s limit is a one-shot game-mode timer set when regeneration starts; worth confirming in game."
+  ],
+  "code": [
+   "0x140cc9d30 (match state StartedIsland, per player): if Regenerator owned and island type != Shop: HC.bShouldRegenerateHealth = true (0x140c9b6f0), start 0.25 s looping regen timer with amount 1.0 (0x140c9b1b0 -> 0x140c78430), and set a 45 s one-shot GM timer to 0x140cce5b0",
+   "0x140c78620 (regen tick): if regenerating and health < max: player -> 0x140cf9fc0(pawn, Regenerator, 1.0) = Heal(GetBuff)",
+   "0x140cce5b0: switches regeneration off for all players (also called from island clear 0x140cc8fb0)",
+   "0x140d3e720 (UI): PrimaryBuff shown x4"
+  ],
+  "confidence": "code",
+  "primary_l1": "5"
+ },
+ "DA_Perk_Scavenger": {
+  "summary": "Enemies sometimes drop health pickups.",
+  "effect": "When you eliminate an enemy there is a **10% chance** (always, for Hard, Elite and Boss enemies) that it drops a **health pickup**. When a player who has Scavenger picks it up, they heal **35 per level** of **their own** Scavenger level. A player without Scavenger heals the amount of the player who caused the drop. See [Health](Health.md).",
+  "stats": [
+   [
+    "Drop chance",
+    "10% (100% on Hard, Elite and Boss enemies)"
+   ],
+   [
+    "Heal",
+    "35 per level"
+   ],
+   [
+    "Pickup range",
+    "15 m (1500 units)"
+   ],
+   [
+    "Pickup lifetime",
+    "15 s"
+   ]
+  ],
+  "details": [
+   "The 10% chance is fixed: it does not grow with level and Ring Of Luck does not change it.",
+   "Lesser enemies (minions spawned by other enemies) never drop it.",
+   "The chance uses the Scavenger of the player who eliminated the enemy; any player can pick the pickup up.",
+   "The stored value on the perk adds up the healing it gave."
+  ],
+  "interactions": [
+   "Other healing perks: [Endurance](Endurance.md), [Regenerator](Regenerator.md), [Liquid Core](Liquid_Core.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c81330 (enemy eliminated): if not lesser and the eliminator has Scavenger and (roll(10) or EnemyCategory > Medium) -> spawn SpawnablesDA.ScavengerHealthPickup at the enemy, HealthToGive = GetBuff(Scavenger) (0x140d1f8c0)",
+   "0x140d1f7c0 (picked up): if the picker has Scavenger -> 0x140cf9fc0(Scavenger, 1.0) heals by the picker's own GetBuff and adds to its AccumulatedBuff; otherwise Heal(HealthToGive)",
+   "BP_Pickup_ScavengerHealth: OverlapRadius 1500, LifeTime 15"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Sharpshooter": {
+  "summary": "Higher critical hit chance.",
+  "effect": "Adds **+6 percentage points of critical hit chance per level** (straight line). This perk's bonus is **capped at 100%**, which it reaches at level 17; once it is maxed the game stops offering it. See [Critical Hits](Critical_Hits.md).\n\nYour crit chance is `1% base + Sharpshooter + Hot Shot + other bonuses - Anti Crit - penalties`.",
+  "stats": [
+   [
+    "Crit chance",
+    "+6 points per level"
+   ],
+   [
+    "Max",
+    "100 points from this perk (level 17)"
+   ]
+  ],
+  "details": [
+   "Damage-over-time hits only get 15% of your total crit chance.",
+   "Ice, Fire, Lightning and Arcane damage-type hits can never crit.",
+   "Because it is a limited perk (bLimited), you can not pick it up again once its bonus is 100%, and loot stops offering it."
+  ],
+  "interactions": [
+   "Adds with [Hot Shot](Hot_Shot.md).",
+   "Reduced by [Anti Crit](Anti_Crit.md).",
+   "Good with [Power Punch](Power_Punch.md), [Critical Thinking](Critical_Thinking.md) and [Critical Arrow](Critical_Arrow.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04010: crit chance = (1 + Sharpshooter + FullFocus while aiming + HotShot - AntiCrit (+ Ring Of Wisdom stored value) - Overspill Goblet debuff) x (0.15 for DOT)",
+   "0x140d11770: bLimited caps the buff at 100",
+   "0x140d04b00 / 0x140d06020: a limited perk at 100% can not be taken again"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Slugger": {
+  "summary": "Explosive enemies you kill blow up bigger and harder.",
+  "effect": "Enemies that explode when they die (the slugs and Pufferfish; see [Enemies](Enemies.md)) explode with **+100% damage and +100% radius per level** when **you** eliminate them. The explosion counts as your damage, so it hurts other enemies.\n\nExample: a Fire Slug's explosion (75 damage, 30 m radius) becomes 150 damage and 60 m radius at level 1.",
+  "stats": [
+   [
+    "Explosion damage",
+    "x (1 + 100% per level)"
+   ],
+   [
+    "Explosion radius",
+    "x (1 + 100% per level)"
+   ],
+   [
+    "Explosion knockback",
+    "x (1 + 0.05 x (1 + level))"
+   ]
+  ],
+  "details": [
+   "Only the eliminating player's Slugger counts.",
+   "Knockback also rises a little: 10% at level 1, 15% at level 2.",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) enlarge the radius further.",
+   "Explosion falloff still applies: 25% damage at the edge (see [Explosions](Explosions.md))."
+  ],
+  "interactions": [
+   "Explosive enemies: [Slug](Slug.md), [Fire Slug](Fire_Slug.md), [Ice Slug](Ice_Slug.md), [Lightning Slug](Lightning_Slug.md), [Poison Slug](Poison_Slug.md), [Pufferfish](Pufferfish.md).",
+   "[Exploding Enemies](Exploding_Enemies.md) makes other enemies explode too."
+  ],
+  "notes": [
+   "Base explosion values (radius / damage): Slug 1500/30, Lightning Slug 1500/40, Fire/Ice/Poison Slug 3000/75, Pufferfish 2000/50 (data/aoe.json)."
+  ],
+  "code": [
+   "0x140c7ffc0 (enemy proximity explosion, called on elimination from 0x140c81330 with the ProximityExplodeAction's AOEDA): if the eliminating character is a player: mult = 1 + GetBuff(Slugger); Damage x mult, KnockbackStrength x (1 + 0.05 x mult), radius x mult; radial damage credited to the eliminator",
+   "Found by searching for the perk type number 0x2d (not in the code index)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Snatcher": {
+  "summary": "Close-range kills drop more crystals.",
+  "effect": "Enemies you eliminate while they are **closer than 20 m (2000 units)** to you drop **+75% crystals per level**. This is added to your other crystal bonuses (see [Crystal Combo](Crystal_Combo.md) and [Crystals](Crystals.md)).",
+  "stats": [
+   [
+    "Crystals",
+    "+75% per level"
+   ],
+   [
+    "Range",
+    "less than 20 m (2000 units)"
+   ]
+  ],
+  "details": [
+   "Owning Snatcher shows the 25 m close-range ring, but the real check is **20 m**, so kills between 20 and 25 m do not count."
+  ],
+  "interactions": [
+   "Adds with [Crystal Combo](Crystal_Combo.md), [Bonus Crystals](Bonus_Crystals.md) and the Greed crystal perks."
+  ],
+  "notes": [
+   "The range ring (2500 units) and the real range (2000 units) differ in the code."
+  ],
+  "code": [
+   "0x140c85540 (hit type Elimination): enemy crystal multiplier = 0x140d050a0(PS); if Snatcher owned and distance(player, enemy) < 2000 -> += GetBuff(Snatcher)",
+   "0x140cf9d50: ring indicator uses 2500 for Snatcher"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SpecialDelivery": {
+  "summary": "Shops sell more items.",
+  "effect": "Each level adds **1 more item** for sale in shops. See [Shop](Shop.md).\n\nShop size is `7 + (2 + Special Delivery level) per player + 4 per Tony's Amulet`, so a solo shop has 9 items, 10 with Special Delivery level 1.",
+  "stats": [
+   [
+    "Shop items",
+    "+1 per level"
+   ]
+  ],
+  "details": [
+   "In multiplayer, every player's Special Delivery adds to the same shop."
+  ],
+  "interactions": [
+   "Adds with [Tony's Amulet](Tonys_Amulet.md) (+4)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140ce4bb0 (shop setup): count = 7; per player += round(GetBuff(SpecialDelivery)) + 2, +4 with Tony's Amulet"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SpeedDemon": {
+  "summary": "Move faster.",
+  "effect": "Adds **+15% movement speed per level** (straight line).\n\nYour movement speed multiplier is `1 + Speed Demon + Ring Of Swiftness - Weightlifter - Ring Of Tankiness - Hoarder Backpack penalty`, all added together, with a minimum of 1%. See [Movement](Movement.md).",
+  "stats": [
+   [
+    "Movement speed",
+    "+15% per level (additive)"
+   ]
+  ],
+  "details": [
+   "No upper cap was found in the code.",
+   "Pickup tag: Speed."
+  ],
+  "interactions": [
+   "Offsets [Weightlifter](Weightlifter.md)'s penalty.",
+   "Feeds [Speed Is Power](Speed_Is_Power.md).",
+   "Adds with [Ring Of Swiftness](Ring_Of_Swiftness.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d074f0: speed multiplier = max(0.01, 1 + SpeedDemon + RingOfSwiftness - Weightlifter debuff - RingOfTankiness debuff - HoarderBackpack debuff x item count); applied in 0x140cf48b0",
+   "0x140d07e70 / 0x140d055f0: same value used for Speed Is Power"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Stamina": {
+  "summary": "More dashes.",
+  "effect": "Each level gives you **one more dash**. You start with 1 dash, so level 1 gives 2 dashes. See [Movement](Movement.md).",
+  "stats": [
+   [
+    "Dashes",
+    "1 + level"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "Dash perks such as [Dagger Dash](Dagger_Dash.md) benefit from more dashes."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf9d50 (inventory refresh on the player): max dashes (+0x93c) = RoundToInt(GetBuff(Stamina)) + 1"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_StreamerLoot": {
+  "summary": "Loot drops can be upgraded to a higher rarity.",
+  "effect": "Whenever the game creates loot for you, each item can be upgraded (see [Rarity](Rarity.md)):\n\n- to **Legendary** (a Common or Epic item) with **one fifth** of the perk's chance (0.8% at level 1), checked first;\n- otherwise to **Epic** (a Common item) with the perk's chance: **4%** (diminishing: 4%, 7.8%, 11.5% at levels 1-3).",
+  "stats": [
+   [
+    "Common -> Epic",
+    "4% hyperbolic per level"
+   ],
+   [
+    "-> Legendary",
+    "1/5 of that chance"
+   ]
+  ],
+  "details": [
+   "Applies to loot from chests and drops (enemy drops, rocks, charge zones...), but not to shop items.",
+   "Ring Of Luck does not affect it (plain rolls).",
+   "The stored value on the perk counts upgrades."
+  ],
+  "interactions": [
+   "Upgrades the drops of [Bounty Hunter](Bounty_Hunter.md), [Driller](Driller.md) and [Charger](Charger.md)."
+  ],
+  "notes": [
+   "The exact list of loot sources that use the loot generator was not fully mapped (chests, enemy/rock/zone drops and two more callers)."
+  ],
+  "code": [
+   "0x140d167b0 (pickup generator, not on Shop islands): if requested rarity < Legendary roll GetBuff(StreamerLoot) x 0.2; if rarity < Epic roll GetBuff(StreamerLoot); a successful upgrade picks from the higher rarity, marks the pickup and AddAccumulatedBuff(StreamerLoot, 1)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Tempered": {
+  "summary": "Your armor plates absorb more damage before breaking.",
+  "effect": "Each of your armor plates normally absorbs **100 damage** before it breaks. Tempered raises this by **+100% per level**: 200 at level 1, 300 at level 2, and so on. See [Armor](Armor.md).",
+  "stats": [
+   [
+    "Damage per armor plate",
+    "100 x (1 + level)"
+   ]
+  ],
+  "details": [
+   "Only matters if you have armor plates (from relics, perks or other sources).",
+   "Only offered once you own another item with the Armor pickup tag.",
+   "Spawn weight 3 (three times as likely as a normal perk)."
+  ],
+  "interactions": [
+   "Keeps [Power Armor](Power_Armor.md)'s bonus up longer.",
+   "Armor sources: [Ring Of Armor](Ring_Of_Armor.md), [Ethereal Armor](Ethereal_Armor.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf62b0 (player virtual, vtable slot 0x938 'armor plate health'): returns 100 x (1 + GetBuff(Tempered))",
+   "0x140c783c0: refilling armor sets the current plate health to owner->vfunc[0x938] (15% of max health if there is no owner)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_TonysBlackCard": {
+  "summary": "Shop prices are lower.",
+  "effect": "Gives shop items a discount: **10%** per player (diminishing: 10%, 19%, 27.1% at levels 1-3). In multiplayer the discount is **shared**: the sum of all players' values divided by `1 + 0.5 x (players - 1)`; the in-game text shows this shared value. See [Shop](Shop.md).\n\nEach pedestal also has a 15% chance to be on sale for +25% more. The total discount on one item is **capped at 75%** (except the special 99% pedestals from [Corrupt Stocktaker](Corrupt_Stocktaker.md)).",
+  "stats": [
+   [
+    "Discount",
+    "10% hyperbolic per level (shared in multiplayer)"
+   ],
+   [
+    "Cap",
+    "75% per item"
+   ]
+  ],
+  "details": [
+   "Example with 2 players, both at level 1: (10 + 10) / 1.5 = 13.3% discount for everyone."
+  ],
+  "interactions": [
+   "[Ring Of Value](Ring_Of_Value.md) adds a 75% pedestal.",
+   "[Barter Ring](Barter_Ring.md) can make a purchase free."
+  ],
+  "notes": [
+   "Whether the discount also applies to shop reroll prices was not checked."
+  ],
+  "code": [
+   "0x140cd1b70: sum of GetBuff(TonysBlackCard) over players / (1 + 0.5 x (players - 1))",
+   "0x140ce4bb0: per pedestal discount = that value (+25 on a 15% roll), min(.., 75); 75 or 99 for special relic pedestals"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Toxic": {
+  "summary": "Enemies can hold more poison stacks.",
+  "effect": "Raises the **maximum number of poison stacks** an enemy can have when you poison it by **40% per level**. Poison from players is normally capped at **250 stacks**; with Toxic the cap is `250 x (1 + Toxic + Poison Ring)`: 350 at level 1, 450 at level 2. See [Status Effects](Status_Effects.md).",
+  "stats": [
+   [
+    "Poison stack cap",
+    "250 x (1 + 40% per level + Poison Ring)"
+   ]
+  ],
+  "details": [
+   "Each enemy remembers the highest cap any player has given it; it never goes down.",
+   "Enemies start with a cap of 200 until a player poisons them.",
+   "Toxic does not change how many stacks a hit applies; that is poison strength ([Poison Ring](Poison_Ring.md)).",
+   "Only offered once you own another item with the Poison pickup tag."
+  ],
+  "interactions": [
+   "Adds with [Poison Ring](Poison_Ring.md).",
+   "Good with [Poisonous Armor](Poisonous_Armor.md) and poison mods."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c97920 (apply debuffs): if the damaging character is a player: poison cap (character +0x6c8) = max(cap, RoundToInt(250 x (1 + Toxic + PoisonRing))); poison stacks = min(cap, stacks + new x DebuffStackMultiplier)",
+   "0x140c96d90 (character constructor): poison cap starts at 200"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ValuedCustomer": {
+  "summary": "Permanently gain max health when you buy from shops.",
+  "effect": "Every time you **buy something** in a shop, your max health goes up by **30 per level**. The gain goes into your **base max health**, so it is permanent (it stays if you later lose the perk) and it is multiplied by your max health multiplier (for example [Banana](Banana.md)).",
+  "stats": [
+   [
+    "Max health per purchase",
+    "+30 per level"
+   ]
+  ],
+  "details": [
+   "Counts any paid shop pedestal purchase, whether paid with crystals, keys or health, and also purchases made free by [Barter Ring](Barter_Ring.md).",
+   "Free (0 price) items do not count.",
+   "Also triggers when you use an Enhancement [totem](Totems.md). Reroll, Upgrade and Gamble totems don't count."
+  ],
+  "interactions": [
+   "[Special Delivery](Special_Delivery.md) gives more things to buy; [Tony's Black Card](Tonys_Black_Card.md) makes them cheaper.",
+   "[Banana](Banana.md) multiplies the gains."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d20f60 (shop pedestal bought): if cost > 0 -> pay (crystals / keys / health, or free with Barter Ring) -> 0x140d02650(PS, GetBuff(ValuedCustomer), 4)",
+   "0x140c93250 (totem interaction): after paying the totem's crystal Cost -> same call",
+   "0x140c93d5b (Enhancement branch of Totem Interact 0x140c93250) and 0x140d211b1 (shop purchase): the only two places that trigger it"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Vitality": {
+  "summary": "More damage while your health is high.",
+  "effect": "Adds **+30% damage per level** while you are on **high health** (more than 75% of your max health). [Ring Of Deceit](Ring_Of_Deceit.md) makes you always count as high health.\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+30% per level"
+   ],
+   [
+    "Condition",
+    "health above 75% of max"
+   ]
+  ],
+  "details": [
+   "Exactly 75% is not enough; it must be above.",
+   "Pickup tag: High Health."
+  ],
+  "interactions": [
+   "Healing perks help keep it active.",
+   "[Ring Of Deceit](Ring_Of_Deceit.md) keeps it always on."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0 / 0x140d07fe0: if 0x140c98980 (current health > 0.75 x max) or Ring Of Deceit -> add GetBuff(Vitality)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Weightlifter": {
+  "summary": "More damage, but you move slower.",
+  "effect": "Adds **+30% damage per level**, but lowers movement speed by **8% per level** (both straight lines).\n\nIt adds to your other \"+% damage\" bonuses instead of multiplying them (see [Damage](Damage.md)).\n\nYour movement speed multiplier is `1 + Speed Demon + Ring Of Swiftness - Weightlifter - Ring Of Tankiness - Hoarder Backpack penalty`, all added together, with a minimum of 1%. See [Movement](Movement.md).",
+  "stats": [
+   [
+    "Damage",
+    "+30% per level"
+   ],
+   [
+    "Movement speed",
+    "-8% per level (additive)"
+   ]
+  ],
+  "details": [
+   "At level 13 the speed penalty alone would pass 100%; speed can not go below 1%."
+  ],
+  "interactions": [
+   "[Speed Demon](Speed_Demon.md) and [Ring Of Swiftness](Ring_Of_Swiftness.md) offset the slowdown.",
+   "Lowers [Speed Is Power](Speed_Is_Power.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d055f0: add GetBuff(Weightlifter)",
+   "0x140d074f0: speed -= GetDebuff(Weightlifter)"
+  ],
+  "confidence": "code"
+ }
+}

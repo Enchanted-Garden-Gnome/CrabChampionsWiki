@@ -1,0 +1,19 @@
+Your melee weapon is the third slot next to your gun and your ability. You pick it before the run, and only the [Claw](Claw.md) is available from the start; the others must be [unlocked](Unlocks.md).
+
+Every melee weapon works the same way (full details on [Melee](Melee.md)):
+
+- Press melee when the cooldown is ready. Holding the button attacks again as soon as the cooldown ends.
+- The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing; the others hit once. See [Hit timing](Melee.md#hit-timing).
+- When a hit lands, **everything within the weapon's range of the blade is hit**: a full sphere, not a cone, and walls do not block it.
+- Melee damage has **no distance falloff**. Knockback is full within 1 m and drops to half at the edge.
+- The "melee mod debuff multiplier" scales the stacks from elemental [melee mods](Melee_Mods.md) such as [Fire Claws](Fire_Claws.md).
+- Some weapons also launch you ([Katana](Katana.md), [Baseball Bat](Baseball_Bat.md)) or jump and slam ([Hammer](Hammer.md), [Pickaxe](Pickaxe.md)).
+
+| Weapon | Damage per hit | Cooldown | Range | Knockback | Elemental x | Extra |
+|---|---|---|---|---|---|---|
+| [Claw](Claw.md) | 100 | 2 s | 20 m | 7500 | x4 | none |
+| [Dagger](Dagger.md) | 32, 5 hits | 1 s | 12.5 m | 1000 | x0.66 | none |
+| [Katana](Katana.md) | 33, 4 hits | 4 s | 22.5 m | 1000 | x1.5 | dash 25 m/s forward, 20 m/s up |
+| [Baseball Bat](Baseball_Bat.md) | 25 | 5 s | 25 m | 7500 | x5 | free [Knockback Claws](Knockback_Claws.md) level 3 |
+| [Hammer](Hammer.md) | 150 | 6 s | 25 m | 7500 | x6 | jump + slam, 2 s damage area |
+| [Pickaxe](Pickaxe.md) | 50 | 5 s | 7.5 m | 750 | x2 | hop + slam, 8 quakes out to 60 m |

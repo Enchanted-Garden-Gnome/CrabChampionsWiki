@@ -1,0 +1,17 @@
+**Ability mods** change your [ability](Abilities.md). Like other items they have levels: picking up the same mod again raises its level (see [Inventory](Inventory.md) for slots; a player starts with room for 12 ability mods). The [Ability Specialist](Ability_Specialist.md) relic makes them much more likely (x15 weight) to appear in [loot](Loot.md).
+
+They come in a few kinds:
+
+- **Damage mods** (Damage Explosion, Iron, Fast, Big, Chaotic, Glue, Time, Imploding Explosion, Orbiting Ability): each adds its % to one shared ability damage multiplier (the bonuses are added, not multiplied). Most also change how the ability flies. The "+X damage" in their text is that bonus applied to your current ability's base explosion damage.
+- **Cooldown and charges**: [Heat Sink](Heat_Sink.md), [Grenadier](Grenadier.md), and the downside of [Iron Explosion](Iron_Explosion.md).
+- **Flight and size**: [Bouncing Explosion](Bouncing_Explosion.md), [Homing Ability](Homing_Ability.md), and [Bigger Boom](Bigger_Boom.md) for a bigger explosion.
+- **Extra copies**: [Triple Ability](Triple_Ability.md), [Split Ability](Split_Ability.md), [Targeting Explosion](Targeting_Explosion.md), [Clone Explosion](Clone_Explosion.md), [Layered Explosion](Layered_Explosion.md).
+- **Explosion spawns**: everything named "... Explosion", "... Blast", turrets, strikes, drills and mushrooms. They create something every time the ability explodes.
+
+Rules for explosion spawns:
+
+- They trigger on explosions of the main ability and its *duplicates* (Split and Targeting copies), including extra explosions from [Bouncing Explosion](Bouncing_Explosion.md) and [Layered Explosion](Layered_Explosion.md). Clones and things spawned by mods never trigger them.
+- Their damage is `base x mod level` and is **not** raised by the ability damage mods or [Bigger Boom](Bigger_Boom.md). Their damage type is usually *Lesser*: your global [damage](Damage.md) bonuses still apply and they can [crit](Critical_Hits.md), but Lesser crits are throttled. The barrels, landmines and mushrooms are the exception: their blast is Radial damage (no crit throttle).
+- Projectile spawns (bubbles, daggers, sparks, thorns, spinning blades) deal touch damage every 0.05 s; the "per second" in their text is that damage x 20.
+- Destructibles (barrels, landmines, mushrooms) are capped at 300 alive and turrets at 75 alive, game-wide. Turrets last about 8 s (see [Turrets](Turrets.md)).
+- On piercing abilities they only trigger on the first enemy hit.

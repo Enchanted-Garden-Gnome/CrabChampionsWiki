@@ -1,0 +1,1103 @@
+{
+ "DA_Relic_IceRing": {
+  "summary": "Your hits apply 3.5x as many Ice stacks, but your Fire never applies at all.",
+  "effect": "Every hit you deal applies **3.5x as many [Ice](Status_Effects.md#ice) stacks** (x(1 + 2.5 + [Ice Cold](Ice_Cold.md))).\n\nThe price: your hits **never apply Fire stacks** (their Fire count is set to 0), so your fire shots, auras and explosions stop burning. Their normal damage still hits.",
+  "stats": [
+   [
+    "Ice stacks per hit",
+    "x3.5 (x(1 + 2.5 + Ice Cold))"
+   ],
+   [
+    "Fire stacks per hit",
+    "0"
+   ]
+  ],
+  "details": [
+   "Element \"strength\" = the number of stacks each hit applies. The ring multiplies that number on every hit you deal (shots, explosions, auras, melee, abilities), rounded to whole stacks; it is added to the matching perk, not multiplied: stacks x (1 + perk + 2.5).",
+   "Only offered when you already own an item with the same pickup tag; spawn weight 0.5 (most Epic relics 0.3).",
+   "With both this ring and the Fire Ring you apply neither Ice nor Fire.",
+   "Ice has no stack limit on enemies, but elites and bosses are never frozen (their stacks still shatter for damage)."
+  ],
+  "interactions": [
+   "[Ice Cold](Ice_Cold.md): adds +25% per level to the same multiplier.",
+   "[Fire Ring](Fire_Ring.md): cancels your Fire; taking both removes both elements.",
+   "Any Fire item ([Fire Shot](Fire_Shot.md), [Fire Aura](Fire_Aura.md), [Firestarter](Firestarter.md), ...) becomes useless for its burn."
+  ],
+  "code": [
+   "0x140d02fc0 (player outgoing-damage modifier): Ice stack multiplier = 1 + Ice Cold(perk 46) + Ice Ring(relic 38); set to 0 if Fire Ring (relic 39) is owned (inline loop 0x140d033b8). Fire multiplier set to 0 if Ice Ring owned (0x140d0341e). Stacks rounded with RoundToInt.",
+   "0x140c97920 ACrabC::ApplyDebuffs: Ice stacks are added without a cap."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_FireRing": {
+  "summary": "Your hits apply 3.5x as many Fire stacks, but your Ice never applies at all.",
+  "effect": "Every hit you deal applies **3.5x as many [Fire](Status_Effects.md#fire) stacks** (x(1 + 2.5 + [Firestarter](Firestarter.md))).\n\nThe price: your hits **never apply Ice stacks** (their Ice count is set to 0), so your ice items no longer freeze enemies or deal shatter damage.",
+  "stats": [
+   [
+    "Fire stacks per hit",
+    "x3.5 (x(1 + 2.5 + Firestarter))"
+   ],
+   [
+    "Ice stacks per hit",
+    "0"
+   ]
+  ],
+  "details": [
+   "Element \"strength\" = the number of stacks each hit applies. The ring multiplies that number on every hit you deal (shots, explosions, auras, melee, abilities), rounded to whole stacks; it is added to the matching perk, not multiplied: stacks x (1 + perk + 2.5).",
+   "Only offered when you already own an item with the same pickup tag; spawn weight 0.5 (most Epic relics 0.3).",
+   "With both this ring and the Ice Ring you apply neither Fire nor Ice."
+  ],
+  "interactions": [
+   "[Firestarter](Firestarter.md): +25% per level to the same multiplier.",
+   "[Ice Ring](Ice_Ring.md): cancels your Fire, as this ring cancels your Ice.",
+   "Ice items such as [Ice Shot](Ice_Shot.md), [Ice Aura](Ice_Aura.md), [Ice Cold](Ice_Cold.md) and [Icebreaker](Icebreaker.md) lose their effect."
+  ],
+  "code": [
+   "0x140d02fc0: Fire stack multiplier = 1 + Firestarter(perk 47) + Fire Ring(relic 39); 0 if Ice Ring (relic 38) owned. Ice multiplier 0 if Fire Ring owned."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_LightningRing": {
+  "summary": "Your hits apply 3.5x as many Lightning stacks, but your Poison never applies at all.",
+  "effect": "Every hit you deal applies **3.5x as many [Lightning](Status_Effects.md#lightning) stacks** (x(1 + 2.5 + [High Voltage](High_Voltage.md))).\n\nThe price: your hits **never apply Poison stacks** (their Poison count is set to 0).",
+  "stats": [
+   [
+    "Lightning stacks per hit",
+    "x3.5 (x(1 + 2.5 + High Voltage))"
+   ],
+   [
+    "Poison stacks per hit",
+    "0"
+   ]
+  ],
+  "details": [
+   "Element \"strength\" = the number of stacks each hit applies. The ring multiplies that number on every hit you deal (shots, explosions, auras, melee, abilities), rounded to whole stacks; it is added to the matching perk, not multiplied: stacks x (1 + perk + 2.5).",
+   "Only offered when you already own an item with the same pickup tag; spawn weight 0.5 (most Epic relics 0.3).",
+   "With both this ring and the Poison Ring you apply neither Lightning nor Poison."
+  ],
+  "interactions": [
+   "[High Voltage](High_Voltage.md): +25% per level to the same multiplier.",
+   "[Poison Ring](Poison_Ring.md): they cancel each other.",
+   "Poison items ([Poison Shot](Poison_Shot.md), [Poison Aura](Poison_Aura.md), [Toxic](Toxic.md), [Lingering Fumes](Lingering_Fumes.md)) lose their effect."
+  ],
+  "code": [
+   "0x140d02fc0: Lightning multiplier = 1 + High Voltage(perk 48) + Lightning Ring(relic 40); 0 if Poison Ring (41) owned (0x140d03498). Poison multiplier 0 if Lightning Ring owned (0x140d034e9)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_PoisonRing": {
+  "summary": "Your hits apply 3.5x as many Poison stacks and enemies hold far more, but your Lightning never applies.",
+  "effect": "Every hit you deal applies **3.5x as many [Poison](Status_Effects.md#poison) stacks** (x(1 + 2.5)).\n\nIt also raises how much Poison an enemy can hold: when your poison lands, the enemy's cap becomes at least 250 x (1 + 2.5 + [Toxic](Toxic.md)) = **875** with the ring alone (normally 200, or 250 after any player poison).\n\nThe price: your hits **never apply Lightning stacks**.",
+  "stats": [
+   [
+    "Poison stacks per hit",
+    "x3.5"
+   ],
+   [
+    "Enemy max Poison stacks",
+    "875 (250 x (1 + 2.5 + Toxic))"
+   ],
+   [
+    "Lightning stacks per hit",
+    "0"
+   ]
+  ],
+  "details": [
+   "Element \"strength\" = the number of stacks each hit applies. The ring multiplies that number on every hit you deal, rounded to whole stacks.",
+   "No perk adds to Poison stacks per hit; [Toxic](Toxic.md) only raises the cap.",
+   "The cap only goes up: each of your poison hits sets it to max(current cap, round(250 x (1 + Toxic + 2.5))).",
+   "Only offered when you already own an item with the same pickup tag; spawn weight 0.5 (most Epic relics 0.3).",
+   "With both this ring and the Lightning Ring you apply neither Poison nor Lightning."
+  ],
+  "interactions": [
+   "[Toxic](Toxic.md): +40% per level to the cap formula (not to stacks per hit).",
+   "[Lightning Ring](Lightning_Ring.md): they cancel each other.",
+   "[Lingering Fumes](Lingering_Fumes.md): more stacks on a dying enemy means a bigger spread."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d02fc0: Poison stack multiplier = 1 + Poison Ring(relic 41); 0 if Lightning Ring (40) owned.",
+   "0x140c97920 ACrabC::ApplyDebuffs: on a Poison hit from a player, PoisonCap(C+0x6C8) = max(cap, RoundToInt(250*(1 + Toxic(perk 49) + Poison Ring))) (constants 500 / 500.5 at 0x140c97b8d). Poison added = stacks*DebuffStackMultiplier, clamped to the cap.",
+   "0x140c96d90 ACrabC constructor: C+0x6C8 = 200, DebuffStackLimit = 99 (enemies' data override it to 999999999)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_ArcaneRing": {
+  "summary": "Your hits apply 3.5x as many Arcane stacks, with no downside.",
+  "effect": "Every hit you deal applies **3.5x as many [Arcane](Status_Effects.md#arcane) stacks** (x(1 + 2.5 + [Potent Magic](Potent_Magic.md))).\n\nUnlike the other element rings it has **no drawback**.",
+  "stats": [
+   [
+    "Arcane stacks per hit",
+    "x3.5 (x(1 + 2.5 + Potent Magic))"
+   ]
+  ],
+  "details": [
+   "Element \"strength\" = the number of stacks each hit applies. The ring multiplies that number on every hit you deal (shots, explosions, auras, melee, abilities), rounded to whole stacks; it is added to the matching perk, not multiplied: stacks x (1 + perk + 2.5).",
+   "Only offered when you already own an item with the same pickup tag; spawn weight 0.5 (most Epic relics 0.3)."
+  ],
+  "interactions": [
+   "[Potent Magic](Potent_Magic.md): +25% per level to the same multiplier.",
+   "Arcane sources: [Arcane Shot](Arcane_Shot.md), [Arcane Blast](Arcane_Blast.md), [Arcane Claws](Arcane_Claws.md), [Arcane Wand](Arcane_Wand.md)."
+  ],
+  "code": [
+   "0x140d02fc0: Arcane multiplier = 1 + Potent Magic(perk 50) + Arcane Ring(relic 42); never zeroed."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_TimeRing": {
+  "summary": "The over-time part of damage-over-time hits is multiplied by 2.5.",
+  "effect": "Hits marked as damage over time ([Time Shot](Time_Shot.md), [Time Bolt](Time_Bolt.md), [Time Explosion](Time_Explosion.md), [Time Claws](Time_Claws.md)) deal 5% at once and put 95% into a pool on the enemy that drains over time (see [Status Effects](Status_Effects.md#damage-over-time-pool)).\n\nWith Time Ring the pooled part is **multiplied by 2.5**, so a time hit deals 0.05 + 0.95 x 2.5 = **2.425x** its damage in total.",
+  "stats": [
+   [
+    "Pooled (over-time) damage",
+    "x2.5 (+150%)"
+   ],
+   [
+    "Total damage of a time hit",
+    "x2.425"
+   ],
+   [
+    "Pool payout",
+    "7.5% of the pool (at least 1) every 0.15 s"
+   ]
+  ],
+  "details": [
+   "Only your own hits (checked on the damage causer).",
+   "Only offered when you own an item with the DamageOverTime tag.",
+   "Pool ticks are DOT damage: they crit at 15% of your crit chance."
+  ],
+  "interactions": [
+   "[Critical Hits](Critical_Hits.md): DOT ticks crit at 15% of the normal chance."
+  ],
+  "notes": [
+   "The text says \"+250%\" (x3.5). The game multiplies the pooled part by 2.5 (+150%). Measured in a real run: a 1000-damage time hit dealt 1,111 in total without the ring and 2,692 with it (x2.42)."
+  ],
+  "code": [
+   "0x140c99fd0 (ACrabC take-damage, health part): hits with damage tag DOT(2): pool += 0.95*dmg (x Time Ring buff 2.5 if the attacker's PS owns relic 34), immediate dmg = 0.05*dmg. Pool at C+0x68C.",
+   "0x140c9c320 status tick (0.15 s): deals max(1, 7.5% of pool) as DOT damage."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_LingeringFumes": {
+  "summary": "When an enemy with more than 20 Poison stacks dies, 25% of its stacks spread to enemies within 20 m.",
+  "effect": "When you kill an enemy with **more than 20 Poison stacks**, **25% of its stacks** (rounded) are applied to every enemy within **20 m (2000 units)**. The burst deals no damage; it only spreads [Poison](Status_Effects.md#poison).",
+  "stats": [
+   [
+    "Stacks spread",
+    "25% of the dead enemy's Poison stacks (rounded)"
+   ],
+   [
+    "Minimum stacks needed",
+    "more than 20"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ]
+  ],
+  "details": [
+   "The killer must own the relic.",
+   "The 20-stack minimum and 20 m radius are hidden numbers (not in the text).",
+   "Only offered when you own a Poison-tagged item."
+  ],
+  "interactions": [
+   "[Poison Ring](Poison_Ring.md) and [Toxic](Toxic.md): more stacks on the dying enemy, bigger spread.",
+   "Probably: the burst is a normal hit by you, so Poison Ring multiplies its stacks, [Lightning Ring](Lightning_Ring.md) zeroes them, and [Magnify](Magnify.md) / [AOE Ring](AOE_Ring.md) enlarge it (not verified)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c81330 enemy death handler: if enemy PoisonStack (C+0x70C) > 20 and killer PS has relic 43: radial debuff (damage 0, type Lesser, Poison stacks = RoundToInt(0.25*stacks)), radius 2000, via 0x140d10a10."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfFury": {
+  "summary": "+50% to the global damage multiplier for 5 seconds after each kill.",
+  "effect": "For **5 seconds** after you eliminate an enemy, your damage gets **+50%** in the \"global damage multiplier\" group (each kill restarts the 5 s). That group multiplies all your other damage bonuses; Ring of Fury adds to it together with [Glass Cannon](Glass_Cannon.md), [Brute Force](Brute_Force.md), [Big Bones](Big_Bones.md), [Damage Seeker](Damage_Seeker.md) and [Up The Ante](Up_The_Ante.md). See [Damage](Damage.md).",
+  "stats": [
+   [
+    "Bonus",
+    "+50% global damage multiplier"
+   ],
+   [
+    "Duration",
+    "5 s after a kill (refreshed by each kill)"
+   ]
+  ],
+  "details": [
+   "Damage = (normal damage bonuses) x (1 + Greed damage perks + 0.5 while active).",
+   "Any of your kills counts (bullets, explosions, auras, damage over time).",
+   "The 5 s is hard-coded; the 50% is the relic's value."
+  ],
+  "interactions": [
+   "[All You Can Eat](All_You_Can_Eat.md) uses the same kill timer.",
+   "Greed damage perks add to Fury's 50% instead of multiplying it."
+  ],
+  "code": [
+   "0x140d055f0 PS damage multiplier: if PS+0x360 (last elimination time) + 5.0 > world time, adds relic 35 buff (0.5) to the 'greed' multiplier group.",
+   "0x140d0b7f0 sets PS+0x360; called from 0x140ce9f1c (PlayerController, damage-dealt notification) when hit type == Elimination(5). PS+0x360 starts at -1000000 (0x140d0b800)."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Multiplayer: the kill time is set by a client-side notification, so for guests it may only update on their own machine (not verified)."
+  ]
+ },
+ "DA_Relic_RingOfPower": {
+  "summary": "Gun damage x5, but your fire-rate multiplier loses 0.8.",
+  "effect": "Your **weapon damage multiplier is x5** (+400%).\n\nThe price: **0.8 is subtracted from your fire-rate multiplier**. With nothing else you shoot at 20% speed, so damage per second stays about the same but each shot hits 5x harder. Because the -0.8 is flat, fire-rate bonuses become strong: with +100% from mods you shoot at 1.2x, not 0.4x.",
+  "stats": [
+   [
+    "Weapon damage",
+    "x5"
+   ],
+   [
+    "Fire-rate multiplier",
+    "-0.8 (additive)"
+   ],
+   [
+    "Lowest fire-rate multiplier",
+    "0.05"
+   ]
+  ],
+  "details": [
+   "Weapon damage = (1 + weapon-mod damage bonuses) x 5 x (1 - [Trigger Ring](Trigger_Ring.md) 0.9) x ...",
+   "Fire-rate multiplier = 1 + fire-rate bonuses - 0.8, at least 0.05 (and at most 500 shots per second).",
+   "Only your gun's main shots: not melee, abilities, or extra projectiles from weapon mods.",
+   "Slower shooting makes a magazine last 5x longer."
+  ],
+  "interactions": [
+   "[Trigger Ring](Trigger_Ring.md): together: damage x0.5, fire rate 1 + 2.5 - 0.8 = 2.7x.",
+   "Fire-rate items ([Rapid Fire](Rapid_Fire.md), [Juiced](Juiced.md), [Turbo Ring](Turbo_Ring.md), [Adrenaline Amulet](Adrenaline_Amulet.md)) offset the penalty one for one."
+  ],
+  "code": [
+   "0x140d08090 weapon damage multiplier: x(1 + relic 33 buff 4.0) x (1 - relic 76 debuff 0.9).",
+   "0x140d4eb00 ACrabWeapon stat update: fire-rate mult -= relic 33 GetDebuff (0.8, no level scaling); clamp min 0.05; interval = 1/min(mult*BaseFireRate, 500)."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says \"fire rate reduced by 80%\"; code subtracts 0.8 from the summed fire-rate multiplier, so with other fire-rate bonuses you lose much less than 80%."
+  ]
+ },
+ "DA_Relic_TriggerRing": {
+  "summary": "Fire-rate multiplier +2.5 (3.5x speed), but gun damage x0.1.",
+  "effect": "Adds **+2.5 to your fire-rate multiplier** (3.5x the normal rate with nothing else).\n\nThe price: your **weapon damage is x0.1** (-90%). Plain damage per second drops to about 35%, but everything that happens per hit happens 3.5x as often: weapon mod chances, status stacks (stack counts don't depend on damage), on-hit perks.",
+  "stats": [
+   [
+    "Fire-rate multiplier",
+    "+2.5 (additive)"
+   ],
+   [
+    "Weapon damage",
+    "x0.1"
+   ],
+   [
+    "Max shots per second",
+    "500"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed)).",
+   "Magazine size is unchanged, so you reload 3.5x as often.",
+   "The x0.1 multiplies the whole weapon damage multiplier, so damage bonuses don't offset it.",
+   "Extra projectiles from weapon mods are not reduced (they don't use the weapon damage multiplier)."
+  ],
+  "interactions": [
+   "[Ring of Power](Ring_Of_Power.md): together: damage x0.5, fire rate 2.7x.",
+   "[Ammo Cache](Ammo_Cache.md) / [All You Can Eat](All_You_Can_Eat.md) help with the extra ammo use.",
+   "Elemental items and [Ice Ring](Ice_Ring.md)/[Fire Ring](Fire_Ring.md) etc.: stacks per hit are not reduced, so status builds love it."
+  ],
+  "code": [
+   "0x140d4eb00: fire-rate mult += relic 76 GetBuff (2.5).",
+   "0x140d08090: weapon damage x (1 - relic 76 GetDebuff 0.9)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfPrecision": {
+  "summary": "Critical hits deal 2.5x more (crit damage 5x instead of 2x).",
+  "effect": "Your [critical hit](Critical_Hits.md) multiplier gets **+1.5**: crits deal **5x** instead of 2x.\n\nCrit damage = (2 + [Power Punch](Power_Punch.md)) x (1 + [Critical Thinking](Critical_Thinking.md) + 1.5).",
+  "stats": [
+   [
+    "Crit damage",
+    "2x -> 5x"
+   ],
+   [
+    "Bonus",
+    "+1.5 in the (1 + Critical Thinking + ...) factor"
+   ]
+  ],
+  "details": [
+   "Does not change crit chance.",
+   "Only offered when you own a Critical-tagged item."
+  ],
+  "interactions": [
+   "[Critical Thinking](Critical_Thinking.md) (additive with it)",
+   "[Power Punch](Power_Punch.md) (multiplied by it)",
+   "[Mega Crit](Mega_Crit.md) (x3 on top)"
+  ],
+  "code": [
+   "0x140d04010 crit roll: on crit, damage *= (2 + Power Punch) * (1 + Critical Thinking + relic 37 buff 1.5); Mega Crit x3.",
+   "0x140d04fd0 same formula for the stats display."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_OverspillGoblet": {
+  "summary": "Crit chance -25 points, but every hit rolls for a crit 3 times.",
+  "effect": "Your [critical hit](Critical_Hits.md) chance is lowered by **25 percentage points** (60% becomes 35%), but every hit **rolls 3 times** and crits if any roll succeeds: real chance = 1 - (1 - p)^3 with p after the -25.\n\nGood with high crit chance, bad with low: **below 25% you never crit**.",
+  "stats": [
+   [
+    "Crit chance",
+    "-25 points"
+   ],
+   [
+    "Rolls",
+    "3"
+   ],
+   [
+    "Example",
+    "50% -> 25% x3 rolls = 57.8%; 75% -> 50% = 87.5%; 30% -> 5% = 14.3%"
+   ]
+  ],
+  "details": [
+   "The -25 is applied before the x0.15 for damage-over-time hits.",
+   "[Ring Of Wisdom](Ring_Of_Wisdom.md)'s stored bonus counts before the -25.",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed)).",
+   "Only offered when you own a Critical-tagged item."
+  ],
+  "interactions": [
+   "[Sharpshooter](Sharpshooter.md), [Hot Shot](Hot_Shot.md), [Full Focus](Full_Focus.md), [Ring of Wisdom](Ring_Of_Wisdom.md) raise the chance first.",
+   "[Anti Crit](Anti_Crit.md) lowers it further."
+  ],
+  "code": [
+   "0x140d04010: rolls = 3 if relic 75 owned; chance = (1 + Sharpshooter + Full Focus(if aiming) + Hot Shot - Anti Crit + Ring of Wisdom stored) - relic 75 GetDebuff(25); x0.15 for DOT; roll up to 3 times with 0x140d1a040.",
+   "0x140d04e90: displayed crit chance includes the -25."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfWisdom": {
+  "summary": "+2 crit chance points (permanently) for every arena island you clear.",
+  "effect": "Each time you clear an **Arena** island while holding this relic, your [critical hit](Critical_Hits.md) chance goes up by **2 percentage points** for the rest of the run. Islands cleared before you got it don't count.",
+  "stats": [
+   [
+    "Gain",
+    "+2 crit chance points per Arena island cleared"
+   ]
+  ],
+  "details": [
+   "Only Arena islands; Horde, Demolition, Elite, Boss and other islands give nothing.",
+   "The bonus counts before [Overspill Goblet](Overspill_Goblet.md)'s -25 and the x0.15 for damage-over-time hits."
+  ],
+  "interactions": [
+   "[Turbo Ring](Turbo_Ring.md) and [Ring of Dividends](Ring_Of_Dividends.md) trigger at the same moment (island cleared).",
+   "[Fortitude](Fortitude.md) is the max-health version."
+  ],
+  "code": [
+   "0x140cc8fb0 island cleared: if island type == Arena(4) and PS owns relic 36: AccumulatedBuff += 2, message 'Ring Of Wisdom increased critical hit chance by %d%%'.",
+   "0x140d04010 / 0x140d04e90: crit chance uses the relic's AccumulatedBuff (entry +0x20)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_TurboRing": {
+  "summary": "+3% fire rate (permanently) for every arena island you clear.",
+  "effect": "Each time you clear an **Arena** island while holding this relic, your fire-rate multiplier goes up by **+0.03 (3%)** for the rest of the run, added like other fire-rate bonuses.",
+  "stats": [
+   [
+    "Gain",
+    "+3% fire rate per Arena island cleared"
+   ]
+  ],
+  "details": [
+   "Only Arena islands (not Horde, Demolition, Elite, Boss...)."
+  ],
+  "interactions": [
+   "[Ring of Wisdom](Ring_Of_Wisdom.md) / [Ring of Dividends](Ring_Of_Dividends.md) trigger at the same moment."
+  ],
+  "code": [
+   "0x140cc8fb0: Arena clear -> relic 49 AccumulatedBuff += 0.03, message 'Turbo Ring increased fire rate by %d%%'.",
+   "0x140d4eb00: fire-rate mult += relic 49 AccumulatedBuff (0x140d07d30 reads entry +0x20)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfReloading": {
+  "summary": "Reload time -60% (reload takes 40% of the normal time).",
+  "effect": "Your reload takes **60% less time**. This adds to other reload bonuses, and reload time can't go below **33%** of the weapon's base.",
+  "stats": [
+   [
+    "Reload time",
+    "x(1 - 0.6 - other bonuses), min x0.33"
+   ]
+  ],
+  "details": [
+   "Reload time = base x max(0.33, 1 - [Juiced](Juiced.md) - [Adrenaline Amulet](Adrenaline_Amulet.md) 0.25 - 0.6). The animation speeds up to match.",
+   "With this ring only 0.07 more reduction from other items helps before the floor."
+  ],
+  "interactions": [
+   "[Juiced](Juiced.md), [Adrenaline Amulet](Adrenaline_Amulet.md): add to the same reduction, same floor."
+  ],
+  "code": [
+   "0x140d50ef0 reload start: mult = ReloadDuration * max(0.33, 1 - weapon mod 59 buff - relic 8 buff - relic 50 buff 0.6)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_AmmoCache": {
+  "summary": "Magazine size doubled (after all other magazine changes).",
+  "effect": "Your gun's **magazine size is doubled**, applied last, after [Big Mag](Big_Mag.md) and [High Caliber](High_Caliber.md).",
+  "stats": [
+   [
+    "Magazine size",
+    "x2"
+   ]
+  ],
+  "details": [
+   "Magazine = max(1, round(base x (1 + Big Mag - High Caliber penalty))) x 2.",
+   "Weapons with an infinite magazine are not affected."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md), [High Caliber](High_Caliber.md)",
+   "[All You Can Eat](All_You_Can_Eat.md), [Trigger Ring](Trigger_Ring.md)"
+  ],
+  "code": [
+   "0x140d4eb00: clip (weapon+0x2D4) = max(1, RoundToInt(BaseClipSize * (1 + weapon mod 13 buff - weapon mod 14 debuff))); x2 if relic 44 owned."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_AllYouCanEat": {
+  "summary": "Shooting uses no ammo for 3 seconds after each kill.",
+  "effect": "For **3 seconds** after you eliminate an enemy, your shots **use no ammo**. Each kill restarts the timer.",
+  "stats": [
+   [
+    "Duration",
+    "3 s after a kill (BaseBuff)"
+   ]
+  ],
+  "details": [
+   "Same kill timer as [Ring Of Fury](Ring_Of_Fury.md); any of your kills counts.",
+   "Shots still count as fired for items that count shots."
+  ],
+  "interactions": [
+   "[Ring of Fury](Ring_Of_Fury.md) (same timer)",
+   "[Ammo Cache](Ammo_Cache.md)",
+   "[Trigger Ring](Trigger_Ring.md) (empties the magazine fast)"
+  ],
+  "code": [
+   "0x140d53580 weapon fire/use-ammo: if relic 45 buff (3) + PS+0x360 > world time, skip the ammo decrement (weapon+0x2F8)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_FullMetalJacket": {
+  "summary": "All your damage ignores enemy armor plates and shields.",
+  "effect": "Every hit you deal **pierces armor plates and shields**:\n\n- against an enemy with **armor plates**, the damage skips the plates and goes straight to health (the plates stay);\n- against a **Shielded** enemy, the hit goes through the shield (normally only melee hits, which break it, and Unblockable hits get through).",
+  "stats": [],
+  "details": [
+   "All your damage types (bullets, explosions, abilities, melee, damage over time).",
+   "It ignores the shield; it does not break it."
+  ],
+  "interactions": [
+   "[Enemy Buffs](Enemy_Buffs.md): Shielded and Armored enemies.",
+   "[Elite Enemies](Elite_Enemies.md)"
+  ],
+  "code": [
+   "0x140d02fc0: if relic 31 owned and the damaged actor is a CrabC, add damage tag 6 (ArmorAndShieldPenetration) (0x140d032e8).",
+   "0x140c77df0 health component: armor plate damage is skipped when the hit has tag 6 or type Unblockable.",
+   "0x140c850a0 enemy take-damage: a Shielded enemy (EnemyBuff 1) ignores non-melee hits unless they have tag 6 (0x140c85424)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_CrushingBlow": {
+  "summary": "Damage x4 to enemies above 75% health, but x0.5 to everything else.",
+  "effect": "Your damage is **x4** against enemies **above 75% health** and **x0.5** against enemies at 75% or less. It multiplies your final damage (after all other bonuses and crits): a huge opener, a big penalty when finishing enemies.\n\nWith [Ring Of Deceit](Ring_Of_Deceit.md) it is **always x4**, whatever the enemy's health.",
+  "stats": [
+   [
+    "High-health damage",
+    "x4 (health > 75%)"
+   ],
+   [
+    "Other damage",
+    "x0.5 (x4 with Ring Of Deceit)"
+   ]
+  ],
+  "details": [
+   "Only health counts, not armor plates.",
+   "Objects that are not characters (crystals, rocks) take normal damage.",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [],
+  "code": [
+   "0x140d02fc0 end: if relic 74 owned and target is a CrabC: x4 if target health > 0.75*max (0x140c98980) or PS owns relic 6 (Ring of Deceit), else x0.5; then the whole multiplier is floored at 0.01 and applied."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfDefense": {
+  "summary": "You take 30% less damage.",
+  "effect": "All damage you take is reduced by **30%**. This adds to other damage reductions (not multiplied), and you always take at least **25%** of a hit.",
+  "stats": [
+   [
+    "Damage reduction",
+    "30% (additive)"
+   ],
+   [
+    "Max total reduction",
+    "75%"
+   ]
+  ],
+  "details": [
+   "Incoming damage = max(0.25, 1 + [Hot Shot](Hot_Shot.md) + [Brute Force](Brute_Force.md) penalties - [Hard Target](Hard_Target.md) - [Survivor](Survivor.md) - 0.3 - [Sand Shield](Sand_Shield.md) 0.4 while sliding)."
+  ],
+  "interactions": [
+   "[Hard Target](Hard_Target.md), [Survivor](Survivor.md), [Sand Shield](Sand_Shield.md): add to the same reduction.",
+   "[Hot Shot](Hot_Shot.md), [Brute Force](Brute_Force.md): their extra damage taken is subtracted from it."
+  ],
+  "code": [
+   "0x140d05e10 PS incoming damage multiplier: 1 + perk 19 debuff + perk 120 debuff - perk 13 buff - perk 76 buff*0.01 - relic 28 buff (0.3) - relic 29 buff (0.4, only while bIsSliding) ; maxss 0.25."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_SandShield": {
+  "summary": "You take 40% less damage while sliding.",
+  "effect": "While you are **sliding**, damage you take is reduced by **40%**. It adds to other damage reductions, and you always take at least 25% of a hit.",
+  "stats": [
+   [
+    "Damage reduction",
+    "40% while sliding (additive)"
+   ],
+   [
+    "Max total reduction",
+    "75%"
+   ]
+  ],
+  "details": [
+   "Incoming damage = max(0.25, 1 + [Hot Shot](Hot_Shot.md) + [Brute Force](Brute_Force.md) penalties - [Hard Target](Hard_Target.md) - [Survivor](Survivor.md) - [Ring Of Defense](Ring_Of_Defense.md) 0.3 - 0.4 while sliding).",
+   "Checked at the moment of the hit."
+  ],
+  "interactions": [
+   "[Ring of Defense](Ring_Of_Defense.md): 30% + 40% = 70% while sliding.",
+   "[Powerslide](Powerslide.md), [Fireslide](Fireslide.md): other slide items.",
+   "[Movement](Movement.md)"
+  ],
+  "code": [
+   "0x140d05e10: subtract relic 29 buff (0.4) when the pawn's bIsSliding (PlayerC+0x991) is set; floor 0.25."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfDeflection": {
+  "summary": "+25 percentage points of block chance.",
+  "effect": "Adds **25 percentage points** to your block chance (a block stops a hit completely). It adds to [Bulletproof](Bulletproof.md) and [Survivor](Survivor.md); the total can never go above **75%**.",
+  "stats": [
+   [
+    "Block chance",
+    "+25 points"
+   ],
+   [
+    "Block chance cap",
+    "75%"
+   ]
+  ],
+  "details": [
+   "Block chance = min(75, (Bulletproof + Survivor + 25) x 2 if [Ring Of Confidence](Ring_Of_Confidence.md) applies). The cap comes last.",
+   "Unblockable hits can't be blocked."
+  ],
+  "interactions": [
+   "[Ring Of Confidence](Ring_Of_Confidence.md): doubles the total against nearby attackers, still max 75%.",
+   "[Ring Of Parrying](Ring_Of_Parrying.md): blocks heal.",
+   "[Health](Health.md#blocking)"
+  ],
+  "code": [
+   "0x140d046c0 block chance: perk 12 buff + perk 76 buff + relic 30 buff (25); x2 if the flag argument is set and relic 7 owned; then minss 75 (cap after the doubling)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfReinforcement": {
+  "summary": "Every time you gain armor plates, you get 2 extra.",
+  "effect": "Whenever you **gain armor plates** from anything, you get **2 more** (a message shows it). Plates are still capped at 6.\n\nExamples: [Ring Of Armor](Ring_Of_Armor.md) gives 3 instead of 1, [Ethereal Armor](Ethereal_Armor.md) 5 instead of 3, [Nourishing Salvage](Nourishing_Salvage.md) 3 per salvage.",
+  "stats": [
+   [
+    "Extra plates per gain",
+    "+2"
+   ]
+  ],
+  "details": [
+   "Repairing a damaged plate (Ring of Armor's other effect) is not a gain and gets no bonus.",
+   "The +2 comes from the relic's value, although the text hard-codes it."
+  ],
+  "interactions": [
+   "[Ring of Armor](Ring_Of_Armor.md), [Ring of Regenerating Armor](Ring_Of_Regenerating_Armor.md), [Ethereal Armor](Ethereal_Armor.md), [Nourishing Salvage](Nourishing_Salvage.md), [Armor](Armor.md) pickups.",
+   "[Power Armor](Power_Armor.md): more plates = more damage."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf2bc0 ACrabPlayerC AddArmorPlates override (vtable +0x940): n += RoundToInt(relic 27 buff 2), message, then base 0x140c97900 (HC plates += n).",
+   "0x140c97900 -> 0x140c77af0: plates += n, then 0x140c783c0 sets plates = min(plates, HC+0xBC = 6) and refills the top plate."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_EtherealArmor": {
+  "summary": "Gain 3 armor plates at the start of every Elite or Boss island.",
+  "effect": "When an **Elite** or **Boss** island starts, you gain **3 armor plates** (5 with [Ring Of Reinforcement](Ring_Of_Reinforcement.md)), up to the cap of 6.",
+  "stats": [
+   [
+    "Plates",
+    "3 per Elite/Boss island"
+   ]
+  ],
+  "details": [
+   "The 3 is hard-coded (the relic's value is only used for the text)."
+  ],
+  "interactions": [
+   "[Ring of Reinforcement](Ring_Of_Reinforcement.md)",
+   "[Power Armor](Power_Armor.md)",
+   "[Bosses](Bosses.md), [Elite Enemies](Elite_Enemies.md)"
+  ],
+  "code": [
+   "0x140cc9d30 island started: if relic 26 owned and island type is Elite(10) or Boss(11): PlayerC->AddArmorPlates(3) (vtable +0x940), message 'Ethereal Armor increased armor by 3 plates'."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_NourishingSalvage": {
+  "summary": "Gain 1 armor plate each time you salvage a pickup.",
+  "effect": "Each time you [salvage](Salvaging.md) a pickup, you gain **1 armor plate** (3 with [Ring Of Reinforcement](Ring_Of_Reinforcement.md)), up to the cap of 6.",
+  "stats": [
+   [
+    "Plates",
+    "1 per salvage"
+   ]
+  ],
+  "details": [
+   "Can't trigger with [Hoarder Backpack](Hoarder_Backpack.md), which forbids salvaging."
+  ],
+  "interactions": [
+   "[Ring of Reinforcement](Ring_Of_Reinforcement.md)",
+   "[Hoarder Backpack](Hoarder_Backpack.md) (blocks it)",
+   "[Salvaging](Salvaging.md)"
+  ],
+  "code": [
+   "0x140cfd190 salvage: after a successful salvage, if relic 25 owned: AddArmorPlates(1) (vtable +0x940)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfTankiness": {
+  "summary": "+2500 base max health, but movement speed -50%.",
+  "effect": "Adds **2500 base max health** (base is 250); max-health multipliers apply to it too.\n\nThe price: **0.5 is subtracted from your movement speed multiplier** (half speed with nothing else).",
+  "stats": [
+   [
+    "Base max health",
+    "+2500"
+   ],
+   [
+    "Movement speed multiplier",
+    "-0.5 (additive)"
+   ]
+  ],
+  "details": [
+   "Max health = (250 + [Mango](Mango.md) + 2500 + permanent gains) x max-health multiplier.",
+   "Speed multiplier = max(0.01, 1 + [Speed Demon](Speed_Demon.md) + [Ring Of Swiftness](Ring_Of_Swiftness.md) - [Weightlifter](Weightlifter.md) - 0.5 - [Hoarder Backpack](Hoarder_Backpack.md)). The -0.5 is flat, so speed bonuses offset it one for one.",
+   "Lower speed lowers [Speed Is Power](Speed_Is_Power.md) damage.",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "Max-health multipliers ([Banana](Banana.md), [Juggernaut](Juggernaut.md), [Big Bones](Big_Bones.md), [Double Trouble](Double_Trouble.md); [Glass Cannon](Glass_Cannon.md) lowers it) scale the +2500 too.",
+   "[Health Is Power](Health_Is_Power.md)",
+   "[Ring Of Swiftness](Ring_Of_Swiftness.md) (+1.5 speed) cancels the penalty."
+  ],
+  "code": [
+   "0x140d04650 / 0x140d0a2f0: base max health = PS+0x398 + Mango + relic 73 GetBuff (2500).",
+   "0x140d074f0 / 0x140d07e70 / 0x140d055f0: movement speed multiplier subtracts relic 73 GetDebuff (0.5)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfRepulsion": {
+  "summary": "Dashing sends nearby enemy projectiles flying away, turned into your own bigger, stronger projectiles.",
+  "effect": "When you **dash**, every enemy projectile within **15 m (1500 units)** is turned straight away from you (same speed) and **becomes yours**: it can now hit enemies, except the one that fired it.\n\nA repelled projectile gets a **2.5x bigger hit radius and explosion radius**, and its explosion damage becomes **10x** its base explosion damage.",
+  "stats": [
+   [
+    "Range",
+    "15 m (1500 units) around you"
+   ],
+   [
+    "Hit and explosion radius",
+    "x2.5"
+   ],
+   [
+    "Explosion damage",
+    "10x the projectile's base explosion damage"
+   ]
+  ],
+  "details": [
+   "Only projectiles fired by enemies, and only while they are flying."
+  ],
+  "interactions": [
+   "[Stamina](Stamina.md) (more dashes)",
+   "[Dagger Dash](Dagger_Dash.md), [Ice Dash](Ice_Dash.md), [Lightning Dash](Lightning_Dash.md): other dash effects.",
+   "[Projectiles](Projectiles.md), [Enemy Attacks](Enemy_Attacks.md)"
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf5530 dash: if relic 32 owned, overlap query radius 1500; for each CrabProjectile whose owner is a CrabEnemyC, call 0x140d4d9b0 with the direction player->projectile.",
+   "0x140d4d9b0 projectile repel: velocity = speed*dir; ignore the old owner; collision radius = DA.CollisionRadius*2.5; +0x318 *= 2.5; explosion damage = DA.ExplosionDamage*10; owner = player.",
+   "+0x318 is the projectile's explosion radius (see wmods_common notes); +0x248 == 2 is required (probably 'flying')."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_BlacksmithRing": {
+  "summary": "You can use 2 anvils on Anvil islands instead of 1.",
+  "effect": "On anvil rewards you may use **2 anvils** instead of 1, so you can [enhance](Enhancements.md) 2 items.",
+  "stats": [
+   [
+    "Anvils you can use",
+    "2 (normally 1)"
+   ]
+  ],
+  "details": [
+   "You can't use the same anvil twice, and each anvil needs an item it can enhance.",
+   "Message when done: 'YOU HAVE ALREADY CHOSEN 2 ANVILS!'"
+  ],
+  "interactions": [
+   "[Blacksmith Amulet](Blacksmith_Amulet.md): 5 anvils to choose from instead of 3."
+  ],
+  "code": [
+   "0x140c8ac60 anvil CanInteract: allowed while ChosenAnvils.Num (PS+0x488) < 1 + HasRelic(53).",
+   "0x140c8b560 anvil interact messages."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_DuplicationRing": {
+  "summary": "Get an extra copy of the reward chest when you clear an Elite or Boss island without taking damage.",
+  "effect": "When you clear an **Elite** or **Boss** island **flawlessly** (no damage taken), you get **one extra copy** of the island's reward chest (Epic on Elite, Legendary on Boss).",
+  "stats": [
+   [
+    "Extra chests",
+    "1 per flawless Elite/Boss island"
+   ]
+  ],
+  "details": [
+   "Flawless = you took no damage on that island. Parkour islands never count.",
+   "The copy is made after [Skill Ring](Skill_Ring.md)'s upgrade, so with both a flawless Elite island gives 2 Legendary chests.",
+   "The relic counts the chests it gave."
+  ],
+  "interactions": [
+   "[Skill Ring](Skill_Ring.md)",
+   "[Performance Bonus](Performance_Bonus.md): another flawless extra chest.",
+   "[High Roller](High_Roller.md) can double or remove the chests afterwards.",
+   "[Chests](Chests.md)"
+  ],
+  "code": [
+   "0x140ce1cb0 island reward chests: if island type Elite(10)/Boss(11), flawless and relic 52 owned: append the reward chest class again; message 'Duplication Ring gave you an extra reward chest'; AccumulatedBuff += 1."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_SkillRing": {
+  "summary": "A flawless clear upgrades the island's Epic reward chest to a Legendary chest.",
+  "effect": "When you clear an island **flawlessly** (no damage taken) and its reward chest is an **Epic chest**, it becomes a **Legendary chest**. In practice this is the reward of **Elite** islands.",
+  "stats": [
+   [
+    "Upgrade",
+    "Epic chest -> Legendary chest"
+   ]
+  ],
+  "details": [
+   "Flawless = you took no damage on that island. Parkour islands never count.",
+   "Only the main reward chest is upgraded; [Duplication Ring](Duplication_Ring.md) copies it afterwards.",
+   "Message: 'Skill Ring upgraded all Epic chests to Legendary chests'."
+  ],
+  "interactions": [
+   "[Duplication Ring](Duplication_Ring.md)",
+   "[Performance Bonus](Performance_Bonus.md)",
+   "[Rarity](Rarity.md), [Chests](Chests.md)"
+  ],
+  "code": [
+   "0x140ce1cb0: if reward chest class == EpicChest and flawless and relic 51 owned -> LegendaryChest (0x140ce29f9)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_HighRoller": {
+  "summary": "After each island: 1/3 chance to double all reward chests, 1/3 nothing, 1/3 lose them all.",
+  "effect": "Each time you clear an island and get reward chests, the game rolls once: **33.33%** all your reward chests are **doubled**, **33.33%** nothing happens, **33.34%** **all are removed**. On average you get the same, with big swings.",
+  "stats": [
+   [
+    "Double",
+    "33.33%"
+   ],
+   [
+    "Nothing",
+    "33.33%"
+   ],
+   [
+    "Remove all",
+    "33.34%"
+   ]
+  ],
+  "details": [
+   "The roll comes after every other chest bonus ([Duplication Ring](Duplication_Ring.md), [Performance Bonus](Performance_Bonus.md), [Bonus Chests](Bonus_Chests.md), [Care Package](Care_Package.md), XL Totem, [Double Vision](Double_Vision.md), blessings), so it doubles or removes those too.",
+   "A Key chest added afterwards on some Elite islands is not affected.",
+   "When the chests are removed, the exit portals appear right away.",
+   "The thresholds are hard-coded; no luck item changes them.",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "[Double Vision](Double_Vision.md), [Bonus Chests](Bonus_Chests.md), [Care Package](Care_Package.md), [Duplication Ring](Duplication_Ring.md): more chests at stake.",
+   "[Chests](Chests.md), [Portals](Portals.md)"
+  ],
+  "notes": [
+   "In multiplayer the chest list is built per player; the 'remove all' branch also triggers the portal spawn timer. Effect on other players not checked."
+  ],
+  "code": [
+   "0x140ce1cb0 (0x140ce337d): if relic 78 owned and chests > 0: r = rand*100; r <= 33.33 -> append a copy of all chests; r <= 66.66 -> nothing; else empty the list and call 0x140cd8e70 (timer -> portal spawning 0x140ce01e0)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfDividends": {
+  "summary": "After each island you clear, gain 10% of the crystals you are holding.",
+  "effect": "Each time you clear an island (any type), you gain **10% of the crystals you hold** (rounded). Saving crystals makes each payout bigger.",
+  "stats": [
+   [
+    "Payout",
+    "10% of your crystals per island cleared"
+   ]
+  ],
+  "details": [
+   "Nothing is paid with fewer than 5 crystals (10% rounds to 0).",
+   "The relic keeps a total of crystals earned."
+  ],
+  "interactions": [
+   "[Crystals](Crystals.md), [Shop](Shop.md)",
+   "[Money Is Power](Money_Is_Power.md): more crystals held = more damage.",
+   "[Ring of Wisdom](Ring_Of_Wisdom.md) / [Turbo Ring](Turbo_Ring.md) trigger at the same moment."
+  ],
+  "code": [
+   "0x140cc8fb0 island cleared: if relic 54 owned: n = RoundToInt(crystals * 0.1); if n > 0: add crystals, AccumulatedBuff += n, message 'Ring Of Dividends increased crystals by %d'."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfValue": {
+  "summary": "Every shop has one random item at 75% off.",
+  "effect": "When a [shop](Shop.md) is stocked, **one random pedestal** gets a **75% discount** instead of its normal random discount.",
+  "stats": [
+   [
+    "Discount",
+    "75% on 1 pedestal"
+   ]
+  ],
+  "details": [
+   "Normally each pedestal has a 15% chance of +25% discount (on top of any base discount), capped at 75%.",
+   "The infinite pedestal is never discounted.",
+   "Each owner in multiplayer adds one more 75% pedestal."
+  ],
+  "interactions": [
+   "[Corrupt Stocktaker](Corrupt_Stocktaker.md): after a shop reroll its 99% goes to the first pedestals in the same pass and overwrites the Ring of Value pedestal.",
+   "[Tonys Amulet](Tonys_Amulet.md): more goods.",
+   "[Valued Customer](Valued_Customer.md)"
+  ],
+  "notes": [],
+  "code": [
+   "0x140ce4bb0 shop stocking: count players with relic 55; pedestals shuffled; per pedestal: discount = base (+25 on a 15% roll); if Value count > 0: discount = 75 and count--; min 75; if Corrupt count > 0: discount = 99.",
+   "Corrupt Stocktaker discounts are only counted when the setup flag r15b (bInitial, at 0x140ce5179) is clear, i.e. on rerolls."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfPotential": {
+  "summary": "Secret chests have a 33% chance to be Legendary chests.",
+  "effect": "When a secret chest spawns on an island (12.5% of islands), there is a **33% chance** it is a **Legendary chest** instead.",
+  "stats": [
+   [
+    "Chance",
+    "33%"
+   ],
+   [
+    "Normal secret chest chance per island",
+    "12.5%"
+   ]
+  ],
+  "details": [
+   "Each owner in multiplayer rolls separately; one success upgrades the chest.",
+   "The 33% is hard-coded."
+  ],
+  "interactions": [
+   "[Chests](Chests.md), [Rarity](Rarity.md)"
+  ],
+  "code": [
+   "0x140ce4230 secret chest spawn: roll 12.5% (100 if 0x140cc80e0); class = SecretChest; for each player with relic 56 roll 33% -> LegendaryChest."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_OverchargeRing": {
+  "summary": "With Charger: twice as many charge zones, and their loot can be Epic (14.85%) or Legendary (0.15%).",
+  "effect": "Changes the [Charger](Charger.md) perk:\n\n- **twice as many** charge zones (2, 4 or 6 instead of 1-3);\n- loot from a full charge zone is normally always Common; with this ring each item has **15%** to be Epic, and 1% of those become Legendary (Common 85%, Epic 14.85%, Legendary 0.15%).",
+  "stats": [
+   [
+    "Charge zones",
+    "x2"
+   ],
+   [
+    "Epic loot",
+    "14.85%"
+   ],
+   [
+    "Legendary loot",
+    "0.15%"
+   ]
+  ],
+  "details": [
+   "Useless without Charger; only offered when you own a Charger-tagged item.",
+   "No charge zones on shop islands.",
+   "Zones are doubled once, however many players own it.",
+   "The 15% / 1% are hard-coded."
+  ],
+  "interactions": [
+   "[Charger](Charger.md)"
+  ],
+  "code": [
+   "0x140ce5a30 island setup: Charger roll -> 1..3 zones; if any player owns relic 48, zones *= 2.",
+   "0x140cd4830 harvest area complete: per Charger owner spawn a Lesser-pool pickup; rarity Common, with relic 48: 15% -> Epic, then 1% -> Legendary."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_UpgradeRing": {
+  "summary": "Chests almost always offer upgrades to items you own, but have 2 fewer choices.",
+  "effect": "[Chests](Chests.md) **almost always** fill their choices with **upgrades** (level-ups) of items you own, whenever an upgrade is possible.\n\nThe price: every chest has **2 fewer choices** (at least 1).",
+  "stats": [
+   [
+    "Upgrade chance",
+    "~100% (when an upgrade is possible)"
+   ],
+   [
+    "Loot choices",
+    "-2 (min 1)"
+   ]
+  ],
+  "details": [
+   "The normal upgrade chance per choice is (island number + 7.5)%, max 75%, then halved and lowered for later choices and for Epic (x0.66) / Legendary (x0.33) chests; the ring raises the base so high that it always succeeds.",
+   "The -2 comes before the Big (x2) / Gigantic (x4) multiplier, so a Big chest loses 4.",
+   "Choices = max(1, (base + [Big Chests](Big_Chests.md) - [Limited Loot](Limited_Loot.md) + [Coral Amulet](Coral_Amulet.md) - 2) x size).",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "[Coral Amulet](Coral_Amulet.md), [Big Chests](Big_Chests.md), [Quality Shipments](Quality_Shipments.md): give the choices back.",
+   "[Limited Loot](Limited_Loot.md): removes even more.",
+   "[Enhancements](Enhancements.md)"
+  ],
+  "code": [
+   "0x140c8c710 chest open: upgrade chance = min(CurrentIsland + 7.5, 75), or 1e9 with relic 80; choices = bonus - 2 with relic 80, + NumPickupsToSpawn, x2 Big / x4 Gigantic, min 1; passed to loot gen 0x140d167b0.",
+   "0x140d167b0 (0x140d17b96): per-choice upgrade chance = 1/(k+1) x rarity factor x upgrade chance x 0.5; >= 100 always upgrades."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_MegaGreed": {
+  "summary": "Mega crystals are 51x more likely, but 6x as many enemies come out of crystals and pots.",
+  "effect": "**Mega crystals** (and Mega challenge crystals) get **51x** their spawn weight (+5000%).\n\nThe price: when a destructible releases enemies (Challenge crystals, Medium crystals, pots, resin hornet rocks; not enemy nests), **6x as many** come out (+500%).",
+  "stats": [
+   [
+    "Mega crystal spawn weight",
+    "x51 (x(1 + 50 per owner))"
+   ],
+   [
+    "Enemies from crystals",
+    "x6 (x(1 + 5 per owner))"
+   ],
+   [
+    "Example",
+    "Mega share of reward crystals: about 0.6% -> about 24%"
+   ]
+  ],
+  "details": [
+   "With the normal biome list a Mega crystal is about 0.6% of reward-crystal spawns; with Mega Greed about 24% (20% Mega, 3.4% Mega challenge). Based on data weights; island rules may differ.",
+   "Enemy counts from the data: Challenge crystal 3-6, Medium crystal 5-15 (25% chance), Pot 2-6 (25% chance), Resin hornet 1. Nests (1 enemy) are not affected.",
+   "Only while the island is in progress.",
+   "Each owner in multiplayer adds both effects again (x(1 + 50 per owner), x(1 + 5 per owner)).",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "[Crystals](Crystals.md), [Destructibles](Destructibles.md), [Enemy Spawning](Enemy_Spawning.md)",
+   "[Crystal Fertilizer](Crystal_Fertilizer.md)"
+  ],
+  "code": [
+   "0x140cddb40 destructible spawn: weight of bIsMega classes *= 1 + sum(relic 83 GetBuff 50).",
+   "0x140ca2ca0 destructible challenge-enemy spawn: count = rand(Min..Max); if not bIsNest: count = RoundToInt(count * (1 + sum(relic 83 GetDebuff 5)))."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_HoarderBackpack": {
+  "summary": "Take every item from a chest, but you can't drop, salvage or share loot, and each item you own slows you 1%.",
+  "effect": "When you take an item from a [chest](Chests.md), the **other choices stay**, so you can take **all of them**.\n\nThe prices:\n\n- you **can't drop** items from your inventory;\n- you **can't [salvage](Salvaging.md)**;\n- pinging loot no longer **shares** it with teammates;\n- movement speed **-1% per** weapon mod, ability mod, melee mod, perk and relic you own (each item once, not per level; the backpack counts).",
+  "stats": [
+   [
+    "Speed penalty",
+    "-1% per owned mod/perk/relic (additive)"
+   ],
+   [
+    "Lowest speed multiplier",
+    "1%"
+   ]
+  ],
+  "details": [
+   "Speed multiplier = max(0.01, 1 + speed bonuses - speed penalties - 0.01 x items).",
+   "[Faulty Chests](Faulty_Chests.md) can give the 'choices stay' effect without the downsides.",
+   "Inventory slot limits probably still apply (not traced).",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "[Nourishing Salvage](Nourishing_Salvage.md) cannot trigger (no salvaging).",
+   "[Collector](Collector.md), [Minimalist](Minimalist.md)",
+   "[Ring of Swiftness](Ring_Of_Swiftness.md), [Speed Demon](Speed_Demon.md) offset the slowdown.",
+   "[Inventory](Inventory.md), [Multiplayer](Multiplayer.md)"
+  ],
+  "code": [
+   "0x140c8dc70 chest: after a pick, other pickups are removed unless Faulty Chests roll (perk 102) or relic 79.",
+   "0x140d20610 CanSalvage false with relic 79; 0x140d21460 hides the salvage prompt.",
+   "0x140cf8fc0 ping: loot within 10 m is shared unless relic 79.",
+   "0x140d3f9a0 inventory UI: 'CAN'T DROP PICKUPS BECAUSE OF THE HOARDER BACKPACK RELIC!'.",
+   "0x140d074f0 / 0x140d07e70 / 0x140d055f0 speed: - relic 79 GetDebuff (0.01) x (Relics + Perks + MeleeMods + AbilityMods + WeaponMods counts)."
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Relic_RingOfFavoritism": {
+  "summary": "If you have only one chance-based enhanceable weapon mod, it triggers 6x as often.",
+  "effect": "If you own **exactly one** chance-based, enhanceable [weapon mod](Weapon_Mods.md), its trigger chance multiplier gets **+5** (x6 with nothing else, +500%).\n\nIt adds to [Lucky Shot](Lucky_Shot.md) and [Dice Shot](Dice_Shot.md): chance = base chance x (1 + Lucky Shot + Dice Shot + 5) x weapon trigger multiplier. 100% or more always triggers.",
+  "stats": [
+   [
+    "Trigger chance",
+    "x(1 + 5 + Lucky Shot + Dice Shot)"
+   ]
+  ],
+  "details": [
+   "Counts weapon mods that are chance-based (full or half scaling) and enhanceable. With 2 or more the ring does nothing.",
+   "Other weapon mods (not chance-based or not enhanceable) don't count, so you can still own them.",
+   "Greed item: comes from the Greed chest (one item, no choice), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), and can't be dropped (see [Rarity](Rarity.md#greed))."
+  ],
+  "interactions": [
+   "[Lucky Shot](Lucky_Shot.md), [Dice Shot](Dice_Shot.md): add to the same multiplier.",
+   "[Trigger Ring](Trigger_Ring.md): more shots = more rolls."
+  ],
+  "code": [
+   "0x140d15470 weapon-mod chance roll: mult = 1 + weapon mod 45 + weapon mod 96 (+ relic 77 buff 5 if <= 1 owned mod has TriggerChanceType != 0 and EnhanceableType != 0); chance = GetBuff(level) (half scaling: b + 0.5*b*(L-1)) x mult x scale; roll vs 100.",
+   "0x140d156a0 same for the UI."
+  ],
+  "confidence": "code",
+  "notes": []
+ }
+}

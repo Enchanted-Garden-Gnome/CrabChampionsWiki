@@ -1,0 +1,442 @@
+[
+ {
+  "id": "BP_Strike_AncientRock",
+  "path": "Blueprint/Enemy/AncientRock/BP_Strike_AncientRock",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2000,
+  "ExplosionDelay": 2,
+  "bScaleDamageByIsland": false,
+  "Damage": 40,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 10000,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_BossAnt",
+  "path": "Blueprint/Enemy/Ant/Boss/BP_Strike_BossAnt",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 500,
+  "ExplosionDelay": 1,
+  "bScaleDamageByIsland": false,
+  "Damage": 10,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "Poison",
+   "DebuffStack": 100
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_BossSkull_EnergyRing",
+  "path": "Blueprint/Enemy/Skull/Boss/BP_Strike_BossSkull_EnergyRing",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1000,
+  "ExplosionDelay": 3,
+  "bScaleDamageByIsland": false,
+  "Damage": 10,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_EnemyEnergyRing",
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_BossSkull_Fire",
+  "path": "Blueprint/Enemy/Skull/Boss/BP_Strike_BossSkull_Fire",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 600,
+  "ExplosionDelay": 0.5,
+  "bScaleDamageByIsland": false,
+  "Damage": 10,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_FireEnemy",
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_CriticalArrow",
+  "path": "Blueprint/Strike/BP_Strike_CriticalArrow",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 500,
+  "ExplosionDelay": 0.33,
+  "bScaleDamageByIsland": false,
+  "Damage": 40,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_CriticalLightning",
+  "path": "Blueprint/Strike/BP_Strike_CriticalLightning",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1000,
+  "ExplosionDelay": 0.33,
+  "bScaleDamageByIsland": false,
+  "Damage": 0,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "Lightning",
+   "DebuffStack": 250
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Crystal",
+  "path": "Blueprint/Strike/BP_Strike_Crystal",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2500,
+  "ExplosionDelay": 1,
+  "bScaleDamageByIsland": false,
+  "Damage": 500,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_EliteFireSkull",
+  "path": "Blueprint/Enemy/Skull/Elite/Fire/BP_Strike_EliteFireSkull",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1250,
+  "ExplosionDelay": 1,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_FireEnemy",
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_EliteIceSkull",
+  "path": "Blueprint/Enemy/Skull/Elite/Ice/BP_Strike_EliteIceSkull",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 750,
+  "ExplosionDelay": 0.1,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_IceRock",
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_EliteLightningCrab",
+  "path": "Blueprint/Enemy/Crab/Elite/Lightning/BP_Strike_EliteLightningCrab",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1000,
+  "ExplosionDelay": 2,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "Lightning",
+   "DebuffStack": 5
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_EnemyHammer",
+  "path": "Blueprint/Strike/BP_Strike_EnemyHammer",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1000,
+  "ExplosionDelay": 0.3,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_EnemySpike",
+  "path": "Blueprint/Strike/BP_Strike_EnemySpike",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1250,
+  "ExplosionDelay": 0.5,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Fire",
+  "path": "Blueprint/Strike/BP_Strike_Fire",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2000,
+  "ExplosionDelay": 0.5,
+  "bScaleDamageByIsland": false,
+  "Damage": 500,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "Fire",
+   "DebuffStack": 400
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_FirePumpkin",
+  "path": "Blueprint/Enemy/Pumpkin/Fire/BP_Strike_FirePumpkin",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 500,
+  "ExplosionDelay": 2,
+  "bScaleDamageByIsland": false,
+  "Damage": 20,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "Fire",
+   "DebuffStack": 5
+  },
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_FireEnemy",
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Ice",
+  "path": "Blueprint/Strike/BP_Strike_Ice",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2000,
+  "ExplosionDelay": 1,
+  "bScaleDamageByIsland": false,
+  "Damage": 500,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "Ice",
+   "DebuffStack": 400
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Lightning",
+  "path": "Blueprint/Strike/BP_Strike_Lightning",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1750,
+  "ExplosionDelay": 1,
+  "bScaleDamageByIsland": false,
+  "Damage": 750,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "Lightning",
+   "DebuffStack": 1000
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_MeteorShower",
+  "path": "Blueprint/Strike/BP_Strike_MeteorShower",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 1500,
+  "ExplosionDelay": 3,
+  "bScaleDamageByIsland": true,
+  "Damage": 40,
+  "DamageType": "Hazard",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Pickaxe",
+  "path": "Blueprint/Strike/BP_Strike_Pickaxe",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 500,
+  "ExplosionDelay": 0.01,
+  "bScaleDamageByIsland": false,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 500,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Poison",
+  "path": "Blueprint/Strike/BP_Strike_Poison",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2000,
+  "ExplosionDelay": 0.75,
+  "bScaleDamageByIsland": false,
+  "Damage": 500,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "Poison",
+   "DebuffStack": 250
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ },
+ {
+  "id": "BP_Strike_Spike",
+  "path": "Blueprint/Strike/BP_Strike_Spike",
+  "parent": "CrabStrike",
+  "DefaultSceneRoot": null,
+  "StrikeInfo": {
+   "OwningC": null,
+   "RadiusMultiplier": 0
+  },
+  "Radius": 2000,
+  "ExplosionDelay": 0.5,
+  "bScaleDamageByIsland": false,
+  "Damage": 1000,
+  "DamageType": "Lesser",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "KnockbackStrength": 0,
+  "DamageAreaToSpawn": null,
+  "native_class": "CrabStrike"
+ }
+]

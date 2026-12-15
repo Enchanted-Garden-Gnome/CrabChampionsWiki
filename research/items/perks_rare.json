@@ -1,0 +1,1642 @@
+{
+ "DA_Perk_TastyOrange": {
+  "summary": "More damage for each enemy you eliminate on the current island.",
+  "effect": "Each enemy you eliminate on the current island adds **+1% damage per level**. The count starts again on every island.\n\nThe bonus adds to your other \"+% damage\" bonuses (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Per kill",
+    "+1% damage per level"
+   ],
+   [
+    "Resets",
+    "every island"
+   ]
+  ],
+  "details": [
+   "Bonus = 1% x level x your eliminations on this island. Every elimination you get counts.",
+   "A message \"Tasty Orange increased damage by X%\" is shown on each kill.",
+   "The count is reset to 0 when a new island starts."
+  ],
+  "interactions": [
+   "Adds to the same pool as [Collector](Collector.md), [Money Is Power](Money_Is_Power.md), [Health Is Power](Health_Is_Power.md), [Speed Is Power](Speed_Is_Power.md) and [Damage Combo](Damage_Combo.md); see [Damage](Damage.md)."
+  ],
+  "notes": [
+   "After Continue Run the count may start at 1 instead of 0 (the save restore adds one). Not tested."
+  ],
+  "code": [
+   "0x140d055f0: damage multiplier adds TastyOrange buff * PS+0x35C",
+   "0x140d08560 / 0x140d08c90: elimination counter, +1 to PS+0x35C, message via 0x140d09030(bApply=0)",
+   "0x140d0a870: auto-save restore also increments PS+0x35C",
+   "ACrabPS+0x35C = eliminations on this island (hidden field)",
+   "0x140d0b6e0 (called from 0x140cca183): resets the island counter"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Collector": {
+  "summary": "More damage for every mod, perk and relic you own.",
+  "effect": "You deal **+5% damage per level** for every weapon mod, ability mod, melee mod, perk and relic you hold. Each item counts once, whatever its level.\n\nThe bonus adds to your other \"+% damage\" bonuses (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Per item",
+    "+5% damage per level"
+   ]
+  ],
+  "details": [
+   "Counted: weapon mods + ability mods + melee mods + perks + relics (Collector itself counts). Your weapon, ability and melee weapon do not.",
+   "Example: level 1 with 30 items = +150% damage."
+  ],
+  "interactions": [
+   "Opposite of [Minimalist](Minimalist.md), which rewards empty slots."
+  ],
+  "code": [
+   "0x140d055f0: Collector buff (0x5F) * (relics + perks + melee mods + ability mods + weapon mods)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_MoneyIsPower": {
+  "summary": "More damage the more crystals you hold.",
+  "effect": "You deal **+1% damage for every 250 [crystals](Crystals.md)** you hold, counting at most **25,000 crystals per level** (so up to +100% damage per level). The bonus changes live as your crystals go up and down.\n\nIt adds to your other \"+% damage\" bonuses (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Rate",
+    "+1% damage per 250 crystals"
+   ],
+   [
+    "Cap",
+    "25,000 crystals per level (= +100% per level)"
+   ]
+  ],
+  "details": [
+   "Formula: `min(crystals, 25,000 x level) x 0.00004`, added to the damage multiplier."
+  ],
+  "interactions": [
+   "Spending crystals in [shops](Shop.md) lowers the bonus.",
+   "[Bribe](Bribe.md) and [Double Edged Sword](Double_Edged_Sword.md) lower it when you get hit."
+  ],
+  "code": [
+   "0x140d055f0: min(crystals PS+0x470, round(buff)) * 4e-05"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_HealthIsPower": {
+  "summary": "More damage the more health you have.",
+  "effect": "You deal **+1% damage for every 25 current health**, counting at most **2,500 health per level** (so up to +100% damage per level). It uses current health, not max health, so the bonus drops when you get hurt.\n\nIt adds to your other \"+% damage\" bonuses (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Rate",
+    "+1% damage per 25 health"
+   ],
+   [
+    "Cap",
+    "2,500 health per level (= +100% per level)"
+   ]
+  ],
+  "details": [
+   "Formula: `min(current health, 2,500 x level) x 0.0004`, added to the damage multiplier. Armor plates do not count."
+  ],
+  "interactions": [
+   "Pairs with max-health items like [Vitality](Vitality.md), [Mango](Mango.md) and the Greed max-health perks."
+  ],
+  "code": [
+   "0x140d055f0: min(HC CurrentHealth (0x140c98900 -> HC+0x108), buff) * 0.0004"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SpeedIsPower": {
+  "summary": "More damage for every bit of bonus movement speed.",
+  "effect": "You deal **+1% damage per level for every 1% of bonus [movement speed](Movement.md)**. At level 1, +50% speed gives +50% damage.\n\nBonus speed = speed multiplier - 1, where the multiplier is `1 + Speed Demon + Ring of Swiftness - Weightlifter - Ring of Tankiness - Hoarder Backpack penalty` (at least 1%). At 100% speed or less you get nothing. It adds to your other \"+% damage\" bonuses (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Rate",
+    "+1% damage per 1% bonus speed, per level"
+   ]
+  ],
+  "details": [
+   "Slowing items lower the bonus and can cancel it."
+  ],
+  "interactions": [
+   "[Speed Demon](Speed_Demon.md) and [Ring Of Swiftness](Ring_Of_Swiftness.md) raise it; [Weightlifter](Weightlifter.md), [Ring Of Tankiness](Ring_Of_Tankiness.md) and [Hoarder Backpack](Hoarder_Backpack.md) lower it."
+  ],
+  "code": [
+   "0x140d055f0: mult = 1 + perk35 + relic61 - debuff perk33 - relic73 debuff - relic79 debuff*items, max 0.01; if > 1: buff*(mult-1)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GlassCannon": {
+  "summary": "Greed: much more global damage, much less max health.",
+  "effect": "Raises your **global damage multiplier by +75% per level** but lowers your **max health multiplier by 50%, diminishing** (50%, 75%, 87.5% at levels 1-3).\n\n\"Global damage multiplier\": the bonuses of all Greed damage perks ([Big Bones](Big_Bones.md), Glass Cannon, [Damage Seeker](Damage_Seeker.md), [Brute Force](Brute_Force.md), [Up The Ante](Up_The_Ante.md)) and [Ring Of Fury](Ring_Of_Fury.md) add up into a separate factor `1 + sum` that multiplies all your other damage bonuses, so it is much stronger than a normal \"+X% damage\" (see [Damage](Damage.md)).\n\nThe health penalty is subtracted together with [Workaholic](Workaholic.md)'s: `x (1 - Glass Cannon - Workaholic)`, never below 1%.",
+  "stats": [
+   [
+    "Global damage",
+    "+75% per level"
+   ],
+   [
+    "Max health",
+    "-50% (diminishing)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "With Glass Cannon level 1 and Workaholic level 1 your max health is x0.3 (1 - 0.5 - 0.2).",
+   "Measured in a real run: with an existing +11% damage bonus, a 100-damage hit went from 111 to 194.25, so Glass Cannon multiplies (x1.75) after the other bonuses."
+  ],
+  "code": [
+   "0x140d055f0: GlassCannon buff in the greed multiplier",
+   "0x140d07180 / 0x140d0a2f0: (1 - GetDebuff(118) - GetDebuff(127)) * ..., min 0.01"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_BruteForce": {
+  "summary": "Greed: more global damage, but you take more damage.",
+  "effect": "Raises your **global damage multiplier by +25% per level**, but you take **+25% more damage per level** (both straight lines).\n\n\"Global damage multiplier\": the bonuses of all Greed damage perks ([Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md), [Damage Seeker](Damage_Seeker.md), Brute Force, [Up The Ante](Up_The_Ante.md)) and [Ring Of Fury](Ring_Of_Fury.md) add up into a separate factor `1 + sum` that multiplies all your other damage bonuses, so it is much stronger than a normal \"+X% damage\" (see [Damage](Damage.md)).\n\nThe damage-taken penalty adds to your other incoming damage changes (see [Hard Target](Hard_Target.md)); damage taken never goes below 25%.",
+  "stats": [
+   [
+    "Global damage",
+    "+25% per level"
+   ],
+   [
+    "Damage taken",
+    "+25% per level"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md)."
+  ],
+  "interactions": [
+   "[Survivor](Survivor.md), [Hard Target](Hard_Target.md) and [Ring Of Defense](Ring_Of_Defense.md) cancel the penalty."
+  ],
+  "code": [
+   "0x140d055f0: greed multiplier",
+   "0x140d05e10: incoming damage multiplier, + GetDebuff(0x78), floor 0.25"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_UpTheAnte": {
+  "summary": "Greed: more global damage, but more enemies spawn.",
+  "effect": "Raises your **global damage multiplier by +25% per level**, but **+20% more enemies spawn per level**.\n\n\"Global damage multiplier\": the bonuses of all Greed damage perks ([Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md), [Damage Seeker](Damage_Seeker.md), [Brute Force](Brute_Force.md), Up The Ante) and [Ring Of Fury](Ring_Of_Fury.md) add up into a separate factor `1 + sum` that multiplies all your other damage bonuses, so it is much stronger than a normal \"+X% damage\" (see [Damage](Damage.md)).\n\nThe extra-enemy penalties of [Juggernaut](Juggernaut.md), [Rising Star](Rising_Star.md) and Up The Ante of **every player** are added up, so in [multiplayer](Multiplayer.md) one player's perk makes more enemies spawn for everyone (see [Enemy Spawning](Enemy_Spawning.md)).",
+  "stats": [
+   [
+    "Global damage",
+    "+25% per level"
+   ],
+   [
+    "Enemies",
+    "+20% per level"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Spawn multiplier = `1 + sum over all players of (Juggernaut + Up The Ante + Rising Star penalties)`."
+  ],
+  "interactions": [
+   "More enemies also means more kills for kill-based perks and more crystals."
+  ],
+  "code": [
+   "0x140d055f0: greed multiplier",
+   "0x140cd11a0: spawn multiplier summed over GameState PlayerArray; used in 0x140cd9360, 0x140cda4f0, 0x140ce5700"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DamageSeeker": {
+  "summary": "Greed: more global damage, but each hit permanently lowers your max health.",
+  "effect": "Raises your **global damage multiplier by +25% per level**. But every hit you take permanently lowers your **base max health by 1%** of itself (diminishing: 1%, 1.99%, 2.97% at levels 1-3).\n\nBase max health is your health before multipliers (250 at the start, plus [Mango](Mango.md), [Ring Of Tankiness](Ring_Of_Tankiness.md) and permanent gains). The loss shows as \"Base max health reduced by N\".\n\n\"Global damage multiplier\": the bonuses of all Greed damage perks ([Big Bones](Big_Bones.md), [Glass Cannon](Glass_Cannon.md), Damage Seeker, [Brute Force](Brute_Force.md), [Up The Ante](Up_The_Ante.md)) and [Ring Of Fury](Ring_Of_Fury.md) add up into a separate factor `1 + sum` that multiplies all your other damage bonuses, so it is much stronger than a normal \"+X% damage\" (see [Damage](Damage.md)).",
+  "stats": [
+   [
+    "Global damage",
+    "+25% per level"
+   ],
+   [
+    "Max health loss",
+    "1% of base max health per hit (hyperbolic)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Only hits of type Radial (guns and explosions), Melee, Hazard or Unblockable count. Status ticks (fire, poison, ice, lightning, arcane), DOT, Lesser, Ability and Knockback damage do not.",
+   "It triggers on every qualifying hit, even one fully absorbed by armor.",
+   "The loss lasts for the whole run and compounds (each hit takes 1% of what is left)."
+  ],
+  "code": [
+   "0x140cf9760: 0x140d02650(PS, -(GetDebuff(0x77) * base max health), 0x77)",
+   "0x140d04650: base max health = BaseMaxHealth + Mango + Ring of Tankiness"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Bribe": {
+  "summary": "Greed: double max health, but you lose crystals when hit.",
+  "effect": "Raises your **max health multiplier by +100% per level**. But each hit you take costs **5% of the [crystals](Crystals.md) you hold** (diminishing: 5%, 9.75%, 14.3% at levels 1-3).\n\nMax health multiplier bonuses ([Banana](Banana.md), [Leap Of Faith](Leap_Of_Faith.md), Bribe, [Double Trouble](Double_Trouble.md), [Juggernaut](Juggernaut.md), [Big Bones](Big_Bones.md)) add together: `max health = base max health x (1 + bonuses) x (1 - Glass Cannon - Workaholic)`, with the multiplier never below 1% (see [Health](Health.md)).",
+  "stats": [
+   [
+    "Max health",
+    "+100% per level"
+   ],
+   [
+    "Crystal loss",
+    "5% of held crystals per hit (hyperbolic)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Only hits of type Radial (guns and explosions), Melee, Hazard or Unblockable count. Status ticks (fire, poison, ice, lightning, arcane), DOT, Lesser, Ability and Knockback damage do not.",
+   "Loss = round(penalty x crystals held before the hit). It is added to [Double Edged Sword](Double_Edged_Sword.md)'s loss in the same hit."
+  ],
+  "notes": [
+   "The crystal count is unsigned and the loss is not clamped. If Bribe + Double Edged Sword penalties together go above 100% (high levels of both), the subtraction could wrap around to a huge number. Not tested in game."
+  ],
+  "code": [
+   "0x140cf9760: round(GetDebuff(0x72) * crystals) + DES loss, then AddCrystals(-n) 0x140d02830"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DoubleTrouble": {
+  "summary": "Greed: double max health, but enemies get more health.",
+  "effect": "Raises your **max health multiplier by +100% per level**, but enemies spawn with **+50% more health per level**.\n\nThe enemy-health penalty of **every player** with the perk is added up, so in [multiplayer](Multiplayer.md) it affects everyone. It is applied when an enemy spawns.\n\nMax health multiplier bonuses ([Banana](Banana.md), [Leap Of Faith](Leap_Of_Faith.md), [Bribe](Bribe.md), Double Trouble, [Juggernaut](Juggernaut.md), [Big Bones](Big_Bones.md)) add together: `max health = base max health x (1 + bonuses) x (1 - Glass Cannon - Workaholic)`, with the multiplier never below 1% (see [Health](Health.md)).",
+  "stats": [
+   [
+    "Max health",
+    "+100% per level"
+   ],
+   [
+    "Enemy health",
+    "+50% per level"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Enemy max health = normal health x (1 + sum of Double Trouble penalties, +1 more if the enemy has the Healthy buff). For an elite or boss outside its own island this factor is then x0.75 (elite) or x0.5 (boss).",
+   "Enemies already alive keep their health."
+  ],
+  "interactions": [
+   "See [Enemy Scaling](Enemy_Scaling.md)."
+  ],
+  "code": [
+   "0x140c82f70: enemy init: 1 + sum GetDebuff(0x73) over PlayerArray, times scaled base health"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Juggernaut": {
+  "summary": "Greed: more max health, but more enemies spawn.",
+  "effect": "Raises your **max health multiplier by +60% per level**, but **+20% more enemies spawn per level**.\n\nMax health multiplier bonuses ([Banana](Banana.md), [Leap Of Faith](Leap_Of_Faith.md), [Bribe](Bribe.md), [Double Trouble](Double_Trouble.md), Juggernaut, [Big Bones](Big_Bones.md)) add together: `max health = base max health x (1 + bonuses) x (1 - Glass Cannon - Workaholic)`, with the multiplier never below 1% (see [Health](Health.md)).\n\nThe extra-enemy penalties of Juggernaut, [Rising Star](Rising_Star.md) and [Up The Ante](Up_The_Ante.md) of **every player** are added up, so in [multiplayer](Multiplayer.md) one player's perk makes more enemies spawn for everyone (see [Enemy Spawning](Enemy_Spawning.md)).",
+  "stats": [
+   [
+    "Max health",
+    "+60% per level"
+   ],
+   [
+    "Enemies",
+    "+20% per level"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md)."
+  ],
+  "code": [
+   "0x140d07180 / 0x140d0a2f0: max health",
+   "0x140cd11a0: spawn multiplier"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Workaholic": {
+  "summary": "Greed: many more crystals from enemies, but less max health.",
+  "effect": "Enemies drop **+125% [crystals](Crystals.md) per level**, but your **max health multiplier is lowered by 20%** (diminishing: 20%, 36%, 48.8% at levels 1-3).\n\nThe health penalty is subtracted together with [Glass Cannon](Glass_Cannon.md)'s: `x (1 - Glass Cannon - Workaholic)`, never below 1%.",
+  "stats": [
+   [
+    "Crystal drops",
+    "+125% per level"
+   ],
+   [
+    "Max health",
+    "-20% (hyperbolic)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "All crystal bonuses add together: `1 + Crystal Combo x combo + Bonus Crystals + Workaholic + Rising Star + Limited Loot`, plus [Snatcher](Snatcher.md) on close kills (see [Crystals](Crystals.md))."
+  ],
+  "code": [
+   "0x140d050a0: crystal multiplier",
+   "0x140d07180: max health penalty GetDebuff(0x7F)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_RisingStar": {
+  "summary": "Greed: many more crystals from enemies, but more enemies spawn.",
+  "effect": "Enemies drop **+125% [crystals](Crystals.md) per level**, but **+20% more enemies spawn per level**.\n\nThe extra-enemy penalties of [Juggernaut](Juggernaut.md), Rising Star and [Up The Ante](Up_The_Ante.md) of **every player** are added up, so in [multiplayer](Multiplayer.md) one player's perk makes more enemies spawn for everyone (see [Enemy Spawning](Enemy_Spawning.md)).",
+  "stats": [
+   [
+    "Crystal drops",
+    "+125% per level"
+   ],
+   [
+    "Enemies",
+    "+20% per level"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "All crystal bonuses add together: `1 + Crystal Combo x combo + Bonus Crystals + Workaholic + Rising Star + Limited Loot`, plus [Snatcher](Snatcher.md) on close kills (see [Crystals](Crystals.md))."
+  ],
+  "code": [
+   "0x140d050a0",
+   "0x140cd11a0"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_LimitedLoot": {
+  "summary": "Greed: many more crystals from enemies, but fewer chest choices.",
+  "effect": "Enemies drop **+125% [crystals](Crystals.md) per level**, but [chests](Chests.md) you open offer **1 fewer loot choice per level**.\n\nChoices = `(chest's base number + Big Chests - Limited Loot + 1 Coral Amulet - 2 Upgrade Ring) x 2 for a big chest or x 4 for a gigantic chest`, at least 1. So on a big chest each level removes 2 choices, on a gigantic chest 4.",
+  "stats": [
+   [
+    "Crystal drops",
+    "+125% per level"
+   ],
+   [
+    "Chest choices",
+    "-1 per level (x2 big, x4 gigantic)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Normal chests offer 3 choices (Legendary 4, Upgrade and Regeneration 2, Greed/Key/Secret 1).",
+   "Only the perks of the player who opens the chest count.",
+   "All crystal bonuses add together: `1 + Crystal Combo x combo + Bonus Crystals + Workaholic + Rising Star + Limited Loot`, plus [Snatcher](Snatcher.md) on close kills (see [Crystals](Crystals.md))."
+  ],
+  "interactions": [
+   "Cancels [Big Chests](Big_Chests.md) level for level."
+  ],
+  "code": [
+   "0x140d050a0: crystal bonus",
+   "0x140c8c710: round(BigChests - LimitedLoot debuff) + NumPickupsToSpawn, x2/x4, min 1"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DoubleEdgedSword": {
+  "summary": "Greed: earn crystals from damage you deal, lose crystals when hit.",
+  "effect": "Every hit you deal to an enemy gives you [crystals](Crystals.md) equal to **25% of the damage per level** (rounded per hit). But every hit you take costs **20% of the crystals you hold** (diminishing: 20%, 36%, 48.8% at levels 1-3).",
+  "stats": [
+   [
+    "Crystal gain",
+    "25% of damage dealt per level (rounded per hit)"
+   ],
+   [
+    "Crystal loss",
+    "20% of held crystals per hit taken (hyperbolic)"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "The loss: Only hits of type Radial (guns and explosions), Melee, Hazard or Unblockable count. Status ticks (fire, poison, ice, lightning, arcane), DOT, Lesser, Ability and Knockback damage do not.",
+   "Hits on lesser enemies (minions) give nothing, and neither do some hits on enemies with the Regenerating [buff](Enemy_Buffs.md) (anti-farming guard).",
+   "Small hits round to 0 (1 damage x 25% = 0.25 -> 0).",
+   "The loss is added to [Bribe](Bribe.md)'s loss in the same hit."
+  ],
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content).",
+   "See Bribe: combined losses above 100% are not clamped."
+  ],
+  "code": [
+   "0x140c85540: enemy damaged: AddCrystals(round(damage * GetBuff(0x7E)))",
+   "0x140cf9760: loss round(GetDebuff(0x7E) * crystals)",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SlipperySlope": {
+  "summary": "Greed: crystals at the start of each island, but you lose health.",
+  "effect": "At the start of each island you gain [crystals](Crystals.md) and lose **33% of your max health** (diminishing: 33%, 55% at levels 1-2).\n\nThe crystals are **80% of the price of a Common item** in the [shop](Shop.md#prices) at that island, per level. At level 1 that is 211 crystals on island 1, 342 on island 10, 562 on island 20 and 800 on island 28. The in-game text shows the number for the current island. The health loss comes off your current health but can never kill you (health stays at least 1).",
+  "stats": [
+   [
+    "Crystals",
+    "level x 80% of the Common shop price"
+   ],
+   [
+    "Health loss",
+    "33% of max health (diminishing)"
+   ],
+   [
+    "Minimum health",
+    "1"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Message: \"Slippery Slope increased crystals by X but removed Y health\"."
+  ],
+  "code": [
+   "0x140cc9d30: island start; AddCrystals(0x140cd1b00), health -= GetDebuff(0x7D) * max health (SetHealth min 1, 0x140c78750)",
+   "0x140cd1b00: level * round(0.8 * 0x140cd13b0(GS, 1, 0))"
+  ],
+  "confidence": "code",
+  "primary_l1": "about 211 crystals on island 1"
+ },
+ "DA_Perk_BonusCrystals": {
+  "summary": "Enemies drop more crystals.",
+  "effect": "Enemies you eliminate drop **+75% [crystals](Crystals.md) per level**.\n\nAll crystal bonuses add together: `1 + Crystal Combo x combo + Bonus Crystals + Workaholic + Rising Star + Limited Loot`, plus [Snatcher](Snatcher.md) on close kills (see [Crystals](Crystals.md)).",
+  "stats": [
+   [
+    "Crystal drops",
+    "+75% per level"
+   ]
+  ],
+  "details": [
+   "Uses the perks of the player who gets the elimination."
+  ],
+  "interactions": [
+   "Adds with [Crystal Combo](Crystal_Combo.md), [Workaholic](Workaholic.md), [Rising Star](Rising_Star.md) and [Limited Loot](Limited_Loot.md)."
+  ],
+  "code": [
+   "0x140d050a0: crystal drop multiplier",
+   "0x140c85540: stored on the enemy at elimination"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GoldCoating": {
+  "summary": "Turn healing into crystals.",
+  "effect": "Whenever your health goes up, you gain [crystals](Crystals.md) equal to **100% per level of the health gained** (rounded). Not on [shop](Shop.md) islands.\n\nIt counts the real increase of your current health, so healing wasted at full health gives nothing.",
+  "stats": [
+   [
+    "Rate",
+    "100% of health healed per level"
+   ]
+  ],
+  "details": [
+   "Any source of healing counts.",
+   "Message: \"Gold Coating increased crystals by N\"."
+  ],
+  "interactions": [
+   "[Amber Resin](Amber_Resin.md) makes heals bigger, so it also raises Gold Coating's crystals."
+  ],
+  "code": [
+   "0x140cf9ae0: healed = current - previous health; if not Shop: AddCrystals(round(healed * buff))"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Assassin": {
+  "summary": "Permanent damage boost for every 8 one-shot eliminations.",
+  "effect": "After every **8 enemies you eliminate in one shot**, your damage goes up by **+1% per level** for the rest of the run.\n\n\"One shot\" means the enemy died less than 0.5 seconds after it first took damage. The gain goes into your base damage multiplier (part of the shared additive damage bonus, see [Damage](Damage.md)) and stays for the rest of the run, even if you lose the perk. It uses the perk's level at the moment it is earned.",
+  "stats": [
+   [
+    "Kills needed",
+    "8 one-shot eliminations"
+   ],
+   [
+    "One-shot window",
+    "0.5 s"
+   ],
+   [
+    "Gain",
+    "+1% damage per level, permanent"
+   ]
+  ],
+  "details": [
+   "Progress carries over between islands. It starts over when you return to the [lobby](Lobby.md) and after Continue Run, because the run save does not store it.",
+   "Kills only count while you own the perk.",
+   "Lesser enemies (minions spawned by other enemies) don't count.",
+   "Message: \"Assassin increased damage by X%\"."
+  ],
+  "notes": [
+   "The 0.5 s check uses an enemy timestamp whose writer was not found; read as 'time since first damaged' from the description."
+  ],
+  "code": [
+   "0x140cc4c50: one-shot test (world time - enemy+0x630 < 0.5) -> 0x140d042f0",
+   "0x140d042f0: counter PS+0x44C (starts 8) -> 0x140d09030(0x51, apply)",
+   "ACrabC+0x630: enemy timestamp used for the 0.5 s one-shot check (writer not found)",
+   "0x140cba4a0 / 0x140cba410: islands are streamed levels in the same world, so the player state (and this counter) is kept between islands"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Checklist": {
+  "summary": "Permanent damage boost every 25 eliminations.",
+  "effect": "After every **25 eliminations** your damage goes up by **+1% per level** for the rest of the run. Hard, Elite and Boss enemies count as 8 eliminations.\n\nThe gain goes into your base damage multiplier (part of the shared additive damage bonus, see [Damage](Damage.md)) and stays for the rest of the run, even if you lose the perk. It uses the perk's level at the moment it is earned.",
+  "stats": [
+   [
+    "Kills needed",
+    "25"
+   ],
+   [
+    "Hard, Elite, Boss enemies",
+    "count as 8"
+   ],
+   [
+    "Gain",
+    "+1% damage per level, permanent"
+   ]
+  ],
+  "details": [
+   "Progress carries over between islands. It starts over when you return to the [lobby](Lobby.md) and after Continue Run, because the run save does not store it.",
+   "Kills only count while you own the perk.",
+   "Easy and Medium enemies count as 1. No progress is lost when a big kill passes 25.",
+   "Lesser enemies (minions) don't count.",
+   "Message: \"Checklist increased damage by X%\".",
+   "Checked in a real run: progress stays between islands, and Hard and Elite enemies count as 8."
+  ],
+  "code": [
+   "0x140cc4c50: calls 0x140d043b0 once, 8 times for category > Medium",
+   "0x140d043b0: counter PS+0x448 (starts 25) -> 0x140d09030(0x50, apply)",
+   "0x140cba4a0 / 0x140cba410: islands are streamed levels in the same world, so the player state (and this counter) is kept between islands"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Gemstone": {
+  "summary": "Permanent damage boost after each arena island.",
+  "effect": "Each time you clear an **Arena island**, your damage goes up by **+5% per level** for the rest of the run.\n\nThe gain goes into your base damage multiplier (part of the shared additive damage bonus, see [Damage](Damage.md)) and stays for the rest of the run, even if you lose the perk. It uses the perk's level at the moment it is earned.",
+  "stats": [
+   [
+    "Gain",
+    "+5% damage per level, per arena island"
+   ]
+  ],
+  "details": [
+   "Only Arena islands count (not Horde, Demolition, Elite, Boss, Shop and so on; see [Islands](Islands.md)).",
+   "Message: \"Gemstone increased damage by X%\"."
+  ],
+  "interactions": [
+   "Same island-clear step as [Fortitude](Fortitude.md) and [Paycheck](Paycheck.md)."
+  ],
+  "code": [
+   "0x140cc8fb0: island clear; if island type == Arena: 0x140d09030(0x52, apply)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SilverLining": {
+  "summary": "Permanent damage boost each time you take a big hit.",
+  "effect": "Each time a hit takes **more than 5% of your max health** from your health, your damage goes up by **+2% per level** for the rest of the run.\n\nThe gain goes into your base damage multiplier (part of the shared additive damage bonus, see [Damage](Damage.md)) and stays for the rest of the run, even if you lose the perk. It uses the perk's level at the moment it is earned.",
+  "stats": [
+   [
+    "Threshold",
+    "more than 5% of max health"
+   ],
+   [
+    "Gain",
+    "+2% damage per level, permanent"
+   ]
+  ],
+  "details": [
+   "The hit must land on your health; hits absorbed by armor plates don't count.",
+   "Only hits of type Radial (guns and explosions), Melee, Hazard or Unblockable count. Status ticks (fire, poison, ice, lightning, arcane), DOT, Lesser, Ability and Knockback damage do not.",
+   "Message: \"Silver Lining increased damage by X%\"."
+  ],
+  "code": [
+   "0x140cf9760: hit type Health and damage > 0.05 * max health -> 0x140d09030(0x4E, apply)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GrimReaper": {
+  "summary": "Heal when you eliminate enemies.",
+  "effect": "Each enemy you eliminate heals you **5 health per level**. Bigger enemies heal more: Medium x2, Hard x5, Elite and Boss x10.",
+  "stats": [
+   [
+    "Easy",
+    "5 per level"
+   ],
+   [
+    "Medium",
+    "10 per level"
+   ],
+   [
+    "Hard",
+    "25 per level"
+   ],
+   [
+    "Elite / Boss",
+    "50 per level"
+   ]
+  ],
+  "details": [
+   "Lesser enemies (minions) don't heal you.",
+   "It is a normal heal: [Amber Resin](Amber_Resin.md) increases it and the No Healing [challenge modifier](Challenge_Modifiers.md) blocks it."
+  ],
+  "code": [
+   "0x140cc4c50: multiplier 1/2/5/10 by enemy category -> 0x140cf9fc0(0x49): Heal(buff * mult)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_BonusChests": {
+  "summary": "Extra chests after every 250 eliminations.",
+  "effect": "Every **250 eliminations** give you **1 extra reward [chest](Chests.md) per level**, added to the chests you get when you clear the island.",
+  "stats": [
+   [
+    "Kills needed",
+    "250"
+   ],
+   [
+    "Chests",
+    "+1 per level"
+   ]
+  ],
+  "details": [
+   "Progress carries over between islands. It starts over when you return to the [lobby](Lobby.md) and after Continue Run, because the run save does not store it.",
+   "Kills only count while you own the perk.",
+   "Lesser enemies don't count.",
+   "The extra chests are copies of the island's reward chest. Message: \"Bonus Chests gave you N more chests!\"."
+  ],
+  "interactions": [
+   "[Double Vision](Double_Vision.md) can double these chests too."
+  ],
+  "code": [
+   "0x140cc4c50 -> 0x140d04330: counter PS+0x450 (starts 250), adds round(buff) to PS+0x454",
+   "0x140ce1cb0: reward chest list reads and clears PS+0x454 (0x140d07730)",
+   "0x140cba4a0 / 0x140cba410: islands are streamed levels in the same world, so the player state (and this counter) is kept between islands"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CarePackage": {
+  "summary": "Extra chests after every 4th island you clear.",
+  "effect": "After every **4th island** you clear, you get **1 extra reward [chest](Chests.md) per level**, added to the chests that island gives.\n\nThe count goes down by 1 each time you clear an island. On the 4th one the chests appear and the count starts again.",
+  "stats": [
+   [
+    "Chests",
+    "+1 per level"
+   ],
+   [
+    "Interval",
+    "every 4th cleared island"
+   ]
+  ],
+  "details": [
+   "[Shop](Shop.md) islands don't count, because they are never \"cleared\".",
+   "Checked in a real run: with Care Package from island 1, the extra chests came on islands 4, 9, 14, 18, 23 and 28.",
+   "Progress carries over between islands. It starts over when you return to the [lobby](Lobby.md) and after Continue Run, because the run save does not store it.",
+   "Message when it works: \"Care Package gave you N more chests!\"."
+  ],
+  "code": [
+   "0x140ce1cb0: reward chests",
+   "0x140d04d70 / 0x140d04390: counter PS+0x458",
+   "0x140d0b800: PS defaults (0x448=25, 0x44C=8, 0x450=250, 0x458=4, 0x45C=3)",
+   "0x140cba4a0 / 0x140cba410: islands are streamed levels in the same world, so the player state (and this counter) is kept between islands",
+   "0x140ce30b9: counter checked; 0x140ce3182: counter lowered (per island reward)"
+  ],
+  "confidence": "code",
+  "notes": []
+ },
+ "DA_Perk_LevelUp": {
+  "summary": "Upgrades random items after every 3rd island you clear.",
+  "effect": "After every **3rd island** you clear, **1 random mod or perk per level** goes up by one level.\n\nFirst a category is picked, then a random item in it that can still level up (all equally likely). The game goes through weapon mods, ability mods and melee mods in that order and stops at each with a 25% chance; if none is picked, it is a perk. So with all four kinds owned: 25% weapon mod, 18.75% ability mod, 14.1% melee mod, 42.2% perk. Kinds you don't own are skipped.",
+  "stats": [
+   [
+    "Upgrades",
+    "1 per level"
+   ],
+   [
+    "Interval",
+    "every 3rd cleared island"
+   ]
+  ],
+  "details": [
+   "[Shop](Shop.md) islands don't count, because they are never \"cleared\".",
+   "Checked in a real run: items went up on islands 3, 7, 10, 14, 17, 21, 24 and 28.",
+   "Level Up can raise itself (it did in that run). Relics are never picked.",
+   "Progress carries over between islands. It starts over when you return to the [lobby](Lobby.md) and after Continue Run, because the run save does not store it.",
+   "Greed items are never picked.",
+   "Items that are maxed (capped items) or at level 255 are skipped.",
+   "Message: \"Level Up increased X by 1 level\"."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cc8fb0: island clear",
+   "0x140d0bb00: builds one list per kind (skips Rarity Greed, DA+0x62 == 4, maxed items and level 255), then 25% rolls at 0x140d0bf91 (weapon mods), 0x140d0c1d8 (ability mods), 0x140d0c32d (melee mods), else perks 0x140d0c46f; the pick goes through the normal pickup code 0x140cf82a0",
+   "0x140d062e0 / 0x140d043f0: counter PS+0x45C read / count down and reset to 3",
+   "0x140cba4a0 / 0x140cba410: islands are streamed levels in the same world, so the player state (and this counter) is kept between islands",
+   "0x140cc9ab8: counter checked; 0x140cc9af6: counter lowered (per island clear)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DoubleVision": {
+  "summary": "Chance to double all island reward chests.",
+  "effect": "When you clear an island there is a **15% chance** (diminishing: 15%, 27.75%, 38.6% at levels 1-3) that **all reward [chests](Chests.md) are doubled**.",
+  "stats": [
+   [
+    "Chance",
+    "15% (diminishing), x1.75 with Ring Of Luck"
+   ]
+  ],
+  "details": [
+   "Everything already in the reward list is doubled, including extra chests from [Bonus Chests](Bonus_Chests.md), [Care Package](Care_Package.md) and the XL totem.",
+   "Message: \"Double Vision doubled all chests!\"."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75."
+  ],
+  "code": [
+   "0x140ce1cb0: luck roll 0x140d077e0(0x59), duplicates the chest list"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_MegaCrit": {
+  "summary": "Critical hits can become Mega Crits that deal triple damage.",
+  "effect": "Each [critical hit](Critical_Hits.md) has a **10% chance per level** (max 100%) to become a **Mega Crit**: that hit's damage is multiplied by 3 on top of the normal crit bonus.",
+  "stats": [
+   [
+    "Chance",
+    "10% per level (max 100%), x1.75 with Ring Of Luck"
+   ],
+   [
+    "Mega Crit",
+    "x3 damage"
+   ]
+  ],
+  "details": [
+   "Normal crit damage is `x (2 + Power Punch) x (1 + Critical Thinking + Ring of Precision)`; Mega Crit multiplies the result by 3."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[Critical Thinking](Critical_Thinking.md), [Power Punch](Power_Punch.md) and [Ring Of Precision](Ring_Of_Precision.md) raise the base crit damage."
+  ],
+  "code": [
+   "0x140d04010: crit damage, then 0x140d14b30(perk 0x56) -> damage *= 3"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CriticalBlast": {
+  "summary": "Critical hits can cause explosions.",
+  "effect": "Each [critical hit](Critical_Hits.md) has a **15% chance** (diminishing: 15%, 27.75%, 38.6% at levels 1-3) to make an **explosion at the hit point**: **40 damage per level** to every enemy within 20 m (2000 units), no knockback.\n\nThe in-game text says 35 damage per level, but the game deals 40 per level.",
+  "stats": [
+   [
+    "Chance",
+    "15% (diminishing), x1.75 with Ring Of Luck"
+   ],
+   [
+    "Damage",
+    "40 per level (text: 35)"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ]
+  ],
+  "secondary": "The text's second number = 35 x level, but the explosion really deals 40 x level.",
+  "secondary_l1": "35 (actually 40)",
+  "details": [
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "Only crits from damage that is not Ice, Fire, Lightning or Arcane can trigger it.",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[Sharpshooter](Sharpshooter.md) and [Hot Shot](Hot_Shot.md): more crits, more explosions."
+  ],
+  "notes": [
+   "Text vs code mismatch: the description uses 35 per level, the explosion uses 40 per level."
+  ],
+  "code": [
+   "0x140d02fc0: luck roll 0x57, damage = level * 40, type Lesser, radius 2000",
+   "0x140d3e720: SecondaryBuff = level * 35"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CriticalLightning": {
+  "summary": "Critical hits can call lightning on a random enemy.",
+  "effect": "Each [critical hit](Critical_Hits.md) has a **15% chance** (diminishing: 15%, 27.75%, 38.6% at levels 1-3) to call a **lightning strike on one random enemy within 100 m**. After 0.33 s the strike applies **250 [lightning](Status_Effects.md#lightning) stacks per level** to every enemy within 10 m of it. It deals no damage itself.",
+  "stats": [
+   [
+    "Chance",
+    "15% (diminishing), x1.75 with Ring Of Luck"
+   ],
+   [
+    "Search range",
+    "100 m (10000 units)"
+   ],
+   [
+    "Strike radius",
+    "10 m (1000 units)"
+   ],
+   [
+    "Delay",
+    "0.33 s"
+   ],
+   [
+    "Stacks",
+    "250 per level"
+   ]
+  ],
+  "secondary": "The text's second number = the strike's 250 lightning stacks x level.",
+  "secondary_l1": "250",
+  "details": [
+   "The strike lands up to 2.5 m from the chosen enemy.",
+   "Only crits from damage that is not Ice, Fire, Lightning or Arcane can trigger it."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[High Voltage](High_Voltage.md) and [Lightning Ring](Lightning_Ring.md) raise the stacks; [Poison Ring](Poison_Ring.md) cancels them."
+  ],
+  "code": [
+   "0x140d02fc0: luck roll 0x6C, enemies in 10000 shuffled, strike spawned near the first",
+   "data: BP_Strike_CriticalLightning Radius 1000, ExplosionDelay 0.33, Lightning 250",
+   "0x140d3ea30: SecondaryBuff = DebuffStack * level"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Shockwave": {
+  "summary": "Getting hit sends out a damaging shockwave.",
+  "effect": "Each time you take a hit, a shockwave deals **150 damage per level** to every enemy within **200 m** (20000 units) of you, with knockback 2500.\n\nThe in-game text says \"all visible enemies\", but the game does not check visibility: walls do not block it.",
+  "stats": [
+   [
+    "Damage",
+    "150 per level"
+   ],
+   [
+    "Radius",
+    "200 m (20000 units)"
+   ],
+   [
+    "Knockback",
+    "2500"
+   ]
+  ],
+  "details": [
+   "Only hits of type Radial (guns and explosions), Melee, Hazard or Unblockable count. Status ticks (fire, poison, ice, lightning, arcane), DOT, Lesser, Ability and Knockback damage do not.",
+   "No shockwave on the hit that eliminates you.",
+   "Explosion falloff applies: enemies far away take as little as 25% (see [Explosions](Explosions.md)).",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md))."
+  ],
+  "code": [
+   "0x140cf9760: damage info {buff, Lesser}, 0x140d10a10 radius 20000",
+   "0x140cf9944: radial damage call with the line-of-sight flag = 0 and knockback 2500"
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says \"visible enemies\"; the radial damage call passes no line-of-sight check."
+  ]
+ },
+ "DA_Perk_Survivor": {
+  "summary": "More block chance and less damage taken.",
+  "effect": "Raises your **block chance by 8 percentage points** and lowers **all damage you take by 8%** (diminishing: 8%, 15.4%, 22.1% at levels 1-3).",
+  "stats": [
+   [
+    "Value",
+    "8% (diminishing)"
+   ],
+   [
+    "Block chance cap",
+    "75%"
+   ],
+   [
+    "Damage taken floor",
+    "25%"
+   ]
+  ],
+  "details": [
+   "Block chance = `(Bulletproof + Survivor + Ring of Deflection)`, doubled by [Ring Of Confidence](Ring_Of_Confidence.md) against nearby attackers, then capped at 75% (see [Health](Health.md#blocking)).",
+   "Damage taken = `1 + penalties - Hard Target - Survivor - Ring of Defense - Sand Shield`, at least 25%."
+  ],
+  "interactions": [
+   "Stacks with [Bulletproof](Bulletproof.md), [Ring Of Deflection](Ring_Of_Deflection.md), [Hard Target](Hard_Target.md) and [Ring Of Defense](Ring_Of_Defense.md).",
+   "Cancels [Brute Force](Brute_Force.md)'s penalty."
+  ],
+  "code": [
+   "0x140d046c0: block chance, max 75",
+   "0x140d05e10: incoming damage multiplier, buff*0.01, floor 0.25"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_IceAura": {
+  "summary": "Every 8 seconds, damage enemies around you and apply ice stacks.",
+  "effect": "Every 8 seconds you send out a pulse that deals **50 damage per level** and applies **50 [ice](Status_Effects.md#ice) stacks per level** to every enemy within **50 m** (5000 units).",
+  "stats": [
+   [
+    "Interval",
+    "8 s"
+   ],
+   [
+    "Radius",
+    "50 m (5000 units)"
+   ],
+   [
+    "Damage",
+    "50 per level"
+   ],
+   [
+    "Stacks",
+    "50 per level"
+   ]
+  ],
+  "secondary": "The text's second number = 50 x level, the stacks applied.",
+  "secondary_l1": "50",
+  "details": [
+   "The pulse timer ticks once per second; the first pulse comes one interval after you get the perk.",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "code": [
+   "0x140d0c630: 1 s cooldown tick (timer set in 0x140d03de0), base stack per aura",
+   "0x140d00310: pulse, radius 5000, damage = buff, stacks = base * level"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_FireAura": {
+  "summary": "Every 6 seconds, damage enemies around you and apply fire stacks.",
+  "effect": "Every 6 seconds you send out a pulse that deals **50 damage per level** and applies **50 [fire](Status_Effects.md#fire) stacks per level** to every enemy within **50 m** (5000 units).",
+  "stats": [
+   [
+    "Interval",
+    "6 s"
+   ],
+   [
+    "Radius",
+    "50 m (5000 units)"
+   ],
+   [
+    "Damage",
+    "50 per level"
+   ],
+   [
+    "Stacks",
+    "50 per level"
+   ]
+  ],
+  "secondary": "The text's second number = 50 x level, the stacks applied.",
+  "secondary_l1": "50",
+  "details": [
+   "The pulse timer ticks once per second; the first pulse comes one interval after you get the perk.",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "code": [
+   "0x140d0c630: 1 s cooldown tick (timer set in 0x140d03de0), base stack per aura",
+   "0x140d00310: pulse, radius 5000, damage = buff, stacks = base * level"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_LightningAura": {
+  "summary": "Every 6 seconds, damage enemies around you and apply lightning stacks.",
+  "effect": "Every 6 seconds you send out a pulse that deals **50 damage per level** and applies **200 [lightning](Status_Effects.md#lightning) stacks per level** to every enemy within **50 m** (5000 units).\n\nThe in-game text says 50 stacks per level, but the game applies 200 per level.",
+  "stats": [
+   [
+    "Interval",
+    "6 s"
+   ],
+   [
+    "Radius",
+    "50 m (5000 units)"
+   ],
+   [
+    "Damage",
+    "50 per level"
+   ],
+   [
+    "Stacks",
+    "200 per level (text: 50)"
+   ]
+  ],
+  "secondary": "The text's second number = 50 x level, but the pulse really applies 200 x level.",
+  "secondary_l1": "50 (actually 200)",
+  "details": [
+   "The pulse timer ticks once per second; the first pulse comes one interval after you get the perk.",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "notes": [
+   "Text vs code mismatch: text 50 stacks per level, code 200."
+  ],
+  "code": [
+   "0x140d0c630: 1 s cooldown tick (timer set in 0x140d03de0), base stack per aura",
+   "0x140d00310: pulse, radius 5000, damage = buff, stacks = base * level"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PoisonAura": {
+  "summary": "Every 5 seconds, damage enemies around you and apply poison stacks.",
+  "effect": "Every 5 seconds you send out a pulse that deals **50 damage per level** and applies **50 [poison](Status_Effects.md#poison) stacks per level** to every enemy within **50 m** (5000 units).",
+  "stats": [
+   [
+    "Interval",
+    "5 s"
+   ],
+   [
+    "Radius",
+    "50 m (5000 units)"
+   ],
+   [
+    "Damage",
+    "50 per level"
+   ],
+   [
+    "Stacks",
+    "50 per level"
+   ]
+  ],
+  "secondary": "The text's second number = 50 x level, the stacks applied.",
+  "secondary_l1": "50",
+  "details": [
+   "The pulse timer ticks once per second; the first pulse comes one interval after you get the perk.",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "code": [
+   "0x140d0c630: 1 s cooldown tick (timer set in 0x140d03de0), base stack per aura",
+   "0x140d00310: pulse, radius 5000, damage = buff, stacks = base * level"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_DamageAura": {
+  "summary": "Constantly damage enemies near you.",
+  "effect": "Every 0.1 seconds you deal **20 damage per level** to every enemy within **25 m** (2500 units): **200 damage per second per level**, the number the in-game text shows.",
+  "stats": [
+   [
+    "Tick",
+    "every 0.1 s"
+   ],
+   [
+    "Damage per tick",
+    "20 per level"
+   ],
+   [
+    "Damage per second",
+    "200 per level"
+   ],
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ]
+  ],
+  "details": [
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "code": [
+   "0x140d00a10: player movement update (UpdateMovementStateFrequency 0.1 s): radius 2500, damage = buff",
+   "0x140d3e720: PrimaryBuff = 0.1 * buff * 100"
+  ],
+  "confidence": "code",
+  "primary_l1": "200"
+ },
+ "DA_Perk_FreezingEnemies": {
+  "summary": "Enemies you eliminate spread ice to enemies near them.",
+  "effect": "When you eliminate an enemy, it applies **50 [ice](Status_Effects.md#ice) stacks per level** to every enemy within **20 m** (2000 units) of it.",
+  "stats": [
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Stacks",
+    "50 per level"
+   ]
+  ],
+  "details": [
+   "Works on every enemy you eliminate, including lesser enemies (minions).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md).",
+   "All the \"... Enemies\" perks you own trigger on the same kill."
+  ],
+  "code": [
+   "0x140c81330: enemy death, debuff type 1, stacks round(buff), radius 2000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_FlammableEnemies": {
+  "summary": "Enemies you eliminate spread fire to enemies near them.",
+  "effect": "When you eliminate an enemy, it applies **75 [fire](Status_Effects.md#fire) stacks per level** to every enemy within **20 m** (2000 units) of it.",
+  "stats": [
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Stacks",
+    "75 per level"
+   ]
+  ],
+  "details": [
+   "Works on every enemy you eliminate, including lesser enemies (minions).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md).",
+   "All the \"... Enemies\" perks you own trigger on the same kill."
+  ],
+  "code": [
+   "0x140c81330: enemy death, debuff type 2, stacks round(buff), radius 2000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ElectricEnemies": {
+  "summary": "Enemies you eliminate spread lightning to enemies near them.",
+  "effect": "When you eliminate an enemy, it applies **50 [lightning](Status_Effects.md#lightning) stacks per level** to every enemy within **20 m** (2000 units) of it.",
+  "stats": [
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Stacks",
+    "50 per level"
+   ]
+  ],
+  "details": [
+   "Works on every enemy you eliminate, including lesser enemies (minions).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md).",
+   "All the \"... Enemies\" perks you own trigger on the same kill."
+  ],
+  "code": [
+   "0x140c81330: enemy death, debuff type 3, stacks round(buff), radius 2000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_PoisonousEnemies": {
+  "summary": "Enemies you eliminate spread poison to enemies near them.",
+  "effect": "When you eliminate an enemy, it applies **25 [poison](Status_Effects.md#poison) stacks per level** to every enemy within **20 m** (2000 units) of it.",
+  "stats": [
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Stacks",
+    "25 per level"
+   ]
+  ],
+  "details": [
+   "Works on every enemy you eliminate, including lesser enemies (minions).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md).",
+   "All the \"... Enemies\" perks you own trigger on the same kill."
+  ],
+  "code": [
+   "0x140c81330: enemy death, debuff type 4, stacks round(buff), radius 2000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_ExplodingEnemies": {
+  "summary": "Enemies you eliminate explode.",
+  "effect": "When you eliminate an enemy it explodes, dealing **150 damage per level** to every enemy within **20 m** (2000 units).",
+  "stats": [
+   [
+    "Damage",
+    "150 per level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ]
+  ],
+  "details": [
+   "Works on every enemy you eliminate, including lesser enemies, so explosions can chain.",
+   "The explosion is Radial damage with normal falloff (25% at the edge, see [Explosions](Explosions.md)).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "[Slugger](Slugger.md) makes the death explosions of slugs and Pufferfish bigger as well."
+  ],
+  "code": [
+   "0x140c81330: damage info {buff, Radial}, radius 2000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_RareTreasure": {
+  "summary": "Enemies can drop loot.",
+  "effect": "Each enemy you eliminate has a **1% chance** (diminishing: 1%, 1.99%, 2.97% at levels 1-3) to drop **one loot pickup** (Common rarity, from the Lesser loot pool; see [Loot](Loot.md)).",
+  "stats": [
+   [
+    "Chance",
+    "1% (diminishing), x1.75 with Ring Of Luck"
+   ],
+   [
+    "On Horde islands",
+    "only 25% of kills can roll"
+   ]
+  ],
+  "details": [
+   "On Horde islands each kill first has to pass a 25% check.",
+   "For Hard, Elite and Boss enemies [Bounty Hunter](Bounty_Hunter.md) rolls first; Rare Treasure rolls only if Bounty Hunter fails.",
+   "Lesser enemies (minions) never drop loot."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[Streamer Loot](Streamer_Loot.md) can upgrade the drop."
+  ],
+  "code": [
+   "0x140c81330: gate 100% (25% on Horde), luck roll 0x60, loot pool 19 via 0x140ce1b40"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_BigChests": {
+  "summary": "Chests offer more loot choices.",
+  "effect": "[Chests](Chests.md) you open offer **1 more loot choice per level**. On a big chest the bonus is doubled, on a gigantic chest it is x4.",
+  "stats": [
+   [
+    "Extra choices",
+    "+1 per level (x2 big, x4 gigantic)"
+   ]
+  ],
+  "details": [
+   "Choices = `(base + Big Chests - Limited Loot (+1 Coral Amulet, -2 Upgrade Ring)) x size`, minimum 1. Base is 3 for most chests.",
+   "Only the perks of the player who opens the chest count."
+  ],
+  "interactions": [
+   "[Limited Loot](Limited_Loot.md) cancels it; [Coral Amulet](Coral_Amulet.md) adds 1; [Upgrade Ring](Upgrade_Ring.md) removes 2."
+  ],
+  "code": [
+   "0x140c8c710: chest open, choice count"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_FaultyChests": {
+  "summary": "Chance that the other chest choices stay after you take one.",
+  "effect": "When you take an item from a [chest](Chests.md), there is a **20% chance** (diminishing: 20%, 36%, 48.8% at levels 1-3) that the other choices do not disappear, so you can take another.",
+  "stats": [
+   [
+    "Chance",
+    "20% (diminishing), x1.75 with Ring Of Luck"
+   ]
+  ],
+  "details": [
+   "It rolls again each time you take an item, so you may take several items from one chest.",
+   "[Hoarder Backpack](Hoarder_Backpack.md) always keeps the other choices."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75."
+  ],
+  "code": [
+   "0x140c8dc70: luck roll 0x66 or relic 79 -> keep; else destroy the other pickups and the chest"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_SturdyTotems": {
+  "summary": "Totems can't explode during your first uses.",
+  "effect": "[Totems](Totems.md) you use can't explode during your first **1 use per level** of each totem (level 2 = 2 safe uses). After that they explode with their normal chance.",
+  "stats": [
+   [
+    "Safe uses",
+    "+1 per level"
+   ]
+  ],
+  "details": [
+   "Uses the perk of the player who uses the totem.",
+   "Totems with a 0% explode chance are not affected; totems with 100% explode on the first use after the safe ones."
+  ],
+  "code": [
+   "0x140c95120 / 0x140c93250: no explode roll while NumBuffs - 1 < round(buff), else roll ChanceToExplode"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_TotemEnthusiast": {
+  "summary": "More totems spawn.",
+  "effect": "Whenever the island naturally spawns [totems](Totems.md), **1 more totem per level** spawns.",
+  "stats": [
+   [
+    "Extra totems",
+    "+1 per level per spawn"
+   ]
+  ],
+  "details": [
+   "The bonus of every player with the perk is added.",
+   "It only adds to a natural spawn; it does not make spawns happen more often. Normal islands have a 10% chance for totems; [shop](Shop.md) islands and the Fuse Totems [blessing](Blessings.md) always have them.",
+   "Without the perk a spawn is 1 totem (15% chance for 2, then 5% chance to double). The perk's totems are added after that, so they are never doubled."
+  ],
+  "notes": [],
+  "code": [
+   "0x140ce70c0: spawn roll 10% (100% if blessing 8 or island type Shop), count 1 +1 (15%), x2 (5%), then round(buff) per player; each totem is a weighted pick"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CrystalAsteroids": {
+  "summary": "Chance for loot asteroids on each island.",
+  "effect": "When an island is set up, there is a **25% chance per level** (max 100%) that **1 to 3 crystal asteroids** appear. Break them to get bonus loot.",
+  "stats": [
+   [
+    "Chance",
+    "25% per level (max 100%), x1.75 with Ring Of Luck"
+   ],
+   [
+    "Asteroids",
+    "1-3 (random)"
+   ]
+  ],
+  "details": [
+   "Each player with the perk rolls separately; the asteroids add up.",
+   "Asteroids have 25 health (scaled by island), can only be damaged by players, ignore lesser damage, and always drop a random pickup."
+  ],
+  "interactions": [
+   "[Ring Of Luck](Ring_Of_Luck.md) multiplies the chance by 1.75.",
+   "[Liquid Core](Liquid_Core.md) triggers on broken asteroids."
+  ],
+  "code": [
+   "0x140ce5a30: luck roll 0x67, 1 + rand(0..2) asteroids, spawns SpawnablesDA.CrystalAsteroid",
+   "data: BP_Destructible_CrystalAsteroid"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_AmberResin": {
+  "summary": "All healing is stronger.",
+  "effect": "Every heal you receive is **+40% per level** bigger.",
+  "stats": [
+   [
+    "Healing",
+    "+40% per level"
+   ]
+  ],
+  "details": [
+   "Applies to every heal that uses the normal heal function ([Grim Reaper](Grim_Reaper.md), [Grave Dodger](Grave_Dodger.md), pickups, etc.).",
+   "The No Healing [challenge modifier](Challenge_Modifiers.md) still blocks all healing."
+  ],
+  "interactions": [
+   "Raises [Gold Coating](Gold_Coating.md)'s crystals."
+  ],
+  "code": [
+   "0x140cf6ae0: heal * (1 + buff); blocked by challenge modifier NoHealing"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_GraveDodger": {
+  "summary": "Heal when the safety net saves you.",
+  "effect": "Once per life, the game saves you from a killing blow and leaves you at 1 health (death protection, see [Health](Health.md#protection-from-dying)). With Grave Dodger you then heal **20% of your max health** (diminishing: 20%, 36%, 48.8% at levels 1-3).",
+  "stats": [
+   [
+    "Heal",
+    "20% of max health (hyperbolic)"
+   ],
+   [
+    "Triggers",
+    "once per life (the text says once per island)"
+   ]
+  ],
+  "details": [
+   "[Death protection](Health.md#protection-from-dying) works once per life, and your crab keeps the same body on every island (checked in a real run). So it normally happens once per run. The in-game text says once per island.",
+   "It does not happen with the No Safety Net [difficulty modifier](Difficulty_Modifiers.md), the One Hit [challenge modifier](Challenge_Modifiers.md), or in [Holdout](Holdout.md).",
+   "If you were at 85% health or more, one-shot protection (leaves you at 15%) is used instead, and Grave Dodger does not trigger.",
+   "It is a normal heal, so [Amber Resin](Amber_Resin.md) boosts it. Message: \"Grave Dodger healed N health\"."
+  ],
+  "code": [
+   "0x140c77df0: HC death protection: health 1, flag HC+0xFB, calls owner vfunc +0x920",
+   "0x140cf81a0: Grave Dodger heal buff * max health via Heal (+0x948)",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them",
+   "0x140ccd300: island start skips players whose crab is alive; only dead players get a new body (25% health). HC+0xFB (death protection used) is set at 0x140c78154 and never cleared"
+  ],
+  "confidence": "code",
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content)."
+  ]
+ },
+ "DA_Perk_FlammableArmor": {
+  "summary": "Breaking enemy armor sets nearby enemies on fire.",
+  "effect": "When you break an enemy's armor plate, every enemy within **25 m** (2500 units) of it gets **30 [fire](Status_Effects.md#fire) stacks per level**.",
+  "stats": [
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Stacks",
+    "30 per level"
+   ]
+  ],
+  "details": [
+   "Triggers once per armor plate broken.",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "Same trigger as [Explosive Armor](Explosive_Armor.md) and [Poisonous Armor](Poisonous_Armor.md)."
+  ],
+  "code": [
+   "0x140c85540: hit type ArmorBreak: Radial 0 damage + Fire debuff round(buff), radius 2500"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_CrimsonHaze": {
+  "summary": "Eliminated enemies leave a damaging haze.",
+  "effect": "Each enemy you eliminate leaves a **crimson haze** where it died: a 7.5 m (750 units) area that lasts **3 seconds** and deals about **200 damage per level** in total (6.66 per level every 0.1 s) to enemies inside it.",
+  "stats": [
+   [
+    "Radius",
+    "7.5 m (750 units)"
+   ],
+   [
+    "Duration",
+    "3 s"
+   ],
+   [
+    "Tick",
+    "every 0.1 s"
+   ],
+   [
+    "Damage",
+    "6.66 per tick per level (about 200 per level over 3 s)"
+   ]
+  ],
+  "details": [
+   "Hazes can overlap and stack.",
+   "It is Lesser damage: your damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md))."
+  ],
+  "code": [
+   "0x140c85540: on elimination, 0x140d1a310 spawns BP_DamageArea_CrimsonHaze with damage multiplier = buff",
+   "0x140d3e610: PrimaryBuff = Damage/Interval*LifeTime*buff, Duration = LifeTime"
+  ],
+  "confidence": "code",
+  "duration_l1": "3",
+  "primary_l1": "200"
+ },
+ "DA_Perk_BigBones": {
+  "summary": "Greed: more max health and global damage, but you grow bigger.",
+  "effect": "Raises your **max health multiplier and your global damage multiplier by +25% per level each**, but your crab grows **10% bigger** with each pickup (an easier target).\n\n\"Global damage multiplier\": the bonuses of all Greed damage perks (Big Bones, [Glass Cannon](Glass_Cannon.md), [Damage Seeker](Damage_Seeker.md), [Brute Force](Brute_Force.md), [Up The Ante](Up_The_Ante.md)) and [Ring Of Fury](Ring_Of_Fury.md) add up into a separate factor `1 + sum` that multiplies all your other damage bonuses, so it is much stronger than a normal \"+X% damage\" (see [Damage](Damage.md)).\n\nMax health multiplier bonuses ([Banana](Banana.md), [Leap Of Faith](Leap_Of_Faith.md), [Bribe](Bribe.md), [Double Trouble](Double_Trouble.md), [Juggernaut](Juggernaut.md), Big Bones) add together: `max health = base max health x (1 + bonuses) x (1 - Glass Cannon - Workaholic)`, with the multiplier never below 1% (see [Health](Health.md)).",
+  "stats": [
+   [
+    "Max health",
+    "+25% per level"
+   ],
+   [
+    "Global damage",
+    "+25% per level"
+   ],
+   [
+    "Size",
+    "+10% of normal size per pickup"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "The size grows when you pick the perk up: each pickup adds 0.1 to your size multiplier (it is not recalculated from the level). The size is stored with your run and kept."
+  ],
+  "code": [
+   "0x140d055f0: BigBones buff in the greed multiplier",
+   "0x140d07180 / 0x140d0a2f0: max health multiplier",
+   "0x140cf82a0: on pickup of perk 117: ScaleMultiplier (PS+0x3A4) += BaseDebuff*0.01 (0x140d07750, 0x140d02b80), applied via 0x140d08f20"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_LeapOfFaith": {
+  "summary": "Greed: more max health, but hard landings hurt.",
+  "effect": "Raises your **max health multiplier by +60% per level**, but when you land from a fast fall you take damage equal to **10% of your max health** (diminishing: 10%, 19%, 27.1% at levels 1-3).\n\nMax health multiplier bonuses ([Banana](Banana.md), Leap Of Faith, [Bribe](Bribe.md), [Double Trouble](Double_Trouble.md), [Juggernaut](Juggernaut.md), [Big Bones](Big_Bones.md)) add together: `max health = base max health x (1 + bonuses) x (1 - Glass Cannon - Workaholic)`, with the multiplier never below 1% (see [Health](Health.md)).",
+  "stats": [
+   [
+    "Max health",
+    "+60% per level"
+   ],
+   [
+    "Fall damage",
+    "10% of max health (hyperbolic)"
+   ],
+   [
+    "Trigger",
+    "landing while falling faster than 45 m/s (4500 units/s), about a 17 m drop"
+   ]
+  ],
+  "details": [
+   "Greed item: comes from the Greed [chest](Chests.md), the Greed [totem](Totems.md) or rarely a [shop](Shop.md), can't be dropped from your [inventory](Inventory.md), and is never picked by [Level Up](Level_Up.md).",
+   "Fall damage only happens while the island is running and at least 3 seconds after it started, and never on [Parkour](Parkour.md) islands or Crab Island.",
+   "Landing a [Hammer](Hammer.md) or [Pickaxe](Pickaxe.md) slam is safe: no fall damage while the slam animation is playing.",
+   "The fall damage is a Hazard hit, so it can be blocked or absorbed by armor, and it counts as a hit for [Shockwave](Shockwave.md), [Bribe](Bribe.md) and [Silver Lining](Silver_Lining.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf6eb0: on landing: vertical speed < -4500, has perk 113, match running, island time > 3 s, not Parkour/CrabIsland -> ServerDealFallDamage",
+   "0x140cfc940: damage = GetDebuff(0x71) * max health, type Hazard, to self",
+   "0x140cf6f72 -> 0x140c989d0: no fall damage while MeleeDA+0x110 (SlamMontage) is playing",
+   "0x140cd1b60: seconds since island start (CurrentTime - CurrentIslandStartTime), must be > 3"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_IceDash": {
+  "summary": "Dashing freezes enemies around you.",
+  "effect": "Each dash applies **100 [ice](Status_Effects.md#ice) stacks per level** to every enemy within **25 m** (2500 units) and pushes them back (knockback 2500).",
+  "stats": [
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Stacks",
+    "100 per level"
+   ]
+  ],
+  "details": [
+   "Deals no damage; it is a Lesser hit that only carries the stacks and the knockback.",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "Combines with [Lightning Dash](Lightning_Dash.md) and [Dagger Dash](Dagger_Dash.md) on the same dash."
+  ],
+  "code": [
+   "0x140cfc630: on dash (server): Lesser, Ice debuff round(buff), knockback 2500, radius 2500"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_LightningDash": {
+  "summary": "Dashing shocks enemies around you.",
+  "effect": "Each dash applies **200 [lightning](Status_Effects.md#lightning) stacks per level** to every enemy within **25 m** (2500 units) and pushes them back (knockback 2500).",
+  "stats": [
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Stacks",
+    "200 per level"
+   ]
+  ],
+  "details": [
+   "Deals no damage; it is a Lesser hit that only carries the stacks and the knockback.",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "Combines with [Ice Dash](Ice_Dash.md) and [Dagger Dash](Dagger_Dash.md) on the same dash."
+  ],
+  "code": [
+   "0x140cfc630: on dash (server): Lesser, Lightning debuff round(buff), radius 2500"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_Fireslide": {
+  "summary": "Sliding sets enemies around you on fire.",
+  "effect": "While you slide, every 0.1 seconds you apply **30 [fire](Status_Effects.md#fire) stacks per level** to every enemy within **30 m** (3000 units).",
+  "stats": [
+   [
+    "Tick",
+    "every 0.1 s while sliding"
+   ],
+   [
+    "Radius",
+    "30 m (3000 units)"
+   ],
+   [
+    "Stacks per tick",
+    "30 per level"
+   ]
+  ],
+  "details": [
+   "Deals no damage itself, only fire stacks (as a Lesser hit).",
+   "The radius is enlarged by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md)."
+  ],
+  "interactions": [
+   "Uses the same slide tick as [Powerslide](Powerslide.md)."
+  ],
+  "code": [
+   "0x140cfd590: slide tick (re-armed 0.1 s timer while bIsSliding): Lesser, Fire debuff round(buff), radius 3000"
+  ],
+  "confidence": "code"
+ },
+ "DA_Perk_OrbitingScythes": {
+  "summary": "Eliminating enemies summons a short-lived orbiting scythe.",
+  "effect": "Each time you eliminate an enemy, a scythe appears and **orbits you for 2 seconds**, damaging every enemy within 10 m (1000 units) of it: **4 damage per level, 20 times per second (80 damage per second per level)**.",
+  "stats": [
+   [
+    "Per elimination",
+    "1 scythe"
+   ],
+   [
+    "Lifetime",
+    "2 s"
+   ],
+   [
+    "Damage reach",
+    "10 m (1000 units) around the scythe"
+   ],
+   [
+    "Damage",
+    "80 per second per level (4 per tick, 20 ticks per second)"
+   ]
+  ],
+  "details": [
+   "The scythe is lesser projectiles: their damage depends only on the perk level (no weapon damage bonuses). It is Lesser damage: your other damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "This perk is enhanceable: [enhancements](Enhancements.md) on it are copied to every scythe.",
+   "Several scythes can be out at once."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf8060: on elimination: spawn DA_Projectile_Scythe (lesser type 0x29)",
+   "0x140d49520: projectile damage multiplier = GetBuff(0x47), enhancements copied",
+   "0x140d3e720: PrimaryBuff = buff * ExplosionDamage * 20",
+   "0x140d465f0: proximity damage tick every 0.05 s (20 per second); DA_Projectile_Scythe ProximityDamageRadius 1000, ExplosionDamage 4"
+  ],
+  "confidence": "code",
+  "primary_l1": "80"
+ },
+ "DA_Perk_DaggerDash": {
+  "summary": "Dashing throws an arc of daggers.",
+  "effect": "Each dash throws a **wide arc of 7 daggers** in the direction you are looking. Daggers fly 50 m/s for 1.5 s, pierce, and damage every enemy within 2.5 m (250 units) of them: **5 damage per level, 20 times per second (100 damage per second per level)** per dagger.",
+  "stats": [
+   [
+    "Daggers",
+    "7 (wide arc, like Dagger Arc)"
+   ],
+   [
+    "Dagger speed",
+    "50 m/s (5000 units/s)"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Damage reach",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Damage",
+    "100 per second per level per dagger (5 per tick)"
+   ]
+  ],
+  "details": [
+   "The daggers are lesser projectiles: their damage depends only on the perk level (no weapon damage bonuses). It is Lesser damage: your other damage bonuses apply and it can crit, but its crits are throttled (see [Critical Hits](Critical_Hits.md)).",
+   "This perk is enhanceable: [enhancements](Enhancements.md) on it are copied to every dagger."
+  ],
+  "interactions": [
+   "Combines with [Ice Dash](Ice_Dash.md) and [Lightning Dash](Lightning_Dash.md).",
+   "[Stamina](Stamina.md) gives more dashes.",
+   "[Dagger Arc](Dagger_Arc.md) fires the same 7-dagger arc from your gun."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf51e0: on dash: spawn DA_Projectile_Dagger (lesser type 0x2A)",
+   "0x140d49520: projectile damage multiplier = GetBuff(0x58)",
+   "0x140d3e720: PrimaryBuff = buff * ExplosionDamage * 20",
+   "0x140cf549a: spawn call 0x140d1b260 with formation LargeArc (10) = 7 projectiles, spacing 10"
+  ],
+  "confidence": "code"
+ }
+}

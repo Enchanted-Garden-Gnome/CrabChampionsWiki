@@ -1,0 +1,45 @@
+[
+ {
+  "id": "BP_Pickup_Banana",
+  "path": "Blueprint/Pickup/Overlap/Banana/BP_Pickup_Banana",
+  "parent": "CrabBananaPickup",
+  "PickupCollision": {},
+  "OverlapRadius": 1000,
+  "LifeTime": 10,
+  "PickedUpByC": null,
+  "native_class": "CrabBananaPickup"
+ },
+ {
+  "id": "BP_Pickup_Crystal",
+  "path": "Blueprint/Pickup/Overlap/Crystal/BP_Pickup_Crystal",
+  "parent": "CrabCrystalPickup",
+  "CrystalDropType": "None",
+  "PickupCollision": {},
+  "OverlapRadius": 1750,
+  "LifeTime": 8,
+  "PickedUpByC": null,
+  "native_class": "CrabCrystalPickup"
+ },
+ {
+  "id": "BP_Pickup_Health",
+  "path": "Blueprint/Pickup/Overlap/Health/BP_Pickup_Health",
+  "parent": "CrabHealthPickup",
+  "HealthToGive": 50,
+  "PickupCollision": {},
+  "OverlapRadius": 1000,
+  "LifeTime": 15,
+  "PickedUpByC": null,
+  "native_class": "CrabHealthPickup"
+ },
+ {
+  "id": "BP_Pickup_ScavengerHealth",
+  "path": "Blueprint/Pickup/Overlap/Health/BP_Pickup_ScavengerHealth",
+  "parent": "CrabHealthPickup",
+  "HealthToGive": 50,
+  "PickupCollision": {},
+  "OverlapRadius": 1500,
+  "LifeTime": 15,
+  "PickedUpByC": null,
+  "native_class": "CrabHealthPickup"
+ }
+]

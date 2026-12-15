@@ -1,0 +1,18 @@
+Your **weapon** is your main way to deal damage. You pick it in the [Lobby](Lobby.md) before a run; [weapon mods](Weapon_Mods.md) and other items then build on top of it.
+
+**Unlocks.** [Auto Rifle](Auto_Rifle.md) and [Dual Shotguns](Dual_Shotguns.md) are available from the start. The other regular weapons must be unlocked first (see [Unlocks](Unlocks.md)). Five weapons in the game files ([SMG](SMG.md), [LMG](LMG.md), [Burst Rifle](Burst_Rifle.md), [Proc Generator](Proc_Generator.md), [Shrapnel Shotgun](Shrapnel_Shotgun.md)) are missing from the game's list of spawnable weapons and nothing else in the game refers to them, so they can't be obtained in normal play (see [Known Differences](Known_Differences.md)). Each weapon also earns its own [rank](Ranks.md) medal.
+
+**Reading weapon stats.** Every weapon fires [projectiles](Projectiles.md); a shot can fire several at once (a *formation*, for example 6 shotgun pellets). The numbers that matter most:
+
+- **Damage per shot** = projectiles per shot x damage per projectile.
+- **DPS** on each weapon page = damage per shot x shots per second, with no items, every projectile hitting and no falloff. "Including reloads" = a full magazine's damage / (time to empty it + 0.25 s + reload time + 0.25 s).
+- **Fire rate** = shots per second. Burst weapons fire a quick burst, then wait.
+- **Magazine and reload.** When the magazine is empty the reload starts by itself 0.25 s later; the ammo refills 0.25 s after the reload time.
+- **Falloff.** Bullets lose damage with distance, down to 50% at the far end. Weapons with a blast radius over 2 m use explosion falloff instead.
+- **Spread.** A random cone around your aim that grows while you fire and shrinks when you stop. Aiming usually tightens it, sliding doubles it.
+- **Weapon mod roll multiplier.** Slow weapons get a bigger multiplier on the trigger chance of chance-based [weapon mods](Weapon_Mods.md), so they proc about as often per second as fast weapons.
+- **Dual wield.** Weapons with two guns ([Dual Pistols](Dual_Pistols.md), [Dual Shotguns](Dual_Shotguns.md), [Laser Cannons](Laser_Cannons.md)) fire one gun with each button, so they cannot aim.
+
+All the rules are explained on [Shooting](Shooting.md) and [Projectiles](Projectiles.md).
+
+![Base hit damage per second (no items, every shot hits, no falloff)](img/weapons_base_dps.svg)

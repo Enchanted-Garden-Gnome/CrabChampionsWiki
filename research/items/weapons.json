@@ -1,0 +1,1704 @@
+{
+ "DA_Weapon_AutoRifle": {
+  "summary": "Balanced full-auto rifle: steady damage at medium to long range.",
+  "effect": "Fires one fast bullet (750 m/s) per shot, 10 times a second. Accurate when you aim (spread x0.4) and it keeps full damage up to 40 m. It is the only weapon besides the Sniper with its own aiming camera offset.\n\nA good all-round choice and one of the two weapons you have from the start.",
+  "stats": [
+   [
+    "Damage per shot",
+    "15"
+   ],
+   [
+    "Fire rate",
+    "10 shots per second"
+   ],
+   [
+    "Magazine",
+    "40"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "150 while firing, 106.2 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 40 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "1° base, +0.2° per shot (up to +10°), recovers 1.8° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "750 m/s, lasts 0.75 s (about 562.5 m), hit radius 0.2 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x2.5"
+   ],
+   [
+    "Recoil",
+    "3.5 up, 1 sideways"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "[Rapid Fire](Rapid_Fire.md), [Supercharged](Supercharged.md) and [Juiced](Juiced.md) raise its fire rate.",
+   "[Fast Shot](Fast_Shot.md) pushes the falloff range out."
+  ],
+  "notes": [
+   "AimingSpringArmOffset is (75, 0, -50); almost every other weapon uses (-100, 0, 0) and the Sniper (750, 0, 0). Exactly how the camera moves was not checked."
+  ],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_AutoShotgun": {
+  "summary": "Full-auto shotgun: 6 pellets per shot, 4 shots a second, but very short range.",
+  "effect": "Every shot fires 6 pellets of 8 damage (formation MediumCluster: all pellets start at the same point and each gets its own random spread). The pellets only live 0.1 s, so they vanish after about 75 m. Spread grows fast (+1° per shot), so long bursts get wild; aiming multiplies spread by 0.33.\n\nBecause it fires 6 projectiles per shot, every 'on hit' effect can happen up to 6 times per shot.",
+  "stats": [
+   [
+    "Damage per shot",
+    "6 x 8 = 48"
+   ],
+   [
+    "Fire rate",
+    "4 shots per second"
+   ],
+   [
+    "Magazine",
+    "12"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "192 while firing, 128 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 5 m, 50% at 100 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "3° base, +1° per shot (up to +20°), recovers 2.5° per second; x0.33 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "750 m/s, lasts 0.1 s (about 75 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x3.5"
+   ],
+   [
+    "Recoil",
+    "10 up, 1 sideways"
+   ]
+  ],
+  "details": [
+   "Pellets disappear at about 75 m, before the 100 m falloff end is reached."
+  ],
+  "interactions": [
+   "Chance-based [weapon mods](Weapon_Mods.md) that roll per projectile (for example [Fire Shot](Fire_Shot.md)) roll for each pellet; formation mods like [Double Shot](Double_Shot.md) roll once per shot and add extra pellets."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_BladeLauncher": {
+  "summary": "Fires slow spinning blades that pierce 3 enemies and cut everything they pass.",
+  "effect": "Each blade does 10 damage on hit in a 2.5 m radius and passes through 3 enemies (it stops at the 4th). While flying it also deals **proximity damage**: every 0.05 s (20 times per second) it hits all enemies within 2.5 m for 10 damage (less near the edge of that radius). The blade moves 4.5 m between two of these ticks, so an enemy in its path usually takes 1 or 2 of them on top of the hit, and enemies it only flies past get hurt too.\n\nBlades are slow (90 m/s) and vanish after 1 s.",
+  "stats": [
+   [
+    "Damage per shot",
+    "10"
+   ],
+   [
+    "Fire rate",
+    "3 shots per second"
+   ],
+   [
+    "Magazine",
+    "9"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "30 while firing, 20.4 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "4° base, +0.33° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "90 m/s, lasts 1 s (about 90 m), hit radius 2.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5"
+   ],
+   [
+    "Recoil",
+    "5 up, 3 sideways"
+   ],
+   [
+    "Proximity damage",
+    "10 every 0.05 s to enemies within 2.5 m (100% within 1 m, 25% at 2.5 m)"
+   ],
+   [
+    "Piercing",
+    "3 enemies"
+   ]
+  ],
+  "details": [
+   "The DPS shown leaves out proximity damage, which adds roughly one or two extra hits per enemy."
+  ],
+  "interactions": [
+   "[Big Shot](Big_Shot.md) (bigger) and [AOE Ring](AOE_Ring.md) / [Magnify](Magnify.md) enlarge the proximity radius.",
+   "[Piercing Shot](Piercing_Shot.md) adds more pierces."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d465f0: proximity damage tick",
+   "0x140d49520: 0.05 s looping proximity timer; 0x140d465f0: proximity tick",
+   "0x140d4b461 / 0x140d4b4a3: first proximity tick at launch, then every 0.05 s; 0x140d4c9c3: pierce check in OnHit"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_BurstPistol": {
+  "summary": "Five-round burst pistol: fast bursts of 10-damage bullets.",
+  "effect": "One trigger pull fires 5 bullets 0.05 s apart. The next burst can start 0.25 s after the last bullet (base fire rate 4), so holding the trigger gives about 11 bullets per second. Holding the trigger keeps firing bursts. It is fairly inaccurate (1.5° base spread) unless you aim (spread x0.25).",
+  "stats": [
+   [
+    "Damage per shot",
+    "10"
+   ],
+   [
+    "Fire rate",
+    "bursts of 5 (0.05 s apart), 4 bursts/s base = 11.11 shots per second"
+   ],
+   [
+    "Magazine",
+    "35"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "111.1 while firing, 79.5 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "1.5° base, +0.2° per shot (up to +10°), recovers 1° per second; x0.25 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "500 m/s, lasts 0.75 s (about 375 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "5 up, 0 sideways"
+   ]
+  ],
+  "details": [
+   "Fire rate items shorten both the gap between bursts and the gap between bullets in a burst (burst gap = 0.05 s / fire-rate multiplier, never below 0.01 s)."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md) helps a lot: the 35-round magazine only holds 7 bursts."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_BurstRifle": {
+  "summary": "Three-round burst rifle with very low damage per bullet in the current data.",
+  "effect": "Fires bursts of 3 bullets 0.075 s apart, about 6 bullets per second when held. Each bullet does only 3 damage and drops slightly (about 0.14 m after 100 m, 3.5 m at the end of its range). Very accurate: 0.2° base spread and the spread can never grow past +4°.",
+  "stats": [
+   [
+    "Damage per shot",
+    "3"
+   ],
+   [
+    "Fire rate",
+    "bursts of 3 (0.075 s apart), 3 bursts/s base = 6.21 shots per second"
+   ],
+   [
+    "Magazine",
+    "30"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "18.6 while firing, 15 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "0.2° base, +0.2° per shot (up to +4°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "600 m/s, lasts 0.85 s (about 510 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x2.5"
+   ],
+   [
+    "Recoil",
+    "6 up, 0.5 sideways"
+   ]
+  ],
+  "details": [
+   "None of the game's lists or other assets refers to it and it has no mastery achievement, so it can't be obtained in normal play (see [Known Differences](Known_Differences.md))."
+  ],
+  "interactions": [],
+  "notes": [
+   "Its description says 'Heavy hitting', but its bullets do only 3 damage. Together with it missing from the spawnable list, this suggests it is unfinished or unused."
+  ],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "No other data asset refers to this weapon (the obtainable ones are in DA_Spawnables); DefaultEngine.ini has mastery achievements for every obtainable weapon but not this one"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_ClusterLauncher": {
+  "summary": "Short-range launcher that throws 6 bombs which explode a moment later.",
+  "effect": "Each shot throws 6 bombs (MediumCluster: same start point, each with its own random spread; base spread is a wide 10°). Bombs fly at 100 m/s with light gravity. A bomb explodes when it touches an enemy, or 1 s after it was fired, wherever it is then: a bomb that lands earlier slides along the ground until that moment. Each explosion deals 9 damage in a 7.5 m radius. Enemies hit by several bombs take damage from each.",
+  "stats": [
+   [
+    "Damage per shot",
+    "6 x 9 = 54"
+   ],
+   [
+    "Fire rate",
+    "2.25 shots per second"
+   ],
+   [
+    "Magazine",
+    "8"
+   ],
+   [
+    "Reload",
+    "1.75 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "121.5 while firing, 80.6 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "10° base, +0.2° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "100 m/s, lasts 1 s (about 100 m), hit radius 7.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "6 up, 2 sideways"
+   ],
+   [
+    "Explosion",
+    "9 damage, 7.5 m radius, on an enemy or 1 s after firing"
+   ]
+  ],
+  "details": [
+   "Big explosions can hit the same enemy with all 6 bombs, so real damage per shot is often 54 or more per enemy."
+  ],
+  "interactions": [
+   "[AOE Ring](AOE_Ring.md) doubles the blast radius; [Magnify](Magnify.md) also grows it.",
+   "[Grip Tape](Grip_Tape.md) tightens the wide spread."
+  ],
+  "notes": [
+   "The data also has a 1 s fuse that starts on landing, but it never finishes: landing does not stop the 1 s flight timer, which always ends first."
+  ],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d4c090: hit handler",
+   "0x140d4df80: lifetime timer (handle +0x460), not stopped by the landing fuse 0x140d4d0f0-0x140d4d1cd (handle +0x450, world hits only); enemy hits go straight to explode (0x140d4cb85)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_Crossbow": {
+  "summary": "Fires a fan of 7 bolts; aim to squeeze the fan into a tight volley.",
+  "effect": "Every shot fires 7 bolts (formation LargeArc) of 15 damage, each with a 1.25 m hit radius. From the hip the bolts spread out sideways at -15°, -10°, -5°, 0°, 5°, 10°, 15°. **While aiming the fan switches to LargeArcTightSpread: -3° to +3°, 1° apart**, so most bolts can hit one target (and aiming spread is x0.1). Bolts fly straight at 300 m/s for 1 s.",
+  "stats": [
+   [
+    "Damage per shot",
+    "7 x 15 = 105"
+   ],
+   [
+    "Fire rate",
+    "2 shots per second"
+   ],
+   [
+    "Magazine",
+    "12"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "210 while firing, 180 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 75 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "0.5° base, +0.2° per shot (up to +10°), recovers 1° per second; x0.1 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "300 m/s, lasts 1 s (about 300 m), hit radius 1.25 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5"
+   ],
+   [
+    "Recoil",
+    "12 up, 0.5 sideways"
+   ],
+   [
+    "Fan angle",
+    "±15° hip-fire, ±3° aimed"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "[Grip Tape](Grip_Tape.md) and [Blind Fire](Blind_Fire.md) also scale the fan angle.",
+   "[Arc Shot](Arc_Shot.md) adds another arc on top of this one."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d4ee40: SmallArc/LargeArc become the TightSpread versions while aiming"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_DualPistols": {
+  "summary": "Two pistols, one per button: each fires 6 shots a second.",
+  "effect": "You hold a pistol in each claw. Each gun is its own weapon with its own 20-round magazine, spread and reload. With a dual-wield weapon the aim button fires the second gun instead of aiming, so you cannot aim (and aiming bonuses never apply). Firing both doubles the damage.",
+  "stats": [
+   [
+    "Damage per shot",
+    "8"
+   ],
+   [
+    "Fire rate",
+    "6 shots per second"
+   ],
+   [
+    "Magazine",
+    "20 per gun"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "48 per gun while firing, 34.3 per gun including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 40 m, 50% at 160 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "1° base, +0.2° per shot (up to +10°), recovers 1° per second; x2 when sliding (you can never aim with it)"
+   ],
+   [
+    "Projectile",
+    "750 m/s, lasts 0.75 s (about 562.5 m), hit radius 0.2 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "5 up, 2 sideways"
+   ]
+  ],
+  "details": [
+   "Both guns together: 96 DPS while firing, about 69 including reloads."
+  ],
+  "interactions": [
+   "Aiming items such as [Steady Shot](Steady_Shot.md) and [Full Focus](Full_Focus.md) cannot work with dual-wield weapons, because you never aim; hip-fire items like [Trick Shot](Trick_Shot.md) always apply."
+  ],
+  "notes": [
+   "On a controller the two guns are swapped: the right trigger fires the same gun as the right mouse button."
+  ],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140cf4b90 / 0x140cfea10: fire/aim inputs pick Weapons[0] or Weapons[1]",
+   "0x140cf4b90: aim input fires ACrabC.Weapons[1] when it exists; PC+0x616 swaps the buttons",
+   "Dual wield: 0x140cfea10 (fire) and 0x140cfe320 (aim) start Weapons[0] / Weapons[1]; with a second weapon the aim input returns before it can set the aiming flag (PlayerC+0x9f4). Swapped by PC+0x616 = last input was a gamepad (0x140ceb950)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_DualShotguns": {
+  "summary": "Two shotguns, one per button: huge close-range damage, tiny range.",
+  "effect": "Each shotgun fires 6 pellets of 16 damage (96 per shot) and holds 5 shells. Pellets only live 0.175 s (about 70 m) and lose damage quickly: full damage only to 10 m, 50% at 60 m. As with all dual-wield weapons, the aim button fires the second gun, so you cannot aim. One of the two weapons you have from the start.",
+  "stats": [
+   [
+    "Damage per shot",
+    "6 x 16 = 96"
+   ],
+   [
+    "Fire rate",
+    "1.2 shots per second"
+   ],
+   [
+    "Magazine",
+    "5 per gun"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "115.2 per gun while firing, 99.3 per gun including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 10 m, 50% at 60 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "4° base, +2° per shot (up to +10°), recovers 5° per second; x2 when sliding (you can never aim with it)"
+   ],
+   [
+    "Projectile",
+    "400 m/s, lasts 0.175 s (about 70 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "12 up, 2 sideways"
+   ]
+  ],
+  "details": [
+   "Both guns together: about 230 DPS while firing, about 199 including reloads."
+  ],
+  "interactions": [
+   "[Big Mag](Big_Mag.md) and [Ammo Cache](Ammo_Cache.md) help a lot with only 5 shells per gun."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "Dual wield: 0x140cfea10 (fire) and 0x140cfe320 (aim) start Weapons[0] / Weapons[1]; with a second weapon the aim input returns before it can set the aiming flag (PlayerC+0x9f4). Swapped by PC+0x616 = last input was a gamepad (0x140ceb950)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_Flamethrower": {
+  "summary": "Short-range stream of flames that burns enemies, starts with Fire Shot.",
+  "effect": "Fires 12 flames per second. Each flame passes through 3 enemies, does 2 damage on hit in a 2.5 m radius and also deals **proximity damage** of 2 every 0.05 s (20 times a second) to all enemies within 2.5 m while it flies (100% within 1 m, 25% at the edge). Flames are fast (7.5 m between two ticks), so one flame rarely ticks more than once on the same enemy. Flames are lobbed slightly (gravity 0.5) and die after 0.66 s.\n\nEach flame hit (also when it pierces) has a 15% chance to leave burning ground: a 5 m patch for 1.5 s that adds 4 [fire](Status_Effects.md#fire) stacks every 0.25 s. The weapon also starts with [Fire Shot](Fire_Shot.md) level 1.",
+  "stats": [
+   [
+    "Damage per shot",
+    "2"
+   ],
+   [
+    "Fire rate",
+    "12 shots per second"
+   ],
+   [
+    "Magazine",
+    "40"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "24 while firing, 16 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "2° base, +0.33° per shot (up to +10°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "150 m/s, lasts 0.66 s (about 99 m), hit radius 2.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x2.875"
+   ],
+   [
+    "Recoil",
+    "6 up, 3 sideways"
+   ],
+   [
+    "Proximity damage",
+    "2 every 0.05 s within 2.5 m"
+   ],
+   [
+    "Burning ground",
+    "15% chance per flame hit: 5 m radius, 1.5 s, 4 fire stacks every 0.25 s"
+   ],
+   [
+    "Starting mod",
+    "Fire Shot level 1"
+   ]
+  ],
+  "details": [
+   "The DPS shown leaves out proximity damage and burning. Burning is most of its damage: the fire stacks add up quickly."
+  ],
+  "interactions": [
+   "[Fire Shot](Fire_Shot.md) and other [fire](Status_Effects.md#fire) items scale its burn."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d465f0: proximity damage",
+   "0x140d4b461 / 0x140d4b4a3: first proximity tick at launch, then every 0.05 s; 0x140d4c9c3: pierce check in OnHit",
+   "0x140d4702d-0x140d47076: ExplosionDamageAreaSpawnChance roll on every explosion"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_IceStaff": {
+  "summary": "Rains ice shards from the sky onto the spot you aim at; starts with Ice Shot.",
+  "effect": "Ice Staff is the only weapon with spawn type **AboveCrosshair**. Each shot finds the point under your crosshair (up to 500 m away) and spawns a shard 25 m above it (lower if there is a ceiling). The shard falls straight down at 100 m/s and bursts for 12 damage in a 2.5 m radius. It has no cone spread: the first shard lands exactly on the target, and as you keep firing the shards scatter sideways by up to ±(current spread x 0.5 m), so up to ±5 m at maximum spread (x0.33 when aiming).\n\n25% of shard hits leave an icy patch: 5 m radius for 1 s that deals 2 damage and adds 8 [ice](Status_Effects.md#ice) stacks every 0.25 s. The weapon also starts with [Ice Shot](Ice_Shot.md) level 1.",
+  "stats": [
+   [
+    "Damage per shot",
+    "12"
+   ],
+   [
+    "Fire rate",
+    "10 shots per second"
+   ],
+   [
+    "Magazine",
+    "25"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "120 while firing, 72.3 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "1° base, +0.5° per shot (up to +10°), recovers 1° per second; x0.33 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "100 m/s, lasts 1 s (about 100 m), hit radius 2.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x3.5"
+   ],
+   [
+    "Recoil",
+    "3 up, 2 sideways"
+   ],
+   [
+    "Shard drop",
+    "spawns 25 m above the target point, falls straight down"
+   ],
+   [
+    "Icy patch",
+    "25% chance: 5 m radius, 1 s, 2 damage + 8 ice stacks every 0.25 s"
+   ],
+   [
+    "Starting mod",
+    "Ice Shot level 1"
+   ]
+  ],
+  "details": [
+   "Its base spread of 1° is not used (only the spread built up by firing scatters the shards). Its per-shot spread growth is halved (0.25° per shot) because AboveCrosshair weapons use a spread scale of 0.5."
+  ],
+  "interactions": [
+   "Formation mods ([Double Shot](Double_Shot.md), [Triple Shot](Triple_Shot.md) and others) spread the shards out sideways at half the usual spacing.",
+   "With [Portal Amulet](Portal_Amulet.md) the shards are no longer dropped from the sky: they are fired from the nearest enemy towards your crosshair, like other weapons (still without cone spread)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d51ba0: AboveCrosshair branch (sphere trace r=50, +2500 z, scatter = spread x 50 units)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_LMG": {
+  "summary": "Light machine gun: big 64-round belt, inaccurate from the hip, precise when aimed.",
+  "effect": "Fires 6.5 bullets of 12 damage per second. Hip-fire spread is a wide 5° (growing to 30°), but aiming multiplies spread by just 0.1, making it a laser when aimed. It uses the sniper-scope crosshair.",
+  "stats": [
+   [
+    "Damage per shot",
+    "12"
+   ],
+   [
+    "Fire rate",
+    "6.5 shots per second"
+   ],
+   [
+    "Magazine",
+    "64"
+   ],
+   [
+    "Reload",
+    "1.75 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "78 while firing, 64.3 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "5° base, +0.2° per shot (up to +25°), recovers 1° per second; x0.1 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "600 m/s, lasts 0.75 s (about 450 m), hit radius 0.15 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x1"
+   ],
+   [
+    "Recoil",
+    "7 up, 1 sideways"
+   ]
+  ],
+  "details": [
+   "None of the game's lists or other assets refers to it and it has no mastery achievement, so it can't be obtained in normal play (see [Known Differences](Known_Differences.md))."
+  ],
+  "interactions": [
+   "Its weapon-mod roll multiplier is only x1, so chance-based mods trigger less often than on most weapons."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "No other data asset refers to this weapon (the obtainable ones are in DA_Spawnables); DefaultEngine.ini has mastery achievements for every obtainable weapon but not this one"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_LaserCannons": {
+  "summary": "Twin laser cannons, one per button: 16 fast, accurate bolts per second each.",
+  "effect": "Each cannon fires 16 bolts of 4 damage per second and holds 50 shots. Bolts are the fastest projectiles in the game (1000 m/s) and barely spread (0.2°, +0.05° per shot). Dual-wield: the aim button fires the second cannon, so you cannot aim.",
+  "stats": [
+   [
+    "Damage per shot",
+    "4"
+   ],
+   [
+    "Fire rate",
+    "16 shots per second"
+   ],
+   [
+    "Magazine",
+    "50 per gun"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "64 per gun while firing, 41.6 per gun including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 200 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "0.2° base, +0.05° per shot (up to +10°), recovers 1° per second; x2 when sliding (you can never aim with it)"
+   ],
+   [
+    "Projectile",
+    "1000 m/s, lasts 0.33 s (about 330 m), hit radius 0.2 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x1.5"
+   ],
+   [
+    "Recoil",
+    "3 up, 0.5 sideways"
+   ]
+  ],
+  "details": [
+   "Both cannons together: 128 DPS while firing, about 83 including reloads."
+  ],
+  "interactions": [
+   "Very high shot count makes per-hit effects strong, but its roll multiplier is low (x1.5)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "Dual wield: 0x140cfea10 (fire) and 0x140cfe320 (aim) start Weapons[0] / Weapons[1]; with a second weapon the aim input returns before it can set the aiming flag (PlayerC+0x9f4). Swapped by PC+0x616 = last input was a gamepad (0x140ceb950)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_LightningScepter": {
+  "summary": "Lobs three bouncing lightning orbs that zap everything near them; starts with Lightning Shot.",
+  "effect": "Each shot lobs 3 orbs (SmallArc: -10°, 0°, +10° from the hip, -2.5° to +2.5° while aiming). Shots are aimed upward a little (LobDir) and fall fast (gravity 2), bounce once off the ground keeping 75% of their speed, and last 1.5 s. Each orb does 3 damage in a 3.25 m radius when it hits, and while flying it deals **proximity damage** of 3 every 0.05 s to all enemies within 3.25 m (100% within 1 m, 25% at the edge), usually 2 or 3 ticks on an enemy it passes. It fires from the scepter tip, not the weapon root. The weapon also starts with [Lightning Shot](Lightning_Shot.md) level 1.",
+  "stats": [
+   [
+    "Damage per shot",
+    "3 x 3 = 9"
+   ],
+   [
+    "Fire rate",
+    "7 shots per second"
+   ],
+   [
+    "Magazine",
+    "25"
+   ],
+   [
+    "Reload",
+    "2 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "63 while firing, 38 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "5° base, +0.5° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "65 m/s, lasts 1.5 s (about 97.5 m), hit radius 3.25 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x3"
+   ],
+   [
+    "Recoil",
+    "3 up, 2 sideways"
+   ],
+   [
+    "Proximity damage",
+    "3 every 0.05 s within 3.25 m"
+   ],
+   [
+    "Bounces",
+    "1 (keeps 75% speed)"
+   ],
+   [
+    "Starting mod",
+    "Lightning Shot level 1"
+   ]
+  ],
+  "details": [
+   "The DPS shown leaves out proximity damage.",
+   "Its formation spacing is 0, so all 3 orbs start from the same point and spread only by angle."
+  ],
+  "interactions": [
+   "[Lightning Shot](Lightning_Shot.md) and other [lightning](Status_Effects.md#lightning) items build its chain damage.",
+   "Holding fire while in the air makes you hover upward for a short time (see [Movement](Movement.md#lightning-scepter-hover))."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d50660: LobDir",
+   "0x140d4b461 / 0x140d4b4a3: first proximity tick at launch, then every 0.05 s; 0x140d4c9c3: pierce check in OnHit",
+   "0x140c79c76: bounce counter; a bounce does not explode (0x140d4cf34)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_MarksmanRifle": {
+  "summary": "Triple-barrelled semi-sniper: 3 bullets per shot, near-perfect accuracy when aimed.",
+  "effect": "Each shot fires 3 bullets side by side (formation Triple, 5 units apart). They spread apart very slightly (about 1.1° between them) because the formation converges on a point 2.5 m ahead (FormationExpansionDampening 250). Every shot adds 3° of spread, but it recovers quickly (10° per second) and aiming multiplies spread by 0.01. Damage stays full up to 100 m.",
+  "stats": [
+   [
+    "Damage per shot",
+    "3 x 15 = 45"
+   ],
+   [
+    "Fire rate",
+    "2.75 shots per second"
+   ],
+   [
+    "Magazine",
+    "12"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "123.8 while firing, 93.9 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 100 m, 50% at 500 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "2° base, +3° per shot (up to +15°), recovers 10° per second; x0.01 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "1000 m/s, lasts 0.75 s (about 750 m), hit radius 0.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5"
+   ],
+   [
+    "Recoil",
+    "12 up, 0 sideways"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "Formation mods stack with its own triple formation: a [Double Shot](Double_Shot.md) roll adds 2 more bullets (5 in total)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d51ba0: formation convergence (offset + aimDir x FormationExpansionDampening)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_Minigun": {
+  "summary": "Huge 200-round minigun whose fire rate keeps climbing while you hold the trigger.",
+  "effect": "Base fire rate is 25, but the weapon starts with [Escalating Shot](Escalating_Shot.md) level 1. That multiplies fire rate by 0.66 (16.5 shots per second at first) and then adds 1% for every shot fired until you let go: after 100 shots it fires 33 per second, after 199 shots about 49. A full belt takes about 6.6 s, an average of about 30 shots per second. Releasing the trigger or reloading resets the climb. Each bullet does 3 damage. Very accurate (0.1° base spread), and aiming barely changes spread (x0.8).",
+  "stats": [
+   [
+    "Damage per shot",
+    "3"
+   ],
+   [
+    "Fire rate",
+    "25 shots per second"
+   ],
+   [
+    "Magazine",
+    "200"
+   ],
+   [
+    "Reload",
+    "2.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "49.5 while firing, 64 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "0.1° base, +0.15° per shot (up to +10°), recovers 2.5° per second; x0.8 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "500 m/s, lasts 0.5 s (about 250 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x1.5"
+   ],
+   [
+    "Recoil",
+    "3 up, 1 sideways"
+   ],
+   [
+    "Fire rate over a full belt",
+    "16.5 at the start, about 49 at the end, about 30 average"
+   ],
+   [
+    "Starting mod",
+    "Escalating Shot level 1"
+   ]
+  ],
+  "details": [
+   "DPS: 49.5 at the start of a burst, about 90 averaged over a full belt, about 64 including the 2.25 s reload.",
+   "The Escalating Shot climb has no cap of its own; only the global cap of 500 shots per second limits it."
+  ],
+  "interactions": [
+   "More [Escalating Shot](Escalating_Shot.md) levels make it climb faster (but the 0.66 penalty does not stack).",
+   "[Big Mag](Big_Mag.md) lets the climb go on longer."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d53580: Escalating counter +1 per shot",
+   "0x140d52ee0: counter reset on stop firing"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_OrbLauncher": {
+  "summary": "Sprays 15 orbs a second at short range.",
+  "effect": "Fires 15 orbs of 15 damage per second (0.5 m hit radius). Orbs are slower (160 m/s) and live 1 s. Damage falls off early: full to 10 m, half at 140 m. Spread is moderate (1.5°) and aiming only tightens it to x0.6.",
+  "stats": [
+   [
+    "Damage per shot",
+    "15"
+   ],
+   [
+    "Fire rate",
+    "15 shots per second"
+   ],
+   [
+    "Magazine",
+    "42"
+   ],
+   [
+    "Reload",
+    "1 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "225 while firing, 148.8 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 10 m, 50% at 140 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "1.5° base, +0.33° per shot (up to +10°), recovers 2° per second; x0.6 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "160 m/s, lasts 1 s (about 160 m), hit radius 0.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x2"
+   ],
+   [
+    "Recoil",
+    "6 up, 3 sideways"
+   ]
+  ],
+  "details": [],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_PoisonCannon": {
+  "summary": "Slow cannon whose shells burst into lingering poison clouds; starts with Poison Shot.",
+  "effect": "Fires bursts of 3 shells 0.1 s apart; the next burst comes 2 s after the last shell. Shells have a very wide 15° spread, fly at 100 m/s with gravity, and explode after 2 s (or on hit) for 4 damage in a 12.5 m radius. Every explosion leaves a **poison cloud**: 8 m radius, 4 s, dealing 4 damage and 1 [poison](Status_Effects.md#poison) stack every 0.1 s (up to 160 damage per enemy per cloud, less away from the middle: 25% at the edge). Clouds can overlap. Weapon damage increases also raise the cloud damage, but not its poison stacks. The cloud appears where the shell explodes, also in mid-air. The weapon also starts with [Poison Shot](Poison_Shot.md) level 1.",
+  "stats": [
+   [
+    "Damage per shot",
+    "4"
+   ],
+   [
+    "Fire rate",
+    "bursts of 3 (0.1 s apart), 0.5 bursts/s base = 1.36 shots per second"
+   ],
+   [
+    "Magazine",
+    "6"
+   ],
+   [
+    "Reload",
+    "2.5 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "5.5 while firing, 4.4 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "15° base, +0.2° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "100 m/s, lasts 2 s (about 200 m), hit radius 12.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5"
+   ],
+   [
+    "Recoil",
+    "5 up, 1 sideways"
+   ],
+   [
+    "Poison cloud",
+    "8 m radius, 4 s, 4 damage + 1 poison stack every 0.1 s"
+   ],
+   [
+    "Starting mod",
+    "Poison Shot level 1"
+   ]
+  ],
+  "details": [
+   "Most of its damage comes from the clouds: one burst can put 3 clouds (up to 480 damage) on an enemy that stays inside."
+  ],
+  "interactions": [
+   "[AOE Ring](AOE_Ring.md) and [Magnify](Magnify.md) grow the explosion; the cloud spawns with the projectile's radius multiplier."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d47045-0x140d47076: the cloud gets the shell's damage multiplier and radius multiplier; BP_DamageArea_PoisonCannon: bAlignToGround false, bScaleDebuffStackByDamageMultiplier false"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_PopcornShotgun": {
+  "summary": "Fires 5 kernels that pop into big buttery explosions where they land.",
+  "effect": "Each shot fires 5 kernels (formation MediumArcTightSpread: -2°, -1°, 0°, +1°, +2°). A kernel does only 1 damage, but when it hits anything it pops into a **popcorn** piece. The popcorn is tossed straight up (random 25° cone, 75 m/s, heavy gravity: about 13 m high, back down after about 0.7 s), is harmless for its first 0.2 s, and explodes on contact (or after 1.75 s) for **75 damage in a 16 m radius**. Kernels that hit nothing within 0.75 s (about 225 m) vanish without popping. After each shot the weapon plays a 0.5 s chamber-clearing animation (cosmetic only).",
+  "stats": [
+   [
+    "Damage per shot",
+    "5 kernels x 1, plus 5 popcorn x 75 (16 m blast)"
+   ],
+   [
+    "Fire rate",
+    "0.65 shots per second"
+   ],
+   [
+    "Magazine",
+    "6"
+   ],
+   [
+    "Reload",
+    "2.5 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "5° base, +1° per shot (up to +50°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "300 m/s, lasts 0.75 s (about 225 m), hit radius 1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "12 up, 2 sideways"
+   ],
+   [
+    "Popcorn",
+    "75 damage, 16 m radius, explodes on contact or after 1.75 s"
+   ],
+   [
+    "DPS (hits only)",
+    "about 247 while firing and 213 including reloads if every kernel pops and every popcorn hits"
+   ]
+  ],
+  "details": [
+   "Popcorn counts as a full copy of your shot: it gets your weapon damage bonuses and can trigger on-hit weapon mods.",
+   "Its cone is 25° x (1 - [Grip Tape](Grip_Tape.md))."
+  ],
+  "interactions": [
+   "[AOE Ring](AOE_Ring.md) doubles the popcorn blast; [Popcorn Shot](Popcorn_Shot.md) is the weapon-mod version of the same popcorn."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d46990: ExplosionProjectileToSpawn spawned on explode",
+   "0x140d471ae-0x140d47254: popcorn copies are type Duplicate, thrown along +Z; 0x140d469ff: no explosion when the flight time ends without bExplodeAfterLifetime"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_ProcGenerator": {
+  "summary": "Weak slow orbs, but every chance-based weapon mod triggers on every shot.",
+  "effect": "Fires 8 slow orbs (50 m/s) per second for just 1 damage each. Its weapon-mod roll multiplier is **x100**: a chance-based weapon mod's chance is multiplied by 100, so anything with at least 1% chance always triggers. With mods like [Fireball Shot](Fireball_Shot.md), [Double Shot](Double_Shot.md) or [Fire Shot](Fire_Shot.md) the weapon becomes a constant proc machine; without them it does almost nothing.",
+  "stats": [
+   [
+    "Damage per shot",
+    "1"
+   ],
+   [
+    "Fire rate",
+    "8 shots per second"
+   ],
+   [
+    "Magazine",
+    "22"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "8 while firing, 5 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "4° base, +0.25° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "50 m/s, lasts 1.5 s (about 75 m), hit radius 0.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x100"
+   ],
+   [
+    "Recoil",
+    "1 up, 0.5 sideways"
+   ]
+  ],
+  "details": [
+   "None of the game's lists or other assets refers to it and it has no mastery achievement, so it can't be obtained in normal play (see [Known Differences](Known_Differences.md))."
+  ],
+  "interactions": [
+   "Makes [Lucky Shot](Lucky_Shot.md) and [Dice Shot](Dice_Shot.md) pointless, since chances are already over 100%.",
+   "[Knockback Shot](Knockback_Shot.md) uses the roll multiplier too: with x100 its knockback is very large."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d15470: weapon-mod chance = buff x (1 + Lucky + Dice) x roll multiplier",
+   "No other data asset refers to this weapon (the obtainable ones are in DA_Spawnables); DefaultEngine.ini has mastery achievements for every obtainable weapon but not this one"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_RocketLauncher": {
+  "summary": "Slow rocket launcher: 150 damage in a 15 m blast.",
+  "effect": "Fires one rocket every 1.67 s. The rocket flies at 200 m/s and explodes on contact or after 1.5 s (300 m) for 150 damage in a 15 m radius (100% within 1 m of the blast, 25% at the edge). Big vertical kick (recoil 20).",
+  "stats": [
+   [
+    "Damage per shot",
+    "150"
+   ],
+   [
+    "Fire rate",
+    "0.6 shots per second"
+   ],
+   [
+    "Magazine",
+    "5"
+   ],
+   [
+    "Reload",
+    "1.75 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "90 while firing, 84.1 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "0.1° base, +0.2° per shot (up to +10°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "200 m/s, lasts 1.5 s (about 300 m), hit radius 15 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x7"
+   ],
+   [
+    "Recoil",
+    "20 up, 2 sideways"
+   ],
+   [
+    "Explosion",
+    "150 damage, 15 m radius"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "With [Ring Of Rocket Jumping](Ring_Of_Rocket_Jumping.md), any of your explosions over 4 m radius within 10 m of you launch you into the air.",
+   "Its x7 roll multiplier makes chance-based mods trigger often."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d46990: rocket-jump check (radius > 400, within 1000 units)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_SMG": {
+  "summary": "Fast-firing, inaccurate SMG with tiny damage per bullet.",
+  "effect": "Fires 16 bullets of 2 damage per second with a quick 0.75 s reload. Base spread is 3° and can grow to 28°.",
+  "stats": [
+   [
+    "Damage per shot",
+    "2"
+   ],
+   [
+    "Fire rate",
+    "16 shots per second"
+   ],
+   [
+    "Magazine",
+    "40"
+   ],
+   [
+    "Reload",
+    "0.75 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "32 while firing, 21.7 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "3° base, +0.2° per shot (up to +25°), recovers 2.5° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "750 m/s, lasts 0.5 s (about 375 m), hit radius 0.1 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x1"
+   ],
+   [
+    "Recoil",
+    "3 up, 1 sideways"
+   ]
+  ],
+  "details": [
+   "None of the game's lists or other assets refers to it and it has no mastery achievement, so it can't be obtained in normal play (see [Known Differences](Known_Differences.md))."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "No other data asset refers to this weapon (the obtainable ones are in DA_Spawnables); DefaultEngine.ini has mastery achievements for every obtainable weapon but not this one"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_Seagle": {
+  "summary": "Hand cannon: 28 damage per shot, and reloading fires a 6-bullet blast that throws you backwards.",
+  "effect": "Fires 4 heavy bullets of 28 damage per second with strong recoil. **Reload blast:** whenever a reload starts, the Seagle also fires 6 of its own bullets at once (MediumCluster, each with random spread from the current spread cone) and pushes you away from where you are looking with knockback strength 2500. Use it to boost yourself, or reload point-blank for 168 extra damage.",
+  "stats": [
+   [
+    "Damage per shot",
+    "28"
+   ],
+   [
+    "Fire rate",
+    "4 shots per second"
+   ],
+   [
+    "Magazine",
+    "10"
+   ],
+   [
+    "Reload",
+    "2 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "112 while firing, 58.9 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 50 m, 50% at 250 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "2° base, +1° per shot (up to +16°), recovers 1° per second; x0.25 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "850 m/s, lasts 0.75 s (about 637.5 m), hit radius 0.5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x4"
+   ],
+   [
+    "Recoil",
+    "12 up, 1 sideways"
+   ],
+   [
+    "Reload blast",
+    "6 x 28 damage + self knockback 2500 away from your aim"
+   ]
+  ],
+  "details": [
+   "Counting the reload blast, it does about 94 DPS including reloads."
+  ],
+  "interactions": [
+   "Anything that triggers more reloads (for example [Ammo Ring](Ammo_Ring.md): dashing reloads) also triggers more blasts.",
+   "[Reload Arc](Reload_Arc.md) and [Sonic Boom](Sonic_Boom.md) also fire on reload."
+  ],
+  "notes": [
+   "The blast is hard-coded: the game checks that the weapon's name is 'Seagle'."
+  ],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d53320: Seagle reload blast",
+   "0x140d53320: reload start, name compare 'Seagle' -> MediumCluster blast + self knockback 2500"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_ShrapnelShotgun": {
+  "summary": "Fires a cone of 12 chaotic, explosive shards; starts with Chaotic Shot.",
+  "effect": "Each shot fires 12 shards (LargeCluster) with a wide 15° spread. Shards fly at 150 m/s and explode on contact or after 2 s for 12 damage in a 5 m radius. The weapon starts with [Chaotic Shot](Chaotic_Shot.md) level 1, so shards wander in random patterns and deal more damage.",
+  "stats": [
+   [
+    "Damage per shot",
+    "12 x 12 = 144"
+   ],
+   [
+    "Fire rate",
+    "1.25 shots per second"
+   ],
+   [
+    "Magazine",
+    "12"
+   ],
+   [
+    "Reload",
+    "2.5 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "180 while firing, 146.4 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "15° base, +0.2° per shot (up to +25°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "150 m/s, lasts 2 s (about 300 m), hit radius 5 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5"
+   ],
+   [
+    "Recoil",
+    "5 up, 1 sideways"
+   ],
+   [
+    "Explosion",
+    "12 damage per shard, 5 m radius"
+   ],
+   [
+    "Starting mod",
+    "Chaotic Shot level 1"
+   ]
+  ],
+  "details": [
+   "None of the game's lists or other assets refers to it and it has no mastery achievement, so it can't be obtained in normal play (see [Known Differences](Known_Differences.md)).",
+   "Chaotic Shot's damage bonus is not included."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "No other data asset refers to this weapon (the obtainable ones are in DA_Spawnables); DefaultEngine.ini has mastery achievements for every obtainable weapon but not this one"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_Sniper": {
+  "summary": "Bolt-action sniper: 150 damage that pierces 4 enemies, with a zoom scope.",
+  "effect": "Fires one bullet every 1.1 s for 150 damage. The bullet travels 1000 m/s and passes through up to 4 enemies (each one hit takes full damage). Aiming zooms in (field of view x0.5, and a special aiming camera offset) and multiplies spread by 0.01. Each shot adds 5° spread (recovering 10° per second), so hip-fire follow-up shots are inaccurate. Falloff starts at 1000 m, so in practice it has none. After each shot it plays a 0.25 s bolt animation (cosmetic only).",
+  "stats": [
+   [
+    "Damage per shot",
+    "150"
+   ],
+   [
+    "Fire rate",
+    "0.9 shots per second"
+   ],
+   [
+    "Magazine",
+    "6"
+   ],
+   [
+    "Reload",
+    "2 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "135 while firing, 111.7 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "100% up to 1000 m, 50% at 2000 m and beyond"
+   ],
+   [
+    "Spread (full cone)",
+    "1° base, +5° per shot (up to +15°), recovers 10° per second; x0.01 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "1000 m/s, lasts 0.75 s (about 750 m), hit radius 0.25 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x7"
+   ],
+   [
+    "Recoil",
+    "30 up, 1 sideways"
+   ],
+   [
+    "Piercing",
+    "4 enemies"
+   ],
+   [
+    "Aim zoom",
+    "FOV x0.5"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "Its x7 roll multiplier makes chance-based mods trigger often.",
+   "[Piercing Shot](Piercing_Shot.md) adds more pierces."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff"
+  ],
+  "confidence": "code"
+ },
+ "DA_Weapon_ArcaneWand": {
+  "summary": "Lobs slow arcane balls that explode in a 15 m blast; starts with Arcane Shot level 2.",
+  "effect": "Fires 2 balls per second. Shots are aimed upward a little (LobDir: up to 25% toward straight up for far targets, less for close ones) and fall with strong gravity (2). A ball explodes on contact or after 2 s for 25 damage in a 15 m radius (100% within 1 m, 25% at the edge). It fires from the wand tip. It starts with [Arcane Shot](Arcane_Shot.md) at **level 2** (the only weapon whose starting mod is above level 1).",
+  "stats": [
+   [
+    "Damage per shot",
+    "25"
+   ],
+   [
+    "Fire rate",
+    "2 shots per second"
+   ],
+   [
+    "Magazine",
+    "8"
+   ],
+   [
+    "Reload",
+    "1.25 s (+0.25 s before the ammo refills)"
+   ],
+   [
+    "DPS (hits only)",
+    "50 while firing, 38.1 including reloads"
+   ],
+   [
+    "Distance falloff",
+    "None (its explosion radius is over 199 units, so explosion falloff is used instead: 100% within 1 m of the blast, down to 25% at the edge)"
+   ],
+   [
+    "Spread (full cone)",
+    "0.2° base, +0.2° per shot (up to +10°), recovers 1° per second; x0.4 when aiming, x2 when sliding"
+   ],
+   [
+    "Projectile",
+    "65 m/s, lasts 2 s (about 130 m), hit radius 15 m"
+   ],
+   [
+    "Weapon mod roll multiplier",
+    "x5.5"
+   ],
+   [
+    "Recoil",
+    "3 up, 0 sideways"
+   ],
+   [
+    "Explosion",
+    "25 damage, 15 m radius"
+   ],
+   [
+    "Starting mod",
+    "Arcane Shot level 2"
+   ]
+  ],
+  "details": [],
+  "interactions": [
+   "[AOE Ring](AOE_Ring.md) doubles the huge blast.",
+   "Its x5.5 roll multiplier helps chance-based mods."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: fire rate / magazine size",
+   "0x140d4f410: Fire",
+   "0x140d51ba0 + 0x140d50660: shot spawn and spread",
+   "0x140d0fc30: damage falloff",
+   "0x140d50660: LobDir"
+  ],
+  "confidence": "code"
+ }
+}

@@ -1,0 +1,428 @@
+{
+  "DA_Melee_Claw": {
+    "summary": "The starting melee weapon: a strong all-round hit around you with big knockback every 2 seconds.",
+    "effect": "Swipes with your claw. When the swing connects, every enemy (and anything else that can be damaged) within 20 m of the claw takes 100 melee damage and is knocked back hard. The hit is a full sphere, so it reaches enemies on every side, and it does not need line of sight.\n\nThe Claw has no jump, slam or extra effect. It applies elemental [melee mod](Melee_Mods.md) stacks x4, which makes it a good carrier for [Fire Claws](Fire_Claws.md), [Ice Claws](Ice_Claws.md) and the other elemental claws.",
+    "stats": [
+      [
+        "Damage",
+        "100 per hit (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "1 hit, 0.10 s after pressing the button"
+      ],
+      [
+        "Cooldown",
+        "2 s"
+      ],
+      [
+        "Hit radius",
+        "20 m (2000 units) around the claw"
+      ],
+      [
+        "Knockback",
+        "7500 (100% within 1 m, falls to 50% at the edge of the radius)"
+      ],
+      [
+        "Damage per second (button held, no items)",
+        "50"
+      ],
+      [
+        "Elemental claw stacks",
+        "x4 (e.g. Fire Claws level 1 = 100 fire stacks per hit, Ice Claws level 1 = 200)"
+      ],
+      [
+        "Launch / slam",
+        "none"
+      ],
+      [
+        "Hit sound",
+        "Normal"
+      ],
+      [
+        "Unlock",
+        "available from the start"
+      ]
+    ],
+    "details": [
+      "Special case in code: with the Claw and [Blender](Blender.md) at level 13 or higher (cooldown about 0.11 s), the hit is also dealt the moment the swing starts, instead of waiting for the swing animation. This keeps very fast swings from losing their hit when the animation restarts.",
+      "Like every melee weapon, all its damage is Melee type: it breaks the shield of [Shielded](Enemy_Buffs.md) enemies and cannot set off explosive barrels or landmines (see [Melee](Melee.md))."
+    ],
+    "interactions": [
+      "[Blender](Blender.md) (faster), [Sharp Claws](Sharp_Claws.md) / [Iron Claws](Iron_Claws.md) / [Time Claws](Time_Claws.md) / [Brawler](Brawler.md) (more damage), [Big Claws](Big_Claws.md) (bigger radius), [Knockback Claws](Knockback_Claws.md) (more knockback). Full list on the [Melee](Melee.md) page."
+    ],
+    "notes": [],
+    "code": [
+      "0x140cf72c0: melee input, cooldown",
+      "0x140cf2760: MeleeHit (radial damage at the melee mesh DamageSocket)",
+      "0x140cfe450: Melee(); Claw + Blender level > 12 instant hit at 0x140cfe4ba-0x140cfe50f",
+      "0x140d0fc30: radius scaling and knockback falloff",
+      "Hit time: Melee event time in the attack animation / play rate, read from the running game"
+    ],
+    "confidence": "code"
+  },
+  "DA_Melee_Dagger": {
+    "summary": "Five quick, weak hits per swing: the most melee damage per second, at short range.",
+    "effect": "A flurry of **5 hits** in a third of a second. Each hit deals 32 melee damage and a light push to every enemy within 12.5 m of the dagger, so one swing is worth 160 damage. With a 1 second cooldown that is 160 damage per second, the most of any melee weapon.\n\nEach hit has the weakest elemental stacks (x0.66), but all 5 hits add them: 3.3 times the mod's value per swing, close to the Claw's x4 and twice as often.",
+    "stats": [
+      [
+        "Damage",
+        "32 per hit (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "5 hits, at 0, 0.08, 0.17, 0.25 and 0.33 s after pressing the button"
+      ],
+      [
+        "Damage per swing",
+        "160 (5 x 32)"
+      ],
+      [
+        "Cooldown",
+        "1 s"
+      ],
+      [
+        "Hit radius",
+        "12.5 m (1250 units)"
+      ],
+      [
+        "Knockback",
+        "1000 (falls to 50% at the edge)"
+      ],
+      [
+        "Damage per second (button held, no items)",
+        "160"
+      ],
+      [
+        "Elemental claw stacks",
+        "x0.66 per hit, rounded (Fire Claws level 1 = 17 per hit, 85 per swing; Ice Claws level 1 = 33 per hit, 165 per swing)"
+      ],
+      [
+        "Launch / slam",
+        "none"
+      ],
+      [
+        "Hit sound",
+        "Quiet"
+      ],
+      [
+        "Unlock",
+        "needs to be unlocked (see [Unlocks](Unlocks.md))"
+      ]
+    ],
+    "details": [
+      "Because its cooldown is short, flat cooldown changes matter most here: [Iron Claws](Iron_Claws.md) adds 40% per level to the cooldown, [Blender](Blender.md) removes 20% (of what is left) per level. The cooldown can never go below 0.025 s.",
+      "Every hit is a full hit with its own damage, stacks and [crit](Critical_Hits.md) roll.",
+      "A new swing restarts the animation. With [Blender](Blender.md) level 5 or more the cooldown is shorter than 0.33 s, so from there on the last hits of a swing are probably lost."
+    ],
+    "interactions": [
+      "[Thrusters](Thrusters.md) turns every stab into a forward boost (at most once per second)."
+    ],
+    "notes": [
+      "The number of hits comes from the animation data; hits were not counted in a fight."
+    ],
+    "code": [
+      "0x140cf72c0: cooldown = max(0.025, Cooldown x (1 + Iron Claws debuff) x (1 - Blender))",
+      "0x140cf2fe0: elemental stacks = round(buff x MeleeModDebuffMultiplier)",
+      "Hit time: Melee event time in the attack animation / play rate, read from the running game; 0x140cf0e60 (AnimNotify_Melee) -> 0x140cf2760 (MeleeHit) has no once-per-swing check"
+    ],
+    "confidence": "code"
+  },
+  "DA_Melee_Katana": {
+    "summary": "A dashing slash: launches you forward and up and hits 4 times on the way.",
+    "effect": "Swinging the katana launches you forward at 25 m/s and upward at 20 m/s, so it doubles as a movement tool. The slash hits **4 times** while you fly: each hit deals 33 melee damage and a light push to everything within 22.5 m of the blade, so an enemy that stays in reach takes 132. The last hit comes about 9 m further along the dash.\n\nThe in-game text calls it a \"forward slash\", but the hit itself is a sphere around the blade like every melee weapon, so enemies beside or behind you are hit too.",
+    "stats": [
+      [
+        "Damage",
+        "33 per hit (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "4 hits, at 0, 0.13, 0.25 and 0.37 s after pressing the button"
+      ],
+      [
+        "Damage per swing",
+        "132 (4 x 33)"
+      ],
+      [
+        "Cooldown",
+        "4 s"
+      ],
+      [
+        "Hit radius",
+        "22.5 m (2250 units)"
+      ],
+      [
+        "Knockback",
+        "1000 (falls to 50% at the edge)"
+      ],
+      [
+        "Launch",
+        "25 m/s forward (2500, added to your current speed) and 20 m/s up (2000, replaces your vertical speed)"
+      ],
+      [
+        "Damage per second (button held, no items)",
+        "33"
+      ],
+      [
+        "Elemental claw stacks",
+        "x1.5 per hit (Fire Claws level 1 = 38 per hit, 152 per swing; Ice Claws level 1 = 75 per hit, 300 per swing)"
+      ],
+      [
+        "Hit sound",
+        "Normal"
+      ],
+      [
+        "Unlock",
+        "needs to be unlocked (see [Unlocks](Unlocks.md))"
+      ]
+    ],
+    "details": [
+      "The launch happens on your own machine right when you press the button, before the hit.",
+      "With [Thrusters](Thrusters.md) the boosts add up: 60 m/s forward and 35 m/s up (Thrusters only works once per second).",
+      "Counted over all 4 hits, its elemental stacks (x6 per swing) match the [Hammer](Hammer.md)."
+    ],
+    "interactions": [],
+    "notes": [
+      "Whether the slash really hits behind you depends on where the blade's damage point is when the hit fires; the code itself uses a full sphere (not tested in game).",
+      "The number of hits comes from the animation data; hits were not counted in a fight."
+    ],
+    "code": [
+      "0x140cf74be-0x140cf753e: launch = facing direction x (LaunchSpeed + Thrusters) with Z + (LaunchHeight + Thrusters), LaunchCharacter(XY add, Z override)",
+      "0x140d16090: sphere overlap (shape 2)",
+      "Hit time: Melee event time in the attack animation / play rate, read from the running game, play rate 0.85"
+    ],
+    "confidence": "code"
+  },
+  "DA_Melee_BaseballBat": {
+    "summary": "Huge knockback but very little damage; comes with Knockback Claws level 3.",
+    "effect": "A big swing that hops you slightly forward (5 m/s) and up (15 m/s). Everything within 25 m takes only 25 melee damage but is knocked back very hard. When you equip the bat you also get [Knockback Claws](Knockback_Claws.md) at level 3 (if you do not have Knockback Claws yet), so its knockback is 7500 x 2.2 = 16500 before other items.\n\nAs the description says, enemies close to you fly further: knockback is full within 1 m and drops to half at the edge of the radius. It is a set-up weapon for knockback damage, [Hard Landing](Hard_Landing.md) and [Heavy Impact](Heavy_Impact.md), not a damage weapon. It has the strongest elemental stacks after the Hammer (x5).",
+    "stats": [
+      [
+        "Damage",
+        "25 per hit (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "1 hit, 0.35 s after pressing the button"
+      ],
+      [
+        "Cooldown",
+        "5 s"
+      ],
+      [
+        "Hit radius",
+        "25 m (2500 units)"
+      ],
+      [
+        "Knockback",
+        "7500; 16500 with its free Knockback Claws level 3 (falls to 50% at the edge)"
+      ],
+      [
+        "Launch",
+        "5 m/s forward (500) and 15 m/s up (1500)"
+      ],
+      [
+        "Starting melee mod",
+        "[Knockback Claws](Knockback_Claws.md) level 3, tied to the bat"
+      ],
+      [
+        "Damage per second (button held, no items)",
+        "5"
+      ],
+      [
+        "Elemental claw stacks",
+        "x5 (e.g. Fire Claws level 1 = 125 stacks, Ice Claws level 1 = 250)"
+      ],
+      [
+        "Hit sound",
+        "Quiet"
+      ],
+      [
+        "Unlock",
+        "needs to be unlocked (see [Unlocks](Unlocks.md))"
+      ]
+    ],
+    "details": [
+      "The free Knockback Claws is only given if you have no Knockback Claws at all; if you already have some, nothing is added (the levels are not merged).",
+      "While the bat is your melee weapon you cannot drop Knockback Claws (\"CAN'T DROP: THIS MOD IS TIED TO YOUR MELEE WEAPON!\")."
+    ],
+    "interactions": [
+      "[Hard Landing](Hard_Landing.md): enemies knocked into things take knockback damage, which can make them explode.",
+      "[Sweet Spot](Sweet_Spot.md) removes the knockback falloff, so far-away enemies are also knocked back at full strength."
+    ],
+    "notes": [
+      "What happens to the tied Knockback Claws when you switch to another melee weapon was not found in code."
+    ],
+    "code": [
+      "0x140d0a550: give StartingMeleeMod if the player has none of that type",
+      "0x140d40bb8-0x140d40c17: inventory UI, mod tied to melee weapon cannot be dropped",
+      "0x140cf2fe0: knockback = KnockbackStrength x (1 + Knockback Claws)",
+      "Hit time: Melee event time in the attack animation / play rate, read from the running game"
+    ],
+    "confidence": "code"
+  },
+  "DA_Melee_Hammer": {
+    "summary": "Jump, slam down, big hit plus a damaging puddle; slowest melee weapon.",
+    "effect": "Swinging the hammer launches you straight up (50 m/s). After 0.5 s you are pushed down hard (an extra 40 m/s downward) and the hammer slams. When the slam hits:\n\n- everything within 25 m takes 150 melee damage and heavy knockback,\n- a damage area appears on the ground: 7.5 m radius, 4 Lesser damage every 0.1 s for 2 s (up to about 80 damage to an enemy that stays in it),\n- you bounce away from the hammer and up (2500 away + 25 m/s up),\n- the camera shakes.\n\nIt has the strongest elemental stacks of all melee weapons (x6).",
+    "stats": [
+      [
+        "Damage",
+        "150 per slam (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "1 hit, about 0.8 to 0.9 s after pressing the button (from flat ground)"
+      ],
+      [
+        "Cooldown",
+        "6 s"
+      ],
+      [
+        "Hit radius",
+        "25 m (2500 units)"
+      ],
+      [
+        "Knockback",
+        "7500 (falls to 50% at the edge)"
+      ],
+      [
+        "Launch",
+        "50 m/s straight up (5000)"
+      ],
+      [
+        "Slam",
+        "after 0.5 s: +40 m/s downward (4000); the slam animation starts once the ground is within 20 m (x your size) below you"
+      ],
+      [
+        "Self knockback",
+        "2500 away from the hammer, plus 25 m/s up"
+      ],
+      [
+        "Damage area",
+        "BP_DamageArea_Hammer: radius 7.5 m (750) x Big Claws, 4 Lesser damage x melee damage multiplier every 0.1 s, lasts 2 s; only spawns if there is ground within 20 m below the hit"
+      ],
+      [
+        "Damage per second (button held, no items)",
+        "25 from the slam (about 38 if enemies also sit in the puddle)"
+      ],
+      [
+        "Elemental claw stacks",
+        "x6 (e.g. Fire Claws level 1 = 150 stacks, Ice Claws level 1 = 300)"
+      ],
+      [
+        "Hit sound",
+        "Loud"
+      ],
+      [
+        "Unlock",
+        "needs to be unlocked (see [Unlocks](Unlocks.md))"
+      ]
+    ],
+    "details": [
+      "The jump itself does no damage: only the slam has a hit in its animation. From flat ground the slam goes off while you are still about 6 to 10 m up; its 25 m radius reaches the ground anyway.",
+      "If you jump off something high, the slam waits until the ground is within 20 m below you.",
+      "The damage area gets the same damage multiplier as the hammer (from [Sharp Claws](Sharp_Claws.md), [Iron Claws](Iron_Claws.md), [Time Claws](Time_Claws.md), [Brawler](Brawler.md)) and the same radius multiplier ([Big Claws](Big_Claws.md)); [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) also grow it.",
+      "The damage area deals Lesser damage, not Melee damage: it does not break shields and does not count as a melee hit for [Vampire](Vampire.md), [Crystal Claws](Crystal_Claws.md) or [Potent Claws](Potent_Claws.md). It carries no elemental claw stacks."
+    ],
+    "interactions": [
+      "[Thrusters](Thrusters.md) adds a forward boost (35 m/s) and 15 m/s more height to the jump."
+    ],
+    "notes": [],
+    "code": [
+      "0x140cf7830: slam start, LaunchCharacter(0,0,-SlamSpeed)",
+      "0x140d00a10: slam ground check (2000 x player scale)",
+      "0x140cf2760: MeleeHit: damage area (0x140d1a310), self knockback (+2500 up), camera shake",
+      "0x140c9ece0 / 0x140c9f280: damage area damage x multiplier, radius x multiplier",
+      "AM_Crab_Melee_Hammer (jump) has no Melee event, AM_Crab_Melee_HammerSlam has one at 0.288 s (read from the running game)"
+    ],
+    "confidence": "code"
+  },
+  "DA_Melee_Pickaxe": {
+    "summary": "Hop and slam that sends a line of 8 quakes up to 60 m forward.",
+    "effect": "Swinging the pickaxe hops you up (25 m/s). After 0.4 s you are pushed down a little (10 m/s) and slam the ground. The slam itself only hits within 7.5 m (50 damage), but it also cracks the ground in a straight line in front of you: 8 quakes, one every 0.1 s, at 7.5 m, 15 m, 22.5 m ... up to 60 m ahead.\n\nEach quake explodes in a 5 m radius for 40 melee damage and a small push. Quakes count as melee hits: they carry your elemental claw stacks (x2), [Time Claws](Time_Claws.md) and [Knockback Claws](Knockback_Claws.md), and they break enemy shields.",
+    "stats": [
+      [
+        "Slam damage",
+        "50 (Melee damage type, no distance falloff)"
+      ],
+      [
+        "Hit timing",
+        "slam about 0.7 to 0.8 s after pressing the button (from flat ground); the quakes start with it and take 0.7 s"
+      ],
+      [
+        "Slam radius",
+        "7.5 m (750 units)"
+      ],
+      [
+        "Slam knockback",
+        "750"
+      ],
+      [
+        "Cooldown",
+        "5 s"
+      ],
+      [
+        "Launch",
+        "25 m/s straight up (2500)"
+      ],
+      [
+        "Slam",
+        "after 0.4 s: +10 m/s downward (1000)"
+      ],
+      [
+        "Quakes",
+        "8, spaced 7.5 m apart along the way you face, out to 60 m (6000 units); one every 0.1 s"
+      ],
+      [
+        "Quake damage",
+        "40 x melee damage multiplier, Melee type, no falloff"
+      ],
+      [
+        "Quake radius",
+        "5 m (500) x Big Claws (then Magnify / AOE Ring)"
+      ],
+      [
+        "Quake knockback",
+        "750 x (1 + Knockback Claws) + 500"
+      ],
+      [
+        "Quake delay",
+        "explodes 0.01 s after it appears"
+      ],
+      [
+        "Elemental claw stacks",
+        "x2 per slam and per quake (e.g. Fire Claws level 1 = 50 stacks, Ice Claws level 1 = 100)"
+      ],
+      [
+        "Hit sound",
+        "Loud"
+      ],
+      [
+        "Unlock",
+        "needs to be unlocked (see [Unlocks](Unlocks.md))"
+      ]
+    ],
+    "details": [
+      "The hop itself does no damage: only the slam has a hit in its animation.",
+      "The quake line starts at the pickaxe's damage point and follows the direction your crab faces at the moment of the hit.",
+      "Each quake looks for ground up to 50 m (5000 units) below its point; if there is none (for example over a cliff), that quake does not appear.",
+      "Quakes are spaced 7.5 m apart with a 5 m radius, so neighbouring quakes overlap a little: an enemy between two points can be hit by both.",
+      "All damage numbers (slam and quakes) are multiplied by the melee damage multiplier from [Sharp Claws](Sharp_Claws.md), [Iron Claws](Iron_Claws.md), [Time Claws](Time_Claws.md) and [Brawler](Brawler.md)."
+    ],
+    "interactions": [
+      "[Big Claws](Big_Claws.md) grows the slam and every quake; [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) too."
+    ],
+    "notes": [
+      "The quake action data also has 'requires line of sight' set, but the player's quake spawner does not read it."
+    ],
+    "code": [
+      "0x140cf7050: 8 points along actor forward, spacing ExplosionLineStrikeDistance / NumLineStrikesToSpawn",
+      "0x140cfdfb0: one strike every LineStrikeSpawnFrequency (0.1 s)",
+      "0x140d1b860: ground search 5000 units, spawn BP_Strike_Pickaxe",
+      "0x140d1c3e0: strike explode, melee knockback + 500, stacks via 0x140cf2fe0",
+      "AM_Crab_Pickaxe_WindUp (hop) has no Melee event, AM_Crab_Melee_Pickaxe has one at 0.278 s (read from the running game)"
+    ],
+    "confidence": "code"
+  }
+}

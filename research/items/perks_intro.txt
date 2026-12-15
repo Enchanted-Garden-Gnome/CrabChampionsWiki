@@ -1,0 +1,38 @@
+Perks are passive items that change your stats or add new effects (more damage, more health, extra loot, ...). You find them in chests and other loot, and you can buy them in the [Shop](Shop.md).
+
+## Perk slots and levels
+
+- You can hold up to **24 different perks** (perk slots). With the Locked Slots [difficulty modifier](Difficulty_Modifiers.md) you start with only 8 and buy more slots with crystals. See [Inventory](Inventory.md).
+- Picking up a perk you **already own** does not use a slot: it adds the pickup's level to your perk's level (usually +1). The highest possible level is 255.
+- A new perk needs a free slot. Loot does not offer perks you could not take.
+- Some perks are **limited**: their bonus stops at 100% (for example [Sharpshooter](Sharpshooter.md) at level 17). Once maxed, they can not be picked up again and stop appearing.
+
+## How the numbers grow
+
+Every perk has a base value (`BaseBuff`) and sometimes a downside (`BaseDebuff`). The in-game text shows their current values (in the game data they are the placeholders `PrimaryBuff` and `Debuff`). At level `L`:
+
+- **Normal (linear):** value = base x L. Example: [Mango](Mango.md) gives +250 max health per level, so level 3 gives +750.
+- **Hyperbolic (diminishing returns):** value = 1 - (1 - base%)^L, so each level adds less than the last and it never reaches 100%. Example: [Bulletproof](Bulletproof.md) (6%) gives 6%, 11.6%, 16.9%, ...
+- **Limited:** linear, but capped at 100%.
+
+Some texts also show a second number (`SecondaryBuff`) that the game works out in code; each perk page explains it.
+
+Most "damage increased by X%" perks add into one shared bonus, so they add together rather than multiply (see [Damage](Damage.md)). The same goes for movement speed, incoming damage, max health multiplier and crystal bonuses.
+
+## Loot pools and pickup tags
+
+- Each perk belongs to a **loot pool** (Damage, Critical, Elemental, Speed, Luck, Health, Economy, Skill or Greed). A chest of that type offers items from its pool. See [Loot](Loot.md) and [Chests](Chests.md).
+- Each perk has a **rarity** (Common, Epic, Legendary or Greed). See [Rarity](Rarity.md).
+- Some perks have a **pickup tag** (Fire, Critical, Armor, ...). If a perk has `bRequiresMatchingPickupTag`, it is only offered once you already own another pickup with the same tag. For example [Firestarter](Firestarter.md) only appears after you have something with the Fire tag.
+- **Spawn weight** sets how common a perk is compared with others of its pool (1 is normal; [Mango](Mango.md), [Banana](Banana.md) and [Tempered](Tempered.md) have 3).
+
+## Greed perks
+
+Greed perks are a separate rarity with their own loot pool. Each gives a big bonus with a real downside (for example [Glass Cannon](Glass_Cannon.md): more damage but less max health). Their "global damage multiplier" bonuses add up into a separate factor that multiplies all normal damage bonuses, while their max health multiplier bonuses add to the same multiplier as [Banana](Banana.md). They come from the Greed chest and the Greed [totem](Totems.md), can't be dropped, and are never picked by [Level Up](Level_Up.md). See [Rarity](Rarity.md#greed).
+
+## Other fields
+
+- **Chance perks:** most perks that roll a chance (such as [Bounty Hunter](Bounty_Hunter.md) or [Critical Arrow](Critical_Arrow.md)) have that chance multiplied by 1.75 with [Ring Of Luck](Ring_Of_Luck.md). [Driller](Driller.md), [Scavenger](Scavenger.md) and [Streamer Loot](Streamer_Loot.md) use plain rolls.
+- **Cooldown:** the elemental auras ([Ice Aura](Ice_Aura.md), [Fire Aura](Fire_Aura.md), [Lightning Aura](Lightning_Aura.md), [Poison Aura](Poison_Aura.md)) trigger on a timer: Cooldown is the number of seconds between pulses.
+- **EnhanceableType:** whether an [anvil](Enhancements.md) can enhance the item. Almost all perks are not enhanceable; only [Dagger Dash](Dagger_Dash.md) and [Orbiting Scythes](Orbiting_Scythes.md) are.
+- **Stored value (AccumulatedBuff):** some perks keep a running total, shown on the item: max health gained ([Fortitude](Fortitude.md)), crystals earned ([Paycheck](Paycheck.md)), drops given ([Bounty Hunter](Bounty_Hunter.md)) and so on. Permanent gains such as base max health or damage stay even if you lose the perk.

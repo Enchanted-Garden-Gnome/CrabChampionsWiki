@@ -1,0 +1,118 @@
+[
+ {
+  "id": "FC_SlideSpeed",
+  "path": "Blueprint/Curve/FC_SlideSpeed",
+  "class": "CurveFloat",
+  "FloatCurve": {
+   "Keys": [
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0,
+     "Value": 1,
+     "ArriveTangent": 67.3732,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": 67.3732,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0.05,
+     "Value": 2.3,
+     "ArriveTangent": -0.00736876,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": -0.00736876,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 3,
+     "Value": 1.25,
+     "ArriveTangent": -0.665859,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": -0.665859,
+     "LeaveTangentWeight": 0
+    }
+   ],
+   "DefaultValue": 3.40282e+38,
+   "PreInfinityExtrap": 4,
+   "PostInfinityExtrap": 4,
+   "KeyHandlesToIndices": {}
+  },
+  "bIsEventCurve": false
+ },
+ {
+  "id": "FC_SlomoRamp",
+  "path": "Blueprint/Curve/FC_SlomoRamp",
+  "class": "CurveFloat",
+  "FloatCurve": {
+   "Keys": [
+    {
+     "InterpMode": 2,
+     "TangentMode": 0,
+     "TangentWeightMode": 0,
+     "Time": 0,
+     "Value": 1,
+     "ArriveTangent": -16,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": -16,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0.05,
+     "Value": 0.2,
+     "ArriveTangent": -6.6809,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": -6.6809,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0.1,
+     "Value": 0.1,
+     "ArriveTangent": 1.35971,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": 1.35971,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0.125,
+     "Value": 0.3,
+     "ArriveTangent": 5.98838,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": 5.98838,
+     "LeaveTangentWeight": 0
+    },
+    {
+     "InterpMode": 2,
+     "TangentMode": 1,
+     "TangentWeightMode": 0,
+     "Time": 0.5,
+     "Value": 1,
+     "ArriveTangent": 0.0703448,
+     "ArriveTangentWeight": 0,
+     "LeaveTangent": 0.0703448,
+     "LeaveTangentWeight": 0
+    }
+   ],
+   "DefaultValue": 3.40282e+38,
+   "PreInfinityExtrap": 4,
+   "PostInfinityExtrap": 4,
+   "KeyHandlesToIndices": {}
+  },
+  "bIsEventCurve": false
+ }
+]

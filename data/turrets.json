@@ -1,0 +1,217 @@
+[
+ {
+  "id": "BP_BeamTurret",
+  "path": "Blueprint/Turret/Beam/BP_BeamTurret",
+  "parent": "CrabTurret",
+  "HC": {
+   "OwningC": null,
+   "BaseArmorPlates": 0,
+   "BaseMaxHealth": 50,
+   "bShouldRegenerateHealth": false,
+   "HealthRegenerationAmount": 1,
+   "bCanBeEliminated": true,
+   "bHasOneShotProtection": false,
+   "bHasDeathProtection": false,
+   "HealthInfo": {
+    "CurrentArmorPlates": 0,
+    "CurrentArmorPlateHealth": 0,
+    "PreviousArmorPlateHealth": 0,
+    "CurrentHealth": 0,
+    "CurrentMaxHealth": 0,
+    "PreviousHealth": 0,
+    "PreviousMaxHealth": 0
+   }
+  },
+  "HealthBarWC": {},
+  "TurretType": "Beam",
+  "OwningC": null,
+  "SearchFrequency": 1,
+  "HealthReductionScale": 0.125,
+  "FireRate": 0.5,
+  "HealthBarHeightOffset": 200,
+  "TurretName": "Beam Turret",
+  "TurretRotationSpeed": 12,
+  "BestEnemyC": null,
+  "SearchRange": 10000,
+  "Spread": 10,
+  "ProjectileDA": "DA_Projectile_BeamTurret",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "bIsExploded": false,
+  "native_class": "CrabTurret"
+ },
+ {
+  "id": "BP_MortarTurret",
+  "path": "Blueprint/Turret/Mortar/BP_MortarTurret",
+  "parent": "CrabTurret",
+  "HC": {
+   "OwningC": null,
+   "BaseArmorPlates": 0,
+   "BaseMaxHealth": 50,
+   "bShouldRegenerateHealth": false,
+   "HealthRegenerationAmount": 1,
+   "bCanBeEliminated": true,
+   "bHasOneShotProtection": false,
+   "bHasDeathProtection": false,
+   "HealthInfo": {
+    "CurrentArmorPlates": 0,
+    "CurrentArmorPlateHealth": 0,
+    "PreviousArmorPlateHealth": 0,
+    "CurrentHealth": 0,
+    "CurrentMaxHealth": 0,
+    "PreviousHealth": 0,
+    "PreviousMaxHealth": 0
+   }
+  },
+  "HealthBarWC": {},
+  "TurretType": "Mortar",
+  "OwningC": null,
+  "SearchFrequency": 1,
+  "HealthReductionScale": 0.125,
+  "FireRate": 0.5,
+  "HealthBarHeightOffset": 200,
+  "TurretName": "Mortar Turret",
+  "TurretRotationSpeed": 12,
+  "BestEnemyC": null,
+  "SearchRange": 10000,
+  "Spread": 250,
+  "ProjectileDA": "DA_Projectile_MortarTurret",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "bIsExploded": false,
+  "native_class": "CrabTurret"
+ },
+ {
+  "id": "BP_SentryTurret",
+  "path": "Blueprint/Turret/Sentry/BP_SentryTurret",
+  "parent": "CrabTurret",
+  "HC": {
+   "OwningC": null,
+   "BaseArmorPlates": 0,
+   "BaseMaxHealth": 50,
+   "bShouldRegenerateHealth": false,
+   "HealthRegenerationAmount": 1,
+   "bCanBeEliminated": true,
+   "bHasOneShotProtection": false,
+   "bHasDeathProtection": false,
+   "HealthInfo": {
+    "CurrentArmorPlates": 0,
+    "CurrentArmorPlateHealth": 0,
+    "PreviousArmorPlateHealth": 0,
+    "CurrentHealth": 0,
+    "CurrentMaxHealth": 0,
+    "PreviousHealth": 0,
+    "PreviousMaxHealth": 0
+   }
+  },
+  "HealthBarWC": {},
+  "TurretType": "Sentry",
+  "OwningC": null,
+  "SearchFrequency": 1,
+  "HealthReductionScale": 0.125,
+  "FireRate": 4,
+  "HealthBarHeightOffset": 200,
+  "TurretName": "Sentry Turret",
+  "TurretRotationSpeed": 12,
+  "BestEnemyC": null,
+  "SearchRange": 10000,
+  "Spread": 100,
+  "ProjectileDA": "DA_Projectile_SentryTurret",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "bIsExploded": false,
+  "native_class": "CrabTurret"
+ },
+ {
+  "id": "BP_SniperTurret",
+  "path": "Blueprint/Turret/Sniper/BP_SniperTurret",
+  "parent": "CrabTurret",
+  "HC": {
+   "OwningC": null,
+   "BaseArmorPlates": 0,
+   "BaseMaxHealth": 50,
+   "bShouldRegenerateHealth": false,
+   "HealthRegenerationAmount": 1,
+   "bCanBeEliminated": true,
+   "bHasOneShotProtection": false,
+   "bHasDeathProtection": false,
+   "HealthInfo": {
+    "CurrentArmorPlates": 0,
+    "CurrentArmorPlateHealth": 0,
+    "PreviousArmorPlateHealth": 0,
+    "CurrentHealth": 0,
+    "CurrentMaxHealth": 0,
+    "PreviousHealth": 0,
+    "PreviousMaxHealth": 0
+   }
+  },
+  "HealthBarWC": {},
+  "TurretType": "Sniper",
+  "OwningC": null,
+  "SearchFrequency": 1,
+  "HealthReductionScale": 0.125,
+  "FireRate": 0.66,
+  "HealthBarHeightOffset": 200,
+  "TurretName": "Sniper Turret",
+  "TurretRotationSpeed": 12,
+  "BestEnemyC": null,
+  "SearchRange": 10000,
+  "Spread": 25,
+  "ProjectileDA": "DA_Projectile_SniperTurret",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "bIsExploded": false,
+  "native_class": "CrabTurret"
+ },
+ {
+  "id": "BP_WaveTurret",
+  "path": "Blueprint/Turret/Wave/BP_WaveTurret",
+  "parent": "CrabTurret",
+  "HC": {
+   "OwningC": null,
+   "BaseArmorPlates": 0,
+   "BaseMaxHealth": 50,
+   "bShouldRegenerateHealth": false,
+   "HealthRegenerationAmount": 1,
+   "bCanBeEliminated": true,
+   "bHasOneShotProtection": false,
+   "bHasDeathProtection": false,
+   "HealthInfo": {
+    "CurrentArmorPlates": 0,
+    "CurrentArmorPlateHealth": 0,
+    "PreviousArmorPlateHealth": 0,
+    "CurrentHealth": 0,
+    "CurrentMaxHealth": 0,
+    "PreviousHealth": 0,
+    "PreviousMaxHealth": 0
+   }
+  },
+  "HealthBarWC": {},
+  "TurretType": "Wave",
+  "OwningC": null,
+  "SearchFrequency": 1,
+  "HealthReductionScale": 0.125,
+  "FireRate": 0.66,
+  "HealthBarHeightOffset": 200,
+  "TurretName": "Wave Turret",
+  "TurretRotationSpeed": 12,
+  "BestEnemyC": null,
+  "SearchRange": 10000,
+  "Spread": 50,
+  "ProjectileDA": "DA_Projectile_WaveTurret",
+  "Debuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  },
+  "bIsExploded": false,
+  "native_class": "CrabTurret"
+ }
+]

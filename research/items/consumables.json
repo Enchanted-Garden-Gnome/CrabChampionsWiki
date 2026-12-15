@@ -1,0 +1,173 @@
+{
+  "DA_Consumable_Armor": {
+    "summary": "Instantly gives you 2 armor plates.",
+    "effect": "Picking it up adds **2 armor plates** right away. It is used at once and does not take an inventory slot.\n\nEach plate has **100 health** (more with [Tempered](Tempered.md)) and takes hits instead of your health. Hits smaller than what is left only chip the plate; the hit that breaks it loses its leftover damage, so no single hit gets through a plate to your health. While you have a plate, incoming status stacks are halved and getting hit does not reset your [combo](Combo.md). When a plate breaks, all status stacks on you are cleared. You can hold at most 6 plates. See [Health](Health.md#armor-plates).",
+    "stats": [
+      [
+        "Armor plates",
+        "2"
+      ],
+      [
+        "Plate health",
+        "100 x (1 + Tempered)"
+      ],
+      [
+        "Plate limit",
+        "6"
+      ],
+      [
+        "Loot pool",
+        "Health"
+      ],
+      [
+        "Spawn weight",
+        "1.5"
+      ]
+    ],
+    "details": [
+      "Can appear in Health chests, Random chests, Lesser-pool rolls (Secret chest, Loot/Chance/Gamble/Glass/Fuse totems, enemy loot drops) and on normal shop pedestals. It never appears in Epic, Legendary, Spiked, Relic or Regeneration chests, or on the infinite shop pedestal.",
+      "It can't be picked up while you are at the armor plate limit (\"CAN'T PICK UP- YOU HAVE REACHED THE ARMOR PLATE LIMIT\").",
+      "It can be salvaged like a Common item: ceil(0.66 x the common shop price) crystals.",
+      "Gauntlet rewards can include armor (see [Gauntlet](Gauntlet.md))."
+    ],
+    "interactions": [
+      "[Nourishing Salvage](Nourishing_Salvage.md) also gives armor plates (1 per salvage)."
+    ],
+    "notes": [
+      "The in-game text says each plate blocks \"one hit each (regardless of the damage amount)\". True for hits of 100+ damage; smaller hits only chip the plate, so one plate can absorb several small hits."
+    ],
+    "code": [
+      "0x140cf82a0: consumable type Armor adds round(Buff) plates via the character's add-armor function",
+      "0x140d167b0: Armor (ConsumableType 1) is added to the candidate list of every normal-pool roll",
+      "0x140c77df0: plate absorbs the hit; overflow is lost; 0x140cf62b0: player plate health = 100 x (1 + Tempered); cap 6 (HC+0xBC)"
+    ],
+    "confidence": "code"
+  },
+  "DA_Consumable_CrystalBundle": {
+    "summary": "A bag of crystals worth twice the common shop price.",
+    "effect": "Picking it up gives you [crystals](Crystals.md). The amount is fixed when the bundle is created: **2 x the price of a Common item** in the [shop](Shop.md#prices) at that island. For example 528 crystals on island 1, 856 on island 10 and 2,000 on island 28.",
+    "stats": [
+      [
+        "Crystals",
+        "2 x common shop price"
+      ],
+      [
+        "Island 1 / 10 / 20 / 28",
+        "528 / 856 / 1,404 / 2,000"
+      ],
+      [
+        "Loot pool",
+        "Economy"
+      ],
+      [
+        "Spawn weight",
+        "1"
+      ]
+    ],
+    "details": [
+      "Only appears in Economy chests, and never on shop islands.",
+      "Can't be salvaged (it already is crystals).",
+      "Dropping crystals from the inventory screen also creates a Crystal Bundle holding the dropped amount, so you can hand crystals to a teammate.",
+      "Gauntlet rewards can include crystal bundles (see [Gauntlet](Gauntlet.md))."
+    ],
+    "interactions": [],
+    "notes": [],
+    "code": [
+      "0x140d22380: if the bundle's AccumulatedBuff is 0, it is set to 2 x Price(rarity, crystals); salvage reward 0",
+      "0x140cf82a0: picking it up adds round(AccumulatedBuff) crystals",
+      "0x140cfca60: dropping crystals spawns a bundle"
+    ],
+    "confidence": "code"
+  },
+  "DA_Consumable_Key": {
+    "summary": "Gives 1 key for permanent unlocks.",
+    "effect": "Adds **1 [key](Keys.md)** to your account. Keys are kept between runs and spent at the Key Totem in the [Lobby](Lobby.md) to unlock new items (3 keys per use).",
+    "stats": [
+      [
+        "Keys",
+        "1 (2 on Prismatic difficulty)"
+      ],
+      [
+        "Loot pool",
+        "KeyChest"
+      ]
+    ],
+    "details": [
+      "Only comes from the Key chest, which appears on an Elite island at the end of a biome in the first four loops.",
+      "A Key chest holds 1 item: about 98% Key, 1.87% Double Key, 0.125% Quad Key.",
+      "On Prismatic difficulty every key pickup gives 1 extra key.",
+      "Keys can't be salvaged."
+    ],
+    "interactions": [
+      "[Streamer Loot](Streamer_Loot.md) can upgrade a Key chest's Key to a Double or Quad Key."
+    ],
+    "notes": [],
+    "code": [
+      "0x140cf82a0: AddKeys(round(Buff)) (+1 on Prismatic, GS rank 8)",
+      "0x140d20610: CanSalvage refuses keys"
+    ],
+    "confidence": "code"
+  },
+  "DA_Consumable_DoubleKey": {
+    "summary": "Gives 2 keys for permanent unlocks.",
+    "effect": "Adds **2 [keys](Keys.md)** to your account. Keys are kept between runs and spent at the Key Totem in the [Lobby](Lobby.md).",
+    "stats": [
+      [
+        "Keys",
+        "2 (3 on Prismatic difficulty)"
+      ],
+      [
+        "Rarity",
+        "Epic"
+      ],
+      [
+        "Chance in a Key chest",
+        "about 1.87%"
+      ]
+    ],
+    "details": [
+      "The Epic result of a Key chest: rolled when the Key chest's item is upgraded to Epic (luck 0.5: 1.875%).",
+      "On Prismatic difficulty you get 1 extra key.",
+      "Can't be salvaged."
+    ],
+    "interactions": [
+      "[Streamer Loot](Streamer_Loot.md) adds its own chance to upgrade a Key into a Double Key."
+    ],
+    "notes": [],
+    "code": [
+      "0x140cf82a0: AddKeys(round(Buff))"
+    ],
+    "confidence": "code"
+  },
+  "DA_Consumable_QuadKey": {
+    "summary": "Gives 4 keys for permanent unlocks.",
+    "effect": "Adds **4 [keys](Keys.md)** to your account. Keys are kept between runs and spent at the Key Totem in the [Lobby](Lobby.md).",
+    "stats": [
+      [
+        "Keys",
+        "4 (5 on Prismatic difficulty)"
+      ],
+      [
+        "Rarity",
+        "Legendary"
+      ],
+      [
+        "Chance in a Key chest",
+        "0.125%"
+      ]
+    ],
+    "details": [
+      "The Legendary result of a Key chest (luck 0.5: 0.5 x 0.25 = 0.125%).",
+      "On Prismatic difficulty you get 1 extra key.",
+      "Can't be salvaged."
+    ],
+    "interactions": [
+      "[Streamer Loot](Streamer_Loot.md) gives a small extra chance (one fifth of its value) to get a Quad Key."
+    ],
+    "notes": [],
+    "code": [
+      "0x140cf82a0: AddKeys(round(Buff))"
+    ],
+    "confidence": "code"
+  }
+}

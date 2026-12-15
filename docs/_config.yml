@@ -1,0 +1,9 @@
+# GitHub Pages settings (Settings -> Pages -> Deploy from branch -> /docs)
+title: Crab Champions Wiki
+description: Every system, item, enemy and number in Crab Champions, read from the game itself.
+theme: jekyll-theme-minimal
+plugins:
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false

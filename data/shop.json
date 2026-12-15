@@ -1,0 +1,36 @@
+[
+ {
+  "id": "BP_InfiniteShopPedestal",
+  "path": "Blueprint/Other/BP_InfiniteShopPedestal",
+  "parent": "CrabShopPedestal",
+  "PedestalWC": {},
+  "ShopPedestalUIXOffset": 175,
+  "LootPool": "None",
+  "MaxPickups": 255,
+  "CurrencyType": "Crystal",
+  "PickupToSpawn": null,
+  "PedestalInfo": {
+   "CurrencyType": "Crystal",
+   "Cost": 0,
+   "DiscountPercentage": 0
+  },
+  "native_class": "CrabShopPedestal"
+ },
+ {
+  "id": "BP_ShopPedestal",
+  "path": "Blueprint/Other/BP_ShopPedestal",
+  "parent": "CrabShopPedestal",
+  "PedestalWC": {},
+  "ShopPedestalUIXOffset": 125,
+  "LootPool": "None",
+  "MaxPickups": 1,
+  "CurrencyType": "Crystal",
+  "PickupToSpawn": null,
+  "PedestalInfo": {
+   "CurrencyType": "Crystal",
+   "Cost": 0,
+   "DiscountPercentage": 0
+  },
+  "native_class": "CrabShopPedestal"
+ }
+]

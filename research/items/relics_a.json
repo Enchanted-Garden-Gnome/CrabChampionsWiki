@@ -1,0 +1,943 @@
+{
+ "DA_Relic_AOERing": {
+  "summary": "Doubles the radius of all area damage you cause.",
+  "effect": "Every area hit you cause gets **twice the radius** (about 4x the area). This is done in the shared area-damage code, so it works for explosions of your shots and abilities, your [melee](Melee.md) swings (a melee hit is an area hit with the weapon's range as radius), auras, [Icebreaker](Icebreaker.md) shatters and other radial effects.\n\nIt multiplies with [Magnify](Magnify.md) (radius x the square root of 1 + Magnify).",
+  "stats": [
+   [
+    "Radius multiplier",
+    "x2 (area about x4)"
+   ],
+   [
+    "Applies to",
+    "area damage whose damaging character is a player"
+   ],
+   [
+    "Does not apply to",
+    "Hazard-type damage, enemy damage"
+   ]
+  ],
+  "details": [
+   "Only your own damage: enemy explosions and Hazard damage (falling, lava, barrels) are not enlarged.",
+   "Whether a hit uses explosion falloff (radius over 2 m / 199 units) is decided before the doubling, so the falloff rule does not change.",
+   "The projectile's own explosion radius is not changed, so checks that read it (for example the 4 m limit of [Ring Of Rocket Jumping](Ring_Of_Rocket_Jumping.md)) are not affected."
+  ],
+  "interactions": [
+   "[Magnify](Magnify.md): multiplies with AOE Ring.",
+   "[Sweet Spot](Sweet_Spot.md): with both, the bigger area also has no damage falloff.",
+   "[Melee](Melee.md): melee reach (radius) is doubled too."
+  ],
+  "notes": [
+   "The text says it affects \"all damage sources\"; in code it skips Hazard damage and damage from enemies.",
+   "The visual size of explosions is probably unchanged (only the damage radius is doubled); not checked in game."
+  ],
+  "code": [
+   "0x140d0fc30: radial damage target builder; HasRelic(AOERing=60) -> radius += radius (after radius *= sqrt(1+Magnify)). Skipped when damage type is Hazard or the attacker has no player state.",
+   "0x140cf2760: melee swing calls radial damage 0x140d10a10 with radius from MeleeDA.Range (+0x11C)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_AbilityRing": {
+  "summary": "Your ability cooldown is 60% shorter.",
+  "effect": "Your [ability](Abilities.md) cooldown is cut by **60%**. The 60% is added to [Heat Sink](Heat_Sink.md)'s reduction (not multiplied), and the cooldown can never go below 0.25 s.\n\nExample: the 6 s [Grenade](Grenade.md) cooldown becomes 2.4 s.",
+  "stats": [
+   [
+    "Cooldown reduction",
+    "60% (adds to Heat Sink)"
+   ],
+   [
+    "Minimum cooldown",
+    "0.25 s"
+   ]
+  ],
+  "details": [
+   "Cooldown = base x (1 + [Iron Explosion](Iron_Explosion.md) penalty) x (1 - Heat Sink - 0.6), at least 0.25 s.",
+   "With Heat Sink at 40% or more, the cooldown is at the 0.25 s floor."
+  ],
+  "interactions": [
+   "[Heat Sink](Heat_Sink.md): adds to the 60%.",
+   "[Iron Explosion](Iron_Explosion.md): its cooldown penalty multiplies on top."
+  ],
+  "code": [
+   "0x140cfe230: ability cooldown = AbilityDA.Cooldown(+0xC0) x (1 + AbilityMod 6 debuff) x (1 - AbilityMod 12 buff - relic GetBuff(AbilityRing=68)), max 0.25."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_AbilitySpecialist": {
+  "summary": "Ability mods are 15 times more likely to be picked in loot.",
+  "effect": "When the game picks loot for you (chests, shops and other loot rolls), every [ability mod](Ability_Mods.md) candidate gets its spawn weight multiplied by 15. Other items keep their normal weight, so ability mods show up far more often.",
+  "stats": [
+   [
+    "Ability mod weight",
+    "x15"
+   ]
+  ],
+  "details": [
+   "Only changes the weighted pick among items that are already allowed in that loot pool; it does not add ability mods to pools that do not contain them.",
+   "Owner only: it checks the player the loot is generated for."
+  ],
+  "interactions": [
+   "[Melee Specialist](Melee_Specialist.md) does the same for melee mods; both can be owned and each affects its own item type."
+  ],
+  "code": [
+   "0x140d167b0 (loot generator, weight step ~0x140d17db0): weight = 15 if HasRelic(AbilitySpecialist=15) and candidate is a CrabAbilityModDA, then x candidate SpawnWeight (+0x68)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_AdrenalineAmulet": {
+  "summary": "+25% fire rate for 6 seconds after each kill, and reloads are always 25% faster.",
+  "effect": "When you eliminate an enemy you get **+0.25 fire rate** (added to your other fire-rate bonuses) for **6 seconds**. Each new kill restarts the 6 seconds; it does not stack.\n\nThe reload bonus is **always on**: the reload code subtracts 25% from your reload time whether you killed something or not (reload time = base x max(0.33, 1 - [Juiced](Juiced.md) - 0.25 - [Ring Of Reloading](Ring_Of_Reloading.md))).",
+  "stats": [
+   [
+    "Fire rate bonus",
+    "+25% (additive), 6 s after a kill"
+   ],
+   [
+    "Duration",
+    "6 s, refreshed by each kill"
+   ],
+   [
+    "Reload time",
+    "-25% always (shared minimum of 33% of base reload time)"
+   ]
+  ],
+  "details": [
+   "The fire-rate bonus is +25 percentage points in the fire-rate sum, not x1.25 of your total."
+  ],
+  "interactions": [
+   "[Ring Of Reloading](Ring_Of_Reloading.md) and [Juiced](Juiced.md): reload bonuses add up, down to the 33% floor.",
+   "[Ring Of Fury](Ring_Of_Fury.md) and [All You Can Eat](All_You_Can_Eat.md) are other on-kill relics."
+  ],
+  "notes": [
+   "Text says reload speed is boosted only for 6 s after a kill; the reload code reads the relic without checking the kill timer, so it is permanent. Not tested in game."
+  ],
+  "code": [
+   "0x140cf8060: on enemy eliminated: HasRelic(8) -> 0x140cf2470(player, 6.0): sets flag PlayerC+0xB58, recalculates weapons, non-looping 6 s timer (handle +0xB60).",
+   "0x140cf5b50: timer end clears +0xB58 and recalculates.",
+   "0x140d4eb00: fire rate multiplier += relic GetBuff(8)=0.25 only if flag +0xB58 set.",
+   "0x140d50ef0: reload time multiplier = 1 - weapon mod 59 - relic GetBuff(8) - relic GetBuff(RingOfReloading=50), min 0.33; no flag check."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_AmmoRing": {
+  "summary": "Each dash instantly finishes a reload of your weapon.",
+  "effect": "Every time you dash, all your weapons get a full magazine at once, exactly as if a reload had just finished (a reload in progress is completed). On-reload effects such as [Reload Arc](Reload_Arc.md) therefore trigger on every dash, even with a full magazine.",
+  "stats": [
+   [
+    "Trigger",
+    "every successful dash"
+   ],
+   [
+    "Effect",
+    "clip refilled to max, counts as a completed reload"
+   ]
+  ],
+  "details": [
+   "Only when the dash really happens (you need a dash charge)."
+  ],
+  "interactions": [
+   "[Reload Arc](Reload_Arc.md) and other on-reload weapon mods trigger on each dash.",
+   "[Dagger Dash](Dagger_Dash.md) also triggers on dash; both work together."
+  ],
+  "code": [
+   "0x140cf51e0: dash; HasRelic(AmmoRing=66) -> 0x140c98f20: for each weapon -> 0x140d50d90 (finish reload: cancel reload timers, refill clip, trigger on-reload weapon mods 0x140d53320 and RPC 0x140d6eb60)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_BarterRing": {
+  "summary": "20% chance that a crystal purchase is free.",
+  "effect": "Every purchase paid with [crystals](Crystals.md) has a **20% chance** to cost nothing; you still get the item (\"Barter Ring gave you the purchase for free!\").",
+  "stats": [
+   [
+    "Free chance",
+    "20% per crystal purchase"
+   ]
+  ],
+  "details": [
+   "Only crystal prices. Things that cost keys, health or max health are never free.",
+   "Plain relic roll: [Ring Of Luck](Ring_Of_Luck.md) does not raise it.",
+   "The relic counts how many free purchases it gave you."
+  ],
+  "interactions": [
+   "[Shop](Shop.md) items and any other crystal-priced pickup."
+  ],
+  "code": [
+   "0x140d20f60: pickup purchase; if currency == Crystal: relic RollChance(BarterRing=70) (0x140d07da0 -> 0x140d15150: rand(0..100) < 20) -> free, AccumulatedBuff +1, message; else subtract cost. Key / Health currencies skip the roll."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_BlacksmithAmulet": {
+  "summary": "Anvil rewards give 5 anvils to choose from instead of 3.",
+  "effect": "When an island rewards you with anvils, you get **5 anvils** instead of 3 to choose from. Anvils add [enhancements](Enhancements.md) to your items.",
+  "stats": [
+   [
+    "Anvils",
+    "3 -> 5"
+   ]
+  ],
+  "details": [
+   "If none of your items can take another enhancement (none enhanceable with fewer than 8 enhancements), you get a chest instead of anvils, and this relic is not offered in loot."
+  ],
+  "interactions": [
+   "[Blacksmith Ring](Blacksmith_Ring.md) lets you use 2 of the anvils."
+  ],
+  "code": [
+   "0x140ce1cb0: island reward, loot pool Anvil (12): count = 3 + 2*HasRelic(BlacksmithAmulet=20), spawned in a 600-unit circle.",
+   "0x140d04790: 'can enhance anything' (owned mod/perk with EnhanceableType != 0 and < 8 enhancements).",
+   "0x140d167b0 ~0x140d17189: relics 20, 53, 77 removed from loot when 0x140d04790 is false."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_BlessedRing": {
+  "summary": "Each portal's chance to carry a blessing is multiplied by 2.5.",
+  "effect": "When portals are created after an island, each eligible portal rolls a chance to carry a [blessing](Blessings.md). Blessed Ring **multiplies that chance by 2.5**: Arena and Demolition portals 5% -> 12.5%, Horde portals 10% -> 25%.",
+  "stats": [
+   [
+    "Chance multiplier",
+    "x2.5"
+   ],
+   [
+    "Arena / Demolition portal",
+    "5% -> 12.5%"
+   ],
+   [
+    "Horde portal",
+    "10% -> 25%"
+   ]
+  ],
+  "details": [
+   "Only Arena, Horde and Demolition portals can get a blessing; portals with an Anvil or Spiked Chest reward never do.",
+   "Every owner in multiplayer multiplies again (two owners: x6.25).",
+   "[Ring Of Luck](Ring_Of_Luck.md) does not affect it."
+  ],
+  "interactions": [
+   "[Portals](Portals.md), [Blessings](Blessings.md)."
+  ],
+  "code": [
+   "0x140ce01e0 ~0x140ce13e1: blessing chance = 5 (10 if portal island type == Horde), x2.5 for every player with HasRelic(BlessedRing=24); skipped for reward pools Anvil(12)/SpikedChest(14)."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says \"250% more likely\" (= x3.5); code multiplies by 2.5 (= 150% more)."
+  ]
+ },
+ "DA_Relic_ComboRing": {
+  "summary": "Your combo multiplier can climb to x8 instead of x5.",
+  "effect": "Your [combo](Combo.md) multiplier normally stops at x5. With Combo Ring it keeps rising: **x6 at 700**, **x7 at 1100** and **x8 at 1600** combo.",
+  "stats": [
+   [
+    "Max combo",
+    "x5 -> x8"
+   ]
+  ],
+  "details": [
+   "Normal steps: x2 at 25, x3 at 75, x4 at 200, x5 at 400."
+  ],
+  "interactions": [
+   "[Damage Combo](Damage_Combo.md) and [Crystal Combo](Crystal_Combo.md) grow with the combo."
+  ],
+  "code": [
+   "0x140d08560: on elimination, ComboCounter (PS+0x350) +1; thresholds 25/75/200/400 set Combo (PS+0x354) to 2/3/4/5; if relic type 22 owned: 700/1100/1600 -> 6/7/8."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_CoralAmulet": {
+  "summary": "Chests you open have one more item to choose from.",
+  "effect": "[Chests](Chests.md) you open offer **1 more choice**. It is added before the Big (x2) and Gigantic (x4) chest multiplier, so those get +2 and +4.",
+  "stats": [
+   [
+    "Extra choices",
+    "+1 (Big chest +2, Gigantic chest +4)"
+   ]
+  ],
+  "details": [
+   "Choices = max(1, (chest's base count + round([Big Chests](Big_Chests.md) - [Limited Loot](Limited_Loot.md)) + 1 - 2 if [Upgrade Ring](Upgrade_Ring.md)) x 2 Big / x 4 Gigantic).",
+   "Only the relics of the player who opens the chest count."
+  ],
+  "interactions": [
+   "[Big Chests](Big_Chests.md), [Limited Loot](Limited_Loot.md), [Upgrade Ring](Upgrade_Ring.md) change the same count."
+  ],
+  "code": [
+   "0x140c8c710: chest open; count = round(perk 90 buff - perk 129 debuff) + HasRelic(CoralAmulet=17) - 2*HasRelic(UpgradeRing=80) + NumPickupsToSpawn; ChestType Big x2, Gigantic x4; min 1."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_CorruptStocktaker": {
+  "summary": "Each shop reroll makes 2 random items 99% off, but rerolls cost much more.",
+  "effect": "Every time the [shop](Shop.md) is rerolled (Reroll [totem](Totems.md)), **2 random items** in the new stock get a **99% discount**. The first stock of the island gets none; only rerolls do.\n\nThe cost: **+4 to the reroll price multiplier**. The normal multiplier for the n-th reroll is n x (1 + 0.15 x (n - 1)), so the first reroll costs 5x, but later ones less than 5x more (2nd: 2.3 -> 6.3, 3rd: 3.9 -> 7.9).",
+  "stats": [
+   [
+    "Discounted items per reroll",
+    "2 (99% off)"
+   ],
+   [
+    "Reroll price multiplier",
+    "+4 (first reroll x5)"
+   ]
+  ],
+  "details": [
+   "Reroll cost = round(0.08 x price of a Common item x multiplier). On the first shop (island 6) the first reroll costs 138 crystals instead of 28.",
+   "The infinite pedestal is never discounted.",
+   "With [Ring Of Value](Ring_Of_Value.md): both discounts go to the first pedestals in the same order, so after a reroll Corrupt Stocktaker overwrites the Ring of Value pedestal with 99% and the 75% is wasted.",
+   "Every owner in multiplayer adds 2 more discounted items and +4 to the reroll multiplier."
+  ],
+  "interactions": [
+   "[Ring Of Value](Ring_Of_Value.md): overlaps as above.",
+   "[Totems](Totems.md): the Reroll totem rerolls the shop."
+  ],
+  "code": [
+   "0x140ce4bb0(GM, bInitial): shop setup; if !bInitial: +2 discounts per HasRelic(CorruptStocktaker=71); per pedestal: Ring of Value -> 75, then Stocktaker -> 99.",
+   "0x140cdcb40: reroll calls 0x140ce4bb0 with bInitial=0 (called from Reroll totem 0x140c93250, type 19).",
+   "0x140c951a0: Reroll totem cost: (1 + 0.15(n-1)) x n, +4 per owner, x base x 0.08."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says rerolls cost \"5x more\"; code adds +4 to the multiplier, which is x5 only for the first reroll (about x2.7 for the 2nd, x2 for the 3rd)."
+  ]
+ },
+ "DA_Relic_Icebreaker": {
+  "summary": "When an enemy you froze thaws, its ice-break damage also hits everything within 20 m.",
+  "effect": "When a frozen enemy thaws, its ice shatters and it takes Ice damage equal to its ice stacks (see [Ice](Status_Effects.md#ice)). If the player who froze it has Icebreaker, the same damage also hits everything within **20 m (2000 units)** of it.\n\nThis is a normal area hit: damage falls to 25% at the edge, [AOE Ring](AOE_Ring.md) and [Magnify](Magnify.md) enlarge it and [Sweet Spot](Sweet_Spot.md) removes the falloff.",
+  "stats": [
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Damage",
+    "same as the ice-break damage"
+   ],
+   [
+    "Falloff",
+    "normal explosion falloff (100% near, 25% at edge)"
+   ]
+  ],
+  "details": [
+   "Uses the relic of whoever applied the ice (the enemy's ice damage causer).",
+   "Ice damage never crits, but it gets your damage bonuses."
+  ],
+  "interactions": [
+   "[Ice Ring](Ice_Ring.md), [Ice Cold](Ice_Cold.md): more stacks, bigger shatter."
+  ],
+  "notes": [
+   "Not verified whether the frozen enemy itself is excluded from the area hit (so it might take the damage twice)."
+  ],
+  "code": [
+   "0x140c996b0: when IceStack goes from >0 to 0 -> 0x140c9a230(c, oldStacks).",
+   "0x140c9a230: applies Ice damage (type 7, amount = old stacks, causer = IceDamageCauser +0x6B0); if causer's PS HasRelic(Icebreaker=9) -> radial damage 0x140d10a10 radius 2000."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_LuckyLock": {
+  "summary": "Each item's rarity is rolled twice and the better result counts.",
+  "effect": "When a [chest](Chests.md) rolls its items, each item's [rarity](Rarity.md) upgrade roll is done **twice** and the better result counts (chance 1 - (1 - p)^2). When the second roll helped, the chest opens with a special 'Lucky Lock' effect.",
+  "stats": [
+   [
+    "Rarity rolls per item",
+    "2 instead of 1"
+   ]
+  ],
+  "details": [
+   "No effect in [shops](Shop.md), Greed chests, Key chests and 'Lesser' loot (secret chests, totems, enemy drops), which use other rarity rules.",
+   "The relic counts how many times the second roll helped."
+  ],
+  "interactions": [
+   "[Loot](Loot.md), [Rarity](Rarity.md)."
+  ],
+  "code": [
+   "0x140d167b0 ~0x140d17696: number of rarity rolls = 1 + HasRelic(LuckyLock=18), skipped for island type Shop and loot pools Greed(9)/KeyChest(18); flags are OR-ed across rolls; if roll 2 changed a flag -> AddAccumulatedBuff(18,+1) and the function returns true.",
+   "0x140c8c710 returns that bool; ECrabChestOpenState has 'LuckyLockOpen' (2)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_MeleeSpecialist": {
+  "summary": "Melee mods are 15 times more likely to be picked in loot.",
+  "effect": "When the game picks loot for you, every [melee mod](Melee_Mods.md) candidate gets its spawn weight multiplied by 15, so melee mods show up far more often.",
+  "stats": [
+   [
+    "Melee mod weight",
+    "x15"
+   ]
+  ],
+  "details": [
+   "Only changes the weighted pick among items already allowed in that loot pool."
+  ],
+  "interactions": [
+   "[Ability Specialist](Ability_Specialist.md) does the same for ability mods."
+  ],
+  "code": [
+   "0x140d167b0 ~0x140d17de6: HasRelic(MeleeSpecialist=16) and candidate is CrabMeleeModDA -> weight x15."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_PortalAmulet": {
+  "summary": "Your shots spawn at the nearest visible enemy instead of at your gun.",
+  "effect": "When you fire, the game looks for the nearest enemy within **200 m (20000 units)** that your weapon can see. Your shots then **start at that enemy** and fly toward the point you aim at. With no such enemy you shoot normally.",
+  "stats": [
+   [
+    "Search range",
+    "200 m (20000 units)"
+   ],
+   [
+    "Needs",
+    "line of sight to the enemy"
+   ]
+  ],
+  "details": [
+   "Only gun shots; abilities and melee are not affected.",
+   "Very rare: spawn weight 0.05 (most relics 0.3)."
+  ],
+  "interactions": [
+   "[Shooting](Shooting.md), [Projectiles](Projectiles.md)."
+  ],
+  "notes": [
+   "Exactly how a shot that starts inside an enemy hits it (instantly, or flies off) should be checked in game."
+  ],
+  "code": [
+   "0x140d50120: shot spawn location; HasRelic(PortalAmulet=67) -> 0x140d14360 nearest hostile alive enemy within 20000 with line-of-sight trace -> its location.",
+   "0x140d51ba0: fire; with the relic, direction = normalize(aim hit point - spawn location)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_PortalRing": {
+  "summary": "One extra portal to choose from after the first 4 islands of each biome.",
+  "effect": "After islands 1 to 4 of a [biome](Biomes.md) you get **one more [portal](Portals.md)** to choose from. It leads to an Arena island; after islands 1 to 3 it is instead a Horde island 30% of the time, else a Demolition island 20% of the time.",
+  "stats": [
+   [
+    "Extra portals",
+    "+1 per owner"
+   ],
+   [
+    "After islands 1-3 of a biome",
+    "30% Horde, else 20% Demolition, else Arena"
+   ],
+   [
+    "After island 4",
+    "Arena"
+   ]
+  ],
+  "details": [
+   "No extra portal before the fixed islands (shop, elite/boss, next biome).",
+   "Every owner in multiplayer adds one portal."
+  ],
+  "interactions": [
+   "[Portals](Portals.md), [Islands](Islands.md)."
+  ],
+  "code": [
+   "0x140ce01e0 ~0x140ce0695: for each player with HasRelic(PortalRing=13) add a portal: Arena, or if island-in-biome < 4: 30% Horde / 20% Demolition. Island-in-biome = CurrentIsland mod 7 (0x140ccf8d0)."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says \"after each island\"; only after the first 4 islands of each biome."
+  ]
+ },
+ "DA_Relic_RingOfArmor": {
+  "summary": "At island start: gain a plate if you have none, or repair your only plate.",
+  "effect": "Every time an island starts:\n\n- with **0** armor plates you gain 1 plate (plus 2 with [Ring Of Reinforcement](Ring_Of_Reinforcement.md));\n- with **exactly 1** plate, that plate is repaired to full;\n- with **2 or more** plates nothing happens.\n\nA full plate has 100 x (1 + [Tempered](Tempered.md)) health. See [Armor](Armor.md) and [Health](Health.md).",
+  "stats": [
+   [
+    "Trigger",
+    "start of every island"
+   ],
+   [
+    "0 plates",
+    "+1 plate"
+   ],
+   [
+    "1 plate",
+    "plate refilled"
+   ],
+   [
+    "2+ plates",
+    "no effect"
+   ]
+  ],
+  "details": [
+   "Plates are capped at 6.",
+   "Runs before [Ethereal Armor](Ethereal_Armor.md) and [Ring Of Regenerating Armor](Ring_Of_Regenerating_Armor.md) in the same island-start step: with Regenerating Armor and 0 plates you get 2 plates."
+  ],
+  "interactions": [
+   "[Ring Of Regenerating Armor](Ring_Of_Regenerating_Armor.md)",
+   "[Ethereal Armor](Ethereal_Armor.md)",
+   "[Ring Of Reinforcement](Ring_Of_Reinforcement.md)",
+   "[Tempered](Tempered.md)"
+  ],
+  "notes": [
+   "Probably also on shop islands (no island-type check found)."
+  ],
+  "code": [
+   "0x140cc9d30 (match state StartedIsland, per player): HasRelic(RingOfArmor=1): plates==0 -> AddArmorPlates(1) (vtable +0x940 = 0x140cf2bc0); plates==1 -> 0x140c783c0 refill plate.",
+   "0x140cf2bc0: adds round(RingOfReinforcement buff) extra plates; 0x140c77af0 plates += n then 0x140c783c0 clamps to HC+0xBC (=6, set in 0x140c77930) and refills plate health (0x140cf62b0: 100 x (1 + perk Tempered))."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfConfidence": {
+  "summary": "Your block chance is doubled against enemies within 25 m.",
+  "effect": "When an enemy within **25 m (2500 units)** hits you, your block chance is **doubled** for that hit, still capped at 75%. Block chance comes from [Bulletproof](Bulletproof.md), [Survivor](Survivor.md) and [Ring Of Deflection](Ring_Of_Deflection.md); with none of them this relic does nothing.",
+  "stats": [
+   [
+    "Range",
+    "25 m (2500 units) from the attacking enemy"
+   ],
+   [
+    "Block chance",
+    "x2, max 75%"
+   ]
+  ],
+  "details": [
+   "The distance is between you and the attacking enemy, so a far shooter's projectile does not count.",
+   "Unblockable damage can't be blocked.",
+   "A block also triggers the heal of [Ring Of Parrying](Ring_Of_Parrying.md)."
+  ],
+  "interactions": [
+   "[Bulletproof](Bulletproof.md), [Survivor](Survivor.md), [Ring Of Deflection](Ring_Of_Deflection.md) give the chance that this doubles.",
+   "[Ring Of Parrying](Ring_Of_Parrying.md): blocks heal."
+  ],
+  "code": [
+   "0x140cf93b0: player damage taken; attacker (DamagingC) is CrabEnemyC within 2500 -> 0x140d046c0(PS, near).",
+   "0x140d046c0: block chance = perk 12 + perk 76 + relic GetBuff(30); if near and HasRelic(7): x2; min 75."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfDeceit": {
+  "summary": "Effects that need 'high health' (over 75%) always count as active, for you and for enemies you hit.",
+  "effect": "\"High health\" means more than 75% of max health. With this relic every high-health check for your items passes:\n\n- [Vitality](Vitality.md): its damage bonus is always on.\n- [Crushing Blow](Crushing_Blow.md): every enemy counts as high health, so your damage is always x4.\n- [Liquid Core](Liquid_Core.md): breaking a rock always gives the max-health result, never the heal.",
+  "stats": [
+   [
+    "High health threshold",
+    "more than 75% of max health"
+   ]
+  ],
+  "details": [
+   "These are the only 3 high-health checks in the code."
+  ],
+  "interactions": [
+   "[Vitality](Vitality.md)",
+   "[Crushing Blow](Crushing_Blow.md)",
+   "[Liquid Core](Liquid_Core.md)"
+  ],
+  "code": [
+   "0x140c98980: high health = current > 0.75 x max.",
+   "0x140d055f0 / 0x140d07fe0: Vitality (perk 14) bonus if high health or HasRelic(6).",
+   "0x140d02fc0 ~0x140d03d74: Crushing Blow (relic 74): x4 if target high health or HasRelic(6), else x0.5.",
+   "0x140ca0bb0 ~0x140ca1495: Liquid Core (perk 11): heal unless high health or HasRelic(6)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfDestruction": {
+  "summary": "Destroying a rock refills your ability, resets your melee cooldown and reloads your weapons.",
+  "effect": "When any player destroys a destructible rock (rocks, crystals, cacti, nests and similar), **every player who owns this relic** gets:\n\n- the ability cooldown finished and all ability charges refilled,\n- the melee cooldown finished,\n- all weapons reloaded at once (a finished reload, so [Reload Arc](Reload_Arc.md) and other on-reload effects trigger).\n\nThe dash is not reset.",
+  "stats": [
+   [
+    "Trigger",
+    "any destructible destroyed by a player"
+   ],
+   [
+    "Resets",
+    "ability, melee, weapon clip"
+   ]
+  ],
+  "details": [
+   "Not for physics objects (barrels, landmines, pots) or Spore / Ultra mushrooms."
+  ],
+  "interactions": [
+   "[Destructibles](Destructibles.md)",
+   "[Reload Arc](Reload_Arc.md)",
+   "[Ring Of Healing](Ring_Of_Healing.md) adds more rocks to break."
+  ],
+  "notes": [
+   "Text says \"reset all cooldowns\"; the dash cooldown and item cooldowns (storms, auras) are not reset.",
+   "The client function was found through the vtable; the match is very likely but indirect."
+  ],
+  "code": [
+   "0x140ca0bb0: destructible destroyed; if DamagingC is a player, not physics-simulated, not Spore/Ultra mushroom: for every player with HasRelic(10) -> 0x140d625a0 (RPC ClientOnTriggeredRingOfDestruction).",
+   "0x140cf4d90 (PlayerC vtable 0x143148380+0x970): ability cooldown +0xA28 = 0.01, charges = max-1, melee cooldown +0xA44 = 0.01, then reload all weapons (0x140c98f20)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfGravity": {
+  "summary": "Your gravity is reduced to about 42% of normal (low-gravity movement).",
+  "effect": "Your gravity scale is set to **1.0** instead of the normal 2.4 (about 42% as strong). You fall slower and jumps go about 2.4x as high and last longer. Jump speed itself is unchanged.",
+  "stats": [
+   [
+    "Gravity scale",
+    "2.4 -> 1.0"
+   ],
+   [
+    "Flip height",
+    "5.3 m -> 12.8 m"
+   ],
+   [
+    "Time in the air",
+    "0.85 s -> 2.04 s"
+   ]
+  ],
+  "details": [
+   "The Heavy Crab [challenge modifier](Challenge_Modifiers.md) overrides it (gravity 2.4 x 1.15)."
+  ],
+  "interactions": [
+   "[Movement](Movement.md)",
+   "[Challenge Modifiers](Challenge_Modifiers.md): Heavy Crab cancels it."
+  ],
+  "code": [
+   "0x140cf48b0 (movement update): HasRelic(RingOfGravity=62) -> PlayerC+0x5C8 (gravity scale) = 1.0; afterwards Heavy Crab (challenge 26, 0x140cd0510) sets it to BaseGravityScale x 1.15. Player BaseGravityScale = 2.4 (data/player.json BP_C)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfHealing": {
+  "summary": "Each island spawns one extra Health Rock for you.",
+  "effect": "When an island is set up, **one extra Health Rock** spawns for every player who owns this relic, on top of the normal rocks. Breaking it heals (see [Destructibles](Destructibles.md)).",
+  "stats": [
+   [
+    "Extra Health Rocks",
+    "+1 per owner per island"
+   ]
+  ],
+  "details": [
+   "Health Rocks have no banned island types, so probably also on shop islands."
+  ],
+  "interactions": [
+   "[Ring Of Destruction](Ring_Of_Destruction.md), [Liquid Core](Liquid_Core.md): more rocks to break."
+  ],
+  "code": [
+   "0x140ce5a30: island setup; counts players with HasRelic(RingOfHealing=3) and spawns that many of LM HealthRock (+0x528) via 0x140cddb40."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfHealthyTurrets": {
+  "summary": "Your turrets have double health, so they last twice as long.",
+  "effect": "[Turrets](Turrets.md) you create get **double max health** (+100%, not the +200% the text says).\n\nTurrets lose 12.5% of their normal health every second on their own. That loss is based on the health before doubling, so a doubled turret lasts **about 16 s instead of 8 s** (if enemies don't hit it).",
+  "stats": [
+   [
+    "Turret health",
+    "x2"
+   ],
+   [
+    "Turret lifetime (no enemy damage)",
+    "about 8 s -> 16 s"
+   ]
+  ],
+  "details": [
+   "Turret health = base x (1 + 0.25 x island number), then x2."
+  ],
+  "interactions": [
+   "[Twin Ring](Twin_Ring.md): twice as many turrets.",
+   "Turret ability mods: [Mortar Turret](Mortar_Turret.md), [Wave Turret](Wave_Turret.md), [Beam Turret](Beam_Turret.md), [Sentry Turret](Sentry_Turret.md), [Sniper Turret](Sniper_Turret.md)."
+  ],
+  "notes": [
+   "Text says +200%; code doubles health (+100%). Not tested in game."
+  ],
+  "code": [
+   "0x140d1ddb0: turret init; health = HC base x (1 + 0.25 x CurrentIsland); decay per search tick (+0x2A8) = that x HealthReductionScale (0.125); then if owner HasRelic(5): health x2.",
+   "0x140d1d8e0: every SearchFrequency (1 s) the turret takes +0x2A8 damage."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfLuck": {
+  "summary": "Twelve chance-based perks and three totems succeed 1.75 times as often.",
+  "effect": "The success chance of these perks and totems is **multiplied by 1.75** (not +75 points): a 10% chance becomes 17.5%. 100% or more always succeeds.\n\nPerks: [Bounty Hunter](Bounty_Hunter.md), [Rare Treasure](Rare_Treasure.md), [Faulty Chests](Faulty_Chests.md), [Double Vision](Double_Vision.md), [Performance Bonus](Performance_Bonus.md), [Quality Shipments](Quality_Shipments.md) (only its first roll, not the Gigantic roll), [Charger](Charger.md), [Crystal Asteroids](Crystal_Asteroids.md), [Critical Arrow](Critical_Arrow.md), [Critical Blast](Critical_Blast.md), [Critical Lightning](Critical_Lightning.md), [Mega Crit](Mega_Crit.md).\n\n[Totems](Totems.md): Health totem 50% -> 87.5%, Chance and Gamble totems 33% -> 57.75%.",
+  "stats": [
+   [
+    "Chance multiplier",
+    "x1.75"
+   ],
+   [
+    "Health totem",
+    "50% -> 87.5%"
+   ],
+   [
+    "Chance / Gamble totem",
+    "33% -> 57.75%"
+   ]
+  ],
+  "details": [
+   "Not affected: other chance perks ([Driller](Driller.md), [Scavenger](Scavenger.md), [Streamer Loot](Streamer_Loot.md)), weapon and ability mod chances, crit chance, block chance, totem explode chance, relic chances such as [Barter Ring](Barter_Ring.md).",
+   "Only the owner's own rolls."
+  ],
+  "interactions": [
+   "[Lucky Shot](Lucky_Shot.md) and [Dice Shot](Dice_Shot.md) do the same job for weapon mods."
+  ],
+  "code": [
+   "0x140d14b30: perk RollChance with Ring of Luck: chance = buff x (1 + relic GetBuff(63)=0.75). Used via 0x140d077e0 (perks 44,96,102,89,52,59,57,103,23,87,108) and directly for perk 86 (0x140d04010).",
+   "0x140c93250: totem interact; xmm7 = 1 + GetBuff(63); 0x140d16040(chance, mult) for Health (50) and Chance/Gamble (33) totems."
+  ],
+  "confidence": "code",
+  "notes": [
+   "Text says \"all chance based perks and totems\"; only the 12 perks and 3 totems above use it."
+  ]
+ },
+ "DA_Relic_RingOfParrying": {
+  "summary": "Heal each time you parry or block; the heal grows with the island number.",
+  "effect": "A **parry** is a damaging enemy hit that lands during the 0.3 s after you start a dash: it is ignored. With this relic each parry **heals 20 x (1 + 0.2 x island number)**: 24 on island 1, 60 on island 10, 120 on island 25. Blocks from block chance count too and also heal.",
+  "stats": [
+   [
+    "Heal",
+    "20 x (1 + 0.2 x island number)"
+   ],
+   [
+    "Cooldown",
+    "0.5 s between heals"
+   ],
+   [
+    "Parry window",
+    "0.3 s after a dash starts"
+   ]
+  ],
+  "secondary": "The heal amount for the current island, 20 x (1 + 0.2 x island number).",
+  "details": [
+   "At most one heal every 0.5 s.",
+   "A dash only parries hits that deal damage. Hits that only add [status stacks](Status_Effects.md) (burning or freezing ground) still land and don't heal. Block chance can block those too.",
+   "Unblockable damage can't be parried or blocked.",
+   "The relic counts the total it healed.",
+   "It is a normal heal: [Amber Resin](Amber_Resin.md) raises it, the No Healing [challenge modifier](Challenge_Modifiers.md) blocks it."
+  ],
+  "interactions": [
+   "[Ring Of Confidence](Ring_Of_Confidence.md), [Ring Of Deflection](Ring_Of_Deflection.md), [Bulletproof](Bulletproof.md), [Survivor](Survivor.md): more blocks mean more heals."
+  ],
+  "code": [
+   "0x140cd19b0: heal = buff + CurrentIsland x buff x 0.2 (buff 20); also fills the SecondaryBuff text.",
+   "0x140cf7e60: on parry/block, if > 0.5 s since last: heal (vtable +0x948), AddAccumulatedBuff.",
+   "0x140cf93b0: called for dash parry (flag PlayerC+0x974, set by dash 0x140cf5530, cleared by 0.3 s timer) and for a successful block roll.",
+   "0x140cf946c: the dash parry is skipped if the hit's Damage <= 0 (block chance has no such check)",
+   "0x140cd6fb0 (level manager start): the loot list is copied from the save's unlocked lists (UCrabSG +0xE0 to +0x120); 0x140caa700 / 0x140cb9570 build those from the DA_Spawnables master lists, and this item is in none of them"
+  ],
+  "confidence": "code",
+  "notes": [
+   "**Can't be found in a run:** [loot](Loot.md) is rolled only from the game's own list of pickups, and this item is not in it. Confirmed in the running game's loot list (343 of the 349 mods, perks and relics are on it). See [Known Differences](Known_Differences.md#unused-or-unobtainable-content).",
+   "Text only mentions parries; code also heals on block-chance blocks. Not tested in game."
+  ]
+ },
+ "DA_Relic_RingOfProtection": {
+  "summary": "Status stacks you receive are cut to a quarter, and you cannot be frozen or stunned.",
+  "effect": "Debuff stacks of every hit you take (ice, fire, lightning, poison, arcane) are **multiplied by 0.25** and rounded, on top of the normal player stack rules (see [Status Effects](Status_Effects.md)). Small hits often round to 0.\n\nYou also **can't be frozen** by ice and **can't be stunned** by lightning (the stacks still do their damage).",
+  "stats": [
+   [
+    "Debuff stacks taken",
+    "x0.25 (rounded)"
+   ],
+   [
+    "Freeze",
+    "immune"
+   ],
+   [
+    "Lightning stun",
+    "immune"
+   ]
+  ],
+  "details": [
+   "With armor plates, stacks are halved by the armor first, then quartered by the ring.",
+   "Does not reduce damage."
+  ],
+  "interactions": [
+   "[Armor](Armor.md): halves stacks first."
+  ],
+  "code": [
+   "0x140cf93b0: if HasRelic(58): each FCrabDebuff stack = RoundToInt(stack x 0.25) (armor plates: RoundToInt(stack x 0.5) before).",
+   "0x140c996b0: freeze skipped if HasRelic(58); lightning stop-movement skipped if HasRelic(58)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfRegeneratingArmor": {
+  "summary": "Gain 1 armor plate at the start of every island.",
+  "effect": "Every time an island starts you gain **1 armor plate** (plus 2 with [Ring Of Reinforcement](Ring_Of_Reinforcement.md)); gaining a plate also repairs your top plate. Plates are capped at 6.",
+  "stats": [
+   [
+    "Plates per island",
+    "+1"
+   ],
+   [
+    "Plate cap",
+    "6"
+   ]
+  ],
+  "details": [
+   "Happens after [Ring Of Armor](Ring_Of_Armor.md) and [Ethereal Armor](Ethereal_Armor.md) in the same step."
+  ],
+  "interactions": [
+   "[Ring Of Armor](Ring_Of_Armor.md)",
+   "[Ring Of Reinforcement](Ring_Of_Reinforcement.md)",
+   "[Tempered](Tempered.md): stronger plates"
+  ],
+  "notes": [
+   "Probably also on shop islands (no island-type check found)."
+  ],
+  "code": [
+   "0x140cc9d30: HasRelic(57) -> AddArmorPlates(1) (0x140cf2bc0 -> 0x140c77af0, capped at HC+0xBC = 6)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfRocketJumping": {
+  "summary": "Your own big explosions near you launch you into the air.",
+  "effect": "When one of your own projectiles explodes with a radius **over 4 m (400 units)** and you are within **10 m (1000 units)** of it, you are launched at **75 m/s (7500 units/s)**, aimed from the explosion at a point 2.5 m above you (mostly up and away).",
+  "stats": [
+   [
+    "Min explosion radius",
+    "over 4 m (400 units)"
+   ],
+   [
+    "Max distance to you",
+    "10 m (1000 units)"
+   ],
+   [
+    "Launch speed",
+    "75 m/s (7500 units/s)"
+   ]
+  ],
+  "details": [
+   "Only your own projectiles; teammates' explosions don't launch you.",
+   "Uses the projectile's own radius (after [Splash Damage](Splash_Damage.md)'s +500), not the [AOE Ring](AOE_Ring.md) / [Magnify](Magnify.md) radius.",
+   "The relic itself deals no damage to you.",
+   "Must be [unlocked](Unlocks.md) before it can drop."
+  ],
+  "interactions": [
+   "[Splash Damage](Splash_Damage.md): turns normal hits into 500-radius explosions, so they can launch you.",
+   "[Explosions](Explosions.md)"
+  ],
+  "notes": [
+   "Whether you take damage from your own explosion is decided elsewhere (see [Explosions](Explosions.md))."
+  ],
+  "code": [
+   "0x140d46990 (projectile explode): if radius (+0x318) > 400 and owner PlayerC's PS HasRelic(11) and owner within 1000 of the explosion: dir = normalize(owner + (0,0,250) - center); 0x140cfbf60 launch x7500 (LaunchCharacter, override XY and Z)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfSwiftness": {
+  "summary": "+150% movement speed (x2.5 with nothing else).",
+  "effect": "Adds **+1.5** to your movement speed multiplier: on its own you move **2.5x** as fast (slides too). The multiplier is 1 + [Speed Demon](Speed_Demon.md) + 1.5 - [Weightlifter](Weightlifter.md) - [Ring Of Tankiness](Ring_Of_Tankiness.md) - [Hoarder Backpack](Hoarder_Backpack.md), at least 0.01.",
+  "stats": [
+   [
+    "Movement speed",
+    "+150% (additive)"
+   ]
+  ],
+  "details": [
+   "While a Banana speed boost is active your speed is set to x2.5 and this bonus is ignored."
+  ],
+  "interactions": [
+   "[Speed Is Power](Speed_Is_Power.md) gives damage for the bonus speed.",
+   "[Ring Of Tankiness](Ring_Of_Tankiness.md)'s -0.5 is cancelled by it."
+  ],
+  "code": [
+   "0x140d074f0: speed multiplier = max(0.01, 1 + perk 35 + relic GetBuff(61)=1.5 - perk 33 debuff - relic 73 debuff - relic 79 debuff x item count).",
+   "0x140cf48b0: walk speed factor x multiplier unless banana active (then x2.5 only).",
+   "0x140d055f0 / 0x140d07e70: Speed Is Power uses the same multiplier."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_RingOfVigor": {
+  "summary": "+4% max health multiplier after every Arena island you clear.",
+  "effect": "Each time you clear an **Arena** island, your max health multiplier goes up by **0.04** for the rest of the run. Other island types (Horde, Demolition, Elite, Boss...) give nothing.",
+  "stats": [
+   [
+    "Per Arena island",
+    "+0.04 max health multiplier"
+   ]
+  ],
+  "details": [
+   "The gain adds to the other max health multiplier bonuses such as [Banana](Banana.md) (see [Health](Health.md)).",
+   "Only grows while you own it; the relic shows the total gained."
+  ],
+  "interactions": [
+   "[Health](Health.md)"
+  ],
+  "code": [
+   "0x140cc8fb0 (island cleared, per player): if island type == Arena(4) and HasRelic(2): 0x140d02940(PS, 0.04) adds to MaxHealthMultiplier (PS+0x39C), 0x140d0a2f0 recalculates max health, AddAccumulatedBuff(2, 4)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_SweetSpot": {
+  "summary": "Your area damage and weapon hits no longer lose damage with distance.",
+  "effect": "Removes both kinds of distance falloff from your damage:\n\n- **Explosion falloff**: area hits (radius over 2 m) normally drop from full damage within 1 m to 25% damage (50% knockback) at the edge. With Sweet Spot everything inside takes full damage.\n- **Weapon range falloff**: bullets normally lose up to 50% damage at long range. With Sweet Spot they keep full damage.",
+  "stats": [
+   [
+    "Explosion edge damage",
+    "25% -> 100%"
+   ],
+   [
+    "Long range weapon damage",
+    "50% -> 100%"
+   ]
+  ],
+  "details": [
+   "Only your own damage, not Hazard damage.",
+   "Must be [unlocked](Unlocks.md) before it can drop."
+  ],
+  "interactions": [
+   "[AOE Ring](AOE_Ring.md), [Magnify](Magnify.md): bigger areas with full damage everywhere.",
+   "[Fast Shot](Fast_Shot.md): its falloff range bonus no longer matters.",
+   "[Explosions](Explosions.md), [Damage](Damage.md)"
+  ],
+  "code": [
+   "0x140d0fc30: HasRelic(SweetSpot=59) clears the 'radius > 199' falloff flag and the weapon falloff factor; falloff code: damage lerp to x0.25 (knockback x0.5) from 100 units to radius; weapon falloff: up to -50% between weapon Min/Max falloff distance (squared, set in 0x140d51829)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_Thrusters": {
+  "summary": "Using melee boosts you forward (at most once per second).",
+  "effect": "When you use your [melee](Melee.md) weapon you are launched **35 m/s (3500 units/s) forward** (where your crab faces) and **15 m/s (1500 units/s) up**, added to the weapon's own lunge. At most once per second.",
+  "stats": [
+   [
+    "Forward speed",
+    "+35 m/s (3500 units/s)"
+   ],
+   [
+    "Upward speed",
+    "+15 m/s (1500 units/s)"
+   ],
+   [
+    "Cooldown",
+    "1 s"
+   ]
+  ],
+  "details": [
+   "Horizontal speed is added; vertical speed is replaced.",
+   "Example: the [Katana](Katana.md) lunges 2500 forward / 2000 up, with Thrusters 6000 / 3500."
+  ],
+  "interactions": [
+   "[Melee](Melee.md), [Movement](Movement.md)"
+  ],
+  "code": [
+   "0x140cf72c0 (melee): if HasRelic(12) and > 1 s since last boost (+0xA40): add 3500 / 1500 to MeleeDA LaunchSpeed (+0x100) / LaunchHeight (+0x104); launch along control direction (LaunchCharacter, XY add, Z override)."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_TonysAmulet": {
+  "summary": "Shops have 4 more items for sale.",
+  "effect": "Each [shop](Shop.md) has **4 more pedestals**. Base count is 7 + 2 per player (+ [Special Delivery](Special_Delivery.md)), so a solo shop goes from 9 to 13 items.",
+  "stats": [
+   [
+    "Extra shop items",
+    "+4 per owner"
+   ]
+  ],
+  "details": [
+   "In multiplayer every owner adds 4."
+  ],
+  "interactions": [
+   "[Special Delivery](Special_Delivery.md) also adds shop items."
+  ],
+  "code": [
+   "0x140ce4bb0: pedestals = 7 + per player (round(perk 25 buff) + 2 + 4 x HasRelic(TonysAmulet=23))."
+  ],
+  "confidence": "code"
+ },
+ "DA_Relic_TwinRing": {
+  "summary": "Every turret your ability creates is spawned twice.",
+  "effect": "Every [turret](Turrets.md) made by your ability mods ([Sentry Turret](Sentry_Turret.md), [Sniper Turret](Sniper_Turret.md), [Mortar Turret](Mortar_Turret.md), [Wave Turret](Wave_Turret.md), [Beam Turret](Beam_Turret.md)) is **spawned twice**.",
+  "stats": [
+   [
+    "Turrets",
+    "x2"
+   ]
+  ],
+  "details": [
+   "Turrets are capped at 75 alive game-wide."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md): both turrets get double health."
+  ],
+  "code": [
+   "0x140d46990 ~0x140d48ad7: list of turret classes from ability mods 36,37,59,60,61; if owner HasRelic(TwinRing=72) the list is appended to itself; each entry spawned by 0x140d1bde0."
+  ],
+  "confidence": "code"
+ }
+}

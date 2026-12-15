@@ -1,0 +1,201 @@
+[
+ {
+  "id": "DA_Cosmetics",
+  "path": "Blueprint/DataAsset/DA_Cosmetics",
+  "class": "CrabCosmeticsDA",
+  "CrabSkins": [
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Default"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Blue Ice"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Snow"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Flow"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Iridescent"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Pink"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Aqua"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Watermelon"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Tiger"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Blue Tiger"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Red Tiger"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Glimmer"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Silver"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Emerald"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Ruby"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Jet Black"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Sapphire"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Chemical"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Grid"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Cheetah"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Geometric"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Orange"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Purple Tiger"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Regal"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Warped"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Waves"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Amber"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Gold"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Swirl"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Jelly"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Obsidian"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Hot Rod"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Toxic"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Festive"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Ocean"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Fake Gold"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Kaleidoscopic"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Prismatic"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Focus"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Vibrations"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Chrome"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Vampire"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Heat"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Reptile"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Damascus"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Current"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Butter"
+   },
+   {
+    "CosmeticType": "CrabSkin",
+    "CosmeticName": "Nebula"
+   }
+  ]
+ }
+]

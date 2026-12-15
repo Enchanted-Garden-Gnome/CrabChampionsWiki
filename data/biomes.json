@@ -1,0 +1,651 @@
+[
+ {
+  "id": "DA_Biome_Arctic",
+  "path": "Blueprint/DataAsset/DA_Biome_Arctic",
+  "class": "CrabBiomeDA",
+  "Biome": "Arctic",
+  "ArenaIslands": [
+   {
+    "IslandName": "Arctic_Arena_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_C",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_D",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_E",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_F",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_G",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_H",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Elite_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Horde_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_I",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_J",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_K",
+    "SpawnWeight": 1
+   }
+  ],
+  "HordeIslands": [
+   {
+    "IslandName": "Arctic_Horde_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Horde_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_K",
+    "SpawnWeight": 1
+   }
+  ],
+  "ParkourIslands": [],
+  "ShopIslands": [
+   {
+    "IslandName": "Tropical_Shop",
+    "SpawnWeight": 1
+   }
+  ],
+  "EliteIslands": [
+   {
+    "IslandName": "Arctic_Elite_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Arctic_Arena_B",
+    "SpawnWeight": 1
+   }
+  ],
+  "Enemies": [
+   "BP_Enemy_BossAnt",
+   "BP_Enemy_BossSkull",
+   "BP_Enemy_IceCrab",
+   "BP_Enemy_BlockerCrab",
+   "BP_Enemy_ChaoticGrub",
+   "BP_Enemy_EnragedGrub",
+   "BP_Enemy_EliteBarrelSkull",
+   "BP_Enemy_EliteIceSkull",
+   "BP_Enemy_EliteLightningCrab",
+   "BP_Enemy_GrenadeCrab",
+   "BP_Enemy_LauncherCrab",
+   "BP_Enemy_IcePumpkin",
+   "BP_Enemy_ShotgunCrab",
+   "BP_Enemy_Skull",
+   "BP_Enemy_BlockerSkull",
+   "BP_Enemy_LaserSkull",
+   "BP_Enemy_SniperCrab",
+   "BP_Enemy_IceAnt",
+   "BP_Enemy_IceSkull",
+   "BP_Enemy_IceSlug",
+   "BP_Enemy_LaserCrab",
+   "BP_Enemy_MinigunCrab",
+   "BP_Enemy_HomingGrub",
+   "BP_Enemy_HammerCrab",
+   "BP_Enemy_Slug",
+   "BP_Enemy_EliteBeamSkull",
+   "BP_Enemy_AncientRock"
+  ],
+  "CombatDestructibles": [
+   "BP_Destructible_EnergyRingRock",
+   "BP_Destructible_IceRock"
+  ],
+  "RewardDestructibles": [
+   "BP_Destructible_MediumCrystal",
+   "BP_Destructible_MegaCrystal",
+   "BP_Destructible_ChallengeCrystal",
+   "BP_Destructible_MegaChallengeCrystal",
+   "BP_Destructible_HealthRock",
+   "BP_Destructible_MaxHealthRock"
+  ],
+  "PhysicsDestructibles": [
+   "BP_Destructible_ExplosiveBarrel",
+   "BP_Destructible_ChaoticBarrel"
+  ],
+  "UnderwaterSpeedMultiplier": 0.75,
+  "UnderwaterDebuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  }
+ },
+ {
+  "id": "DA_Biome_Desert",
+  "path": "Blueprint/DataAsset/DA_Biome_Desert",
+  "class": "CrabBiomeDA",
+  "Biome": "Desert",
+  "ArenaIslands": [
+   {
+    "IslandName": "Desert_Arena_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_C",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_D",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_E",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_F",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_G",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_H",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_I",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_J",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_K",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_L",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_M",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_N",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_O",
+    "SpawnWeight": 1
+   }
+  ],
+  "HordeIslands": [
+   {
+    "IslandName": "Desert_Horde_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_L",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_O",
+    "SpawnWeight": 1
+   }
+  ],
+  "ParkourIslands": [],
+  "ShopIslands": [
+   {
+    "IslandName": "Tropical_Shop",
+    "SpawnWeight": 1
+   }
+  ],
+  "EliteIslands": [
+   {
+    "IslandName": "Desert_Arena_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_I",
+    "SpawnWeight": 1
+   }
+  ],
+  "Enemies": [
+   "BP_Enemy_Ant",
+   "BP_Enemy_BossAnt",
+   "BP_Enemy_BossSkull",
+   "BP_Enemy_Crab",
+   "BP_Enemy_Grub",
+   "BP_Enemy_ChaoticGrub",
+   "BP_Enemy_EnragedGrub",
+   "BP_Enemy_EliteFireCrab",
+   "BP_Enemy_EliteFireSkull",
+   "BP_Enemy_EliteBarrelSkull",
+   "BP_Enemy_EliteLightningCrab",
+   "BP_Enemy_ElitePoisonGrub",
+   "BP_Enemy_ElitePumpkin",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_GrenadeCrab",
+   "BP_Enemy_LauncherCrab",
+   "BP_Enemy_LightningCrab",
+   "BP_Enemy_PoisonCrab",
+   "BP_Enemy_Pufferfish",
+   "BP_Enemy_Pumpkin",
+   "BP_Enemy_ShotgunCrab",
+   "BP_Enemy_Skull",
+   "BP_Enemy_BlockerSkull",
+   "BP_Enemy_LaserSkull",
+   "BP_Enemy_Slug",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_SniperCrab",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_FireAnt",
+   "BP_Enemy_FireSkull",
+   "BP_Enemy_LightningSkull",
+   "BP_Enemy_LightningSlug",
+   "BP_Enemy_LightningAnt",
+   "BP_Enemy_PoisonSlug",
+   "BP_Enemy_PoisonSkull",
+   "BP_Enemy_PoisonAnt",
+   "BP_Enemy_LaserCrab",
+   "BP_Enemy_MinigunCrab",
+   "BP_Enemy_HomingGrub",
+   "BP_Enemy_Limpet",
+   "BP_Enemy_Starfish",
+   "BP_Enemy_Scorpion",
+   "BP_Enemy_HammerCrab",
+   "BP_Enemy_Hornet",
+   "BP_Enemy_EliteHornet",
+   "BP_Enemy_MiniScorpion",
+   "BP_Enemy_EliteRammingGrub",
+   "BP_Enemy_BarrageSkull",
+   "BP_Enemy_EliteBeamSkull",
+   "BP_Enemy_FloatingSkull",
+   "BP_Enemy_AncientRock"
+  ],
+  "CombatDestructibles": [
+   "BP_Destructible_Cactus",
+   "BP_Destructible_ResinHornet",
+   "BP_Destructible_LightningRock"
+  ],
+  "RewardDestructibles": [
+   "BP_Destructible_MediumCrystal",
+   "BP_Destructible_MegaCrystal",
+   "BP_Destructible_ChallengeCrystal",
+   "BP_Destructible_MegaChallengeCrystal",
+   "BP_Destructible_HealthRock",
+   "BP_Destructible_MaxHealthRock"
+  ],
+  "PhysicsDestructibles": [
+   "BP_Destructible_ExplosiveBarrel",
+   "BP_Destructible_ChaoticBarrel",
+   "BP_Destructible_Pot"
+  ],
+  "UnderwaterSpeedMultiplier": 0.75,
+  "UnderwaterDebuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  }
+ },
+ {
+  "id": "DA_Biome_Tropical",
+  "path": "Blueprint/DataAsset/DA_Biome_Tropical",
+  "class": "CrabBiomeDA",
+  "Biome": "Tropical",
+  "ArenaIslands": [
+   {
+    "IslandName": "Tropical_Arena_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_C",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_D",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_E",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_F",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_G",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_H",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_I",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_J",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_K",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_L",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Horde_C",
+    "SpawnWeight": 1
+   }
+  ],
+  "HordeIslands": [
+   {
+    "IslandName": "Tropical_Horde_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Horde_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Horde_C",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_K",
+    "SpawnWeight": 1
+   }
+  ],
+  "ParkourIslands": [],
+  "ShopIslands": [
+   {
+    "IslandName": "Tropical_Shop",
+    "SpawnWeight": 1
+   }
+  ],
+  "EliteIslands": [
+   {
+    "IslandName": "Tropical_Elite_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Tropical_Arena_B",
+    "SpawnWeight": 1
+   }
+  ],
+  "Enemies": [
+   "BP_Enemy_Ant",
+   "BP_Enemy_BossAnt",
+   "BP_Enemy_BossSkull",
+   "BP_Enemy_Crab",
+   "BP_Enemy_BlockerCrab",
+   "BP_Enemy_Grub",
+   "BP_Enemy_ChaoticGrub",
+   "BP_Enemy_EnragedGrub",
+   "BP_Enemy_EliteFireCrab",
+   "BP_Enemy_EliteFireSkull",
+   "BP_Enemy_EliteBarrelSkull",
+   "BP_Enemy_EliteLightningCrab",
+   "BP_Enemy_ElitePoisonGrub",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_GrenadeCrab",
+   "BP_Enemy_LauncherCrab",
+   "BP_Enemy_LightningCrab",
+   "BP_Enemy_PoisonCrab",
+   "BP_Enemy_Pufferfish",
+   "BP_Enemy_Pumpkin",
+   "BP_Enemy_ShotgunCrab",
+   "BP_Enemy_Skull",
+   "BP_Enemy_BlockerSkull",
+   "BP_Enemy_LaserSkull",
+   "BP_Enemy_Slug",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_SniperCrab",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_FireAnt",
+   "BP_Enemy_FireSkull",
+   "BP_Enemy_LightningSkull",
+   "BP_Enemy_LightningSlug",
+   "BP_Enemy_LightningAnt",
+   "BP_Enemy_PoisonSlug",
+   "BP_Enemy_PoisonSkull",
+   "BP_Enemy_PoisonAnt",
+   "BP_Enemy_LaserCrab",
+   "BP_Enemy_MinigunCrab",
+   "BP_Enemy_HomingGrub",
+   "BP_Enemy_Limpet",
+   "BP_Enemy_Starfish",
+   "BP_Enemy_HammerCrab",
+   "BP_Enemy_EliteRammingGrub",
+   "BP_Enemy_BarrageSkull",
+   "BP_Enemy_EliteBeamSkull",
+   "BP_Enemy_EliteLandmineLimpet",
+   "BP_Enemy_FloatingSkull",
+   "BP_Enemy_AncientRock"
+  ],
+  "CombatDestructibles": [
+   "BP_Destructible_EnergyRingRock",
+   "BP_Destructible_FireRock"
+  ],
+  "RewardDestructibles": [
+   "BP_Destructible_MediumCrystal",
+   "BP_Destructible_MegaCrystal",
+   "BP_Destructible_ChallengeCrystal",
+   "BP_Destructible_MegaChallengeCrystal",
+   "BP_Destructible_HealthRock",
+   "BP_Destructible_MaxHealthRock"
+  ],
+  "PhysicsDestructibles": [
+   "BP_Destructible_ExplosiveBarrel",
+   "BP_Destructible_ChaoticBarrel"
+  ],
+  "UnderwaterSpeedMultiplier": 0.75,
+  "UnderwaterDebuff": {
+   "DebuffType": "None",
+   "DebuffStack": 0
+  }
+ },
+ {
+  "id": "DA_Biome_Volcanic",
+  "path": "Blueprint/DataAsset/DA_Biome_Volcanic",
+  "class": "CrabBiomeDA",
+  "Biome": "Volcanic",
+  "ArenaIslands": [
+   {
+    "IslandName": "Volcanic_Arena_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_B",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_C",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_D",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_E",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_F",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_G",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_H",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_I",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_J",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Desert_Arena_N",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_K",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_L",
+    "SpawnWeight": 1
+   }
+  ],
+  "HordeIslands": [
+   {
+    "IslandName": "Volcanic_Horde_A",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Horde_B",
+    "SpawnWeight": 1
+   }
+  ],
+  "ParkourIslands": [],
+  "ShopIslands": [
+   {
+    "IslandName": "Tropical_Shop",
+    "SpawnWeight": 1
+   }
+  ],
+  "EliteIslands": [
+   {
+    "IslandName": "Volcanic_Arena_E",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_H",
+    "SpawnWeight": 1
+   },
+   {
+    "IslandName": "Volcanic_Arena_J",
+    "SpawnWeight": 1
+   }
+  ],
+  "Enemies": [
+   "BP_Enemy_Ant",
+   "BP_Enemy_BossAnt",
+   "BP_Enemy_BossSkull",
+   "BP_Enemy_Crab",
+   "BP_Enemy_BlockerCrab",
+   "BP_Enemy_Grub",
+   "BP_Enemy_ChaoticGrub",
+   "BP_Enemy_EnragedGrub",
+   "BP_Enemy_EliteFireCrab",
+   "BP_Enemy_EliteFireSkull",
+   "BP_Enemy_EliteBarrelSkull",
+   "BP_Enemy_EliteLightningCrab",
+   "BP_Enemy_ElitePoisonGrub",
+   "BP_Enemy_ElitePumpkin",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_GrenadeCrab",
+   "BP_Enemy_LauncherCrab",
+   "BP_Enemy_LightningCrab",
+   "BP_Enemy_PoisonCrab",
+   "BP_Enemy_Pufferfish",
+   "BP_Enemy_FirePumpkin",
+   "BP_Enemy_ShotgunCrab",
+   "BP_Enemy_Skull",
+   "BP_Enemy_BlockerSkull",
+   "BP_Enemy_LaserSkull",
+   "BP_Enemy_Slug",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_SniperCrab",
+   "BP_Enemy_FireSlug",
+   "BP_Enemy_FireCrab",
+   "BP_Enemy_FireAnt",
+   "BP_Enemy_FireSkull",
+   "BP_Enemy_LightningSkull",
+   "BP_Enemy_LightningSlug",
+   "BP_Enemy_LightningAnt",
+   "BP_Enemy_PoisonSlug",
+   "BP_Enemy_PoisonSkull",
+   "BP_Enemy_PoisonAnt",
+   "BP_Enemy_LaserCrab",
+   "BP_Enemy_MinigunCrab",
+   "BP_Enemy_HomingGrub",
+   "BP_Enemy_Limpet",
+   "BP_Enemy_Starfish",
+   "BP_Enemy_HammerCrab",
+   "BP_Enemy_EliteRammingGrub",
+   "BP_Enemy_BarrageSkull",
+   "BP_Enemy_EliteBeamSkull",
+   "BP_Enemy_EliteLandmineLimpet",
+   "BP_Enemy_FloatingSkull",
+   "BP_Enemy_AncientRock"
+  ],
+  "CombatDestructibles": [
+   "BP_Destructible_BlackHoleRock",
+   "BP_Destructible_EnergyRingRock",
+   "BP_Destructible_FireRock"
+  ],
+  "RewardDestructibles": [
+   "BP_Destructible_MediumCrystal",
+   "BP_Destructible_MegaCrystal",
+   "BP_Destructible_ChallengeCrystal",
+   "BP_Destructible_MegaChallengeCrystal",
+   "BP_Destructible_HealthRock",
+   "BP_Destructible_MaxHealthRock"
+  ],
+  "PhysicsDestructibles": [
+   "BP_Destructible_ExplosiveBarrel",
+   "BP_Destructible_ChaoticBarrel"
+  ],
+  "UnderwaterSpeedMultiplier": 0.75,
+  "UnderwaterDebuff": {
+   "DebuffType": "Fire",
+   "DebuffStack": 15
+  }
+ }
+]

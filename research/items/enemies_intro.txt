@@ -1,0 +1,19 @@
+Enemies are everything that fights you on the islands. Each [biome](Biomes.md) has its own enemy list, and the game builds every wave from it with a point budget (see [Enemy Spawning](Enemy_Spawning.md)). All enemies get more health and damage as the run goes on (see [Enemy Scaling](Enemy_Scaling.md)).
+
+**Families.** Most enemies are variants of a few body types: **crabs** (melee crabs and crab gunners), **skulls** (floating shooters), **ants** (small ranged bugs), **grubs** (rammers and sprayers), **slugs** and the **Pufferfish** (they explode when close), **pumpkins** (floating, may release mini pumpkins), plus limpets, hornets, scorpions, the starfish and the Ancient Rock. Elemental variants (Fire, Ice, Lightning, Poison) add that [status effect](Status_Effects.md)'s stacks to every hit.
+
+**Categories.**
+
+| Category | Spawn cost | First island in a biome | Base crystals | Examples |
+|---|---|---|---|---|
+| Easy | 30–50 | 1 | 1 | [Crab](Crab_Enemy.md), [Slug](Slug.md), [Blocker Crab](Blocker_Crab.md) |
+| Medium | 100–400 | 2 | 3 | [Skull](Skull.md), [Ant](Ant.md), [Pumpkin](Pumpkin.md) |
+| Hard | 800–850 | 2–3 | 15 | gun crabs, elemental skulls and ants, [Scorpion](Scorpion.md) |
+| Elite | 1,750 | elite islands | 125 | see [Elite Enemies](Elite_Enemies.md) |
+| Boss | 2,150 | boss islands | 250 | [King Skull](King_Skull.md), [Giant Ant](Giant_Ant.md) – see [Bosses](Bosses.md) |
+
+**Lesser enemies** are summoned by other enemies; they drop nothing and you do not have to kill them to finish an island. Enemies can also spawn with a random [buff](Enemy_Buffs.md) on higher difficulties. Their attacks are explained on [Enemy Attacks](Enemy_Attacks.md).
+
+**Reading an enemy page.** All damage numbers are base values: every hit and the status stacks it adds are multiplied by the [enemy damage multiplier](Enemy_Scaling.md#damage) (0.73 on island 1, about 7.2 on island 28). Health is shown for a solo run without modifiers. An attack's *weight* is how often the enemy picks it compared with its other attacks (5,000 or more means "always, when in range"). *Timing* is how long after the start of the attack the hit or the first shot comes: this is your time to react (times read from the game's animations). "Walk speed" is the data value; enemies really move at half of it until you [loop](Looping.md).
+
+Special enemies: the [Immortal Snail](Immortal_Snail.md) (cannot die, kills on touch; only with some modifiers) and the [Target Dummy](Target_Dummy.md) in the lobby.

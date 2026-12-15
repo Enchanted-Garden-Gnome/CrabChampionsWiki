@@ -1,0 +1,252 @@
+[
+ {
+  "id": "DA_AOE_AncientRock_Slam",
+  "path": "Blueprint/Enemy/AncientRock/DA_AOE_AncientRock_Slam",
+  "class": "CrabAOEDA",
+  "Radius": 3000,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_BlockerCrab_Melee_L",
+  "path": "Blueprint/Enemy/Crab/Blocker/DA_AOE_BlockerCrab_Melee_L",
+  "class": "CrabAOEDA",
+  "Radius": 400,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 2500,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_BlockerCrab_Melee_R",
+  "path": "Blueprint/Enemy/Crab/Blocker/DA_AOE_BlockerCrab_Melee_R",
+  "class": "CrabAOEDA",
+  "Radius": 400,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 2500,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_Crab_Melee_L",
+  "path": "Blueprint/Enemy/Crab/DA_AOE_Crab_Melee_L",
+  "class": "CrabAOEDA",
+  "Radius": 400,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 2500,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_Crab_Melee_R",
+  "path": "Blueprint/Enemy/Crab/DA_AOE_Crab_Melee_R",
+  "class": "CrabAOEDA",
+  "Radius": 400,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 2500,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_EliteFireCrab_LaunchLand",
+  "path": "Blueprint/Enemy/Crab/Elite/Fire/DA_AOE_EliteFireCrab_LaunchLand",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 50,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_EnemyEnergyRing"
+ },
+ {
+  "id": "DA_AOE_EliteFireCrab_Melee",
+  "path": "Blueprint/Enemy/Crab/Elite/Fire/DA_AOE_EliteFireCrab_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 750,
+  "Damage": 50,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_EliteLightningCrab_Melee",
+  "path": "Blueprint/Enemy/Crab/Elite/Lightning/DA_AOE_EliteLightningCrab_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 750,
+  "Damage": 50,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_EliteRammingGrub",
+  "path": "Blueprint/Enemy/Grub/Elite/Ramming/DA_AOE_EliteRammingGrub",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 30,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_EnemyEnergyRing"
+ },
+ {
+  "id": "DA_AOE_EliteRammingGrub_Melee",
+  "path": "Blueprint/Enemy/Grub/Elite/Ramming/DA_AOE_EliteRammingGrub_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 1500,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_FireSlug_ProximityExplosion",
+  "path": "Blueprint/Enemy/Slug/Fire/DA_AOE_FireSlug_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 3000,
+  "Damage": 75,
+  "DamageType": "Radial",
+  "KnockbackStrength": 6000,
+  "DamageAreaToSpawn": "BP_DamageArea_FireSlug"
+ },
+ {
+  "id": "DA_AOE_Grub_ProximityExplosion",
+  "path": "Blueprint/Enemy/Grub/DA_AOE_Grub_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 1500,
+  "Damage": 30,
+  "DamageType": "Radial",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_Grub_Ram",
+  "path": "Blueprint/Enemy/Grub/DA_AOE_Grub_Ram",
+  "class": "CrabAOEDA",
+  "Radius": 400,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_HomingGrub_Melee",
+  "path": "Blueprint/Enemy/Grub/Homing/DA_AOE_HomingGrub_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_IcePumpkin",
+  "path": "Blueprint/Enemy/Pumpkin/Ice/DA_AOE_IcePumpkin",
+  "class": "CrabAOEDA",
+  "Radius": 4000,
+  "Damage": 50,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_IceSlug_ProximityExplosion",
+  "path": "Blueprint/Enemy/Slug/Ice/DA_AOE_IceSlug_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 3000,
+  "Damage": 75,
+  "DamageType": "Radial",
+  "KnockbackStrength": 6000,
+  "DamageAreaToSpawn": "BP_DamageArea_IceSlug"
+ },
+ {
+  "id": "DA_AOE_ImmortalSnail_Ram",
+  "path": "Blueprint/Enemy/Slug/ImmortalSnail/DA_AOE_ImmortalSnail_Ram",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 100000000,
+  "DamageType": "Radial",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_LightningSlug_ProximityExplosion",
+  "path": "Blueprint/Enemy/Slug/Lightning/DA_AOE_LightningSlug_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 1500,
+  "Damage": 40,
+  "DamageType": "Radial",
+  "KnockbackStrength": 3000,
+  "DamageAreaToSpawn": "BP_DamageArea_LightningSlug"
+ },
+ {
+  "id": "DA_AOE_MiniScorpion_Melee",
+  "path": "Blueprint/Enemy/Scorpion/Mini/DA_AOE_MiniScorpion_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 500,
+  "Damage": 30,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_MiniScorpion"
+ },
+ {
+  "id": "DA_AOE_PoisonSlug_ProximityExplosion",
+  "path": "Blueprint/Enemy/Slug/Poison/DA_AOE_PoisonSlug_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 3000,
+  "Damage": 75,
+  "DamageType": "Radial",
+  "KnockbackStrength": 6000,
+  "DamageAreaToSpawn": "BP_DamageArea_PoisonSlug"
+ },
+ {
+  "id": "DA_AOE_Pufferfish_ProximityExplosion",
+  "path": "Blueprint/Enemy/Pufferfish/DA_AOE_Pufferfish_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 2000,
+  "Damage": 50,
+  "DamageType": "Radial",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_Scorpion_Melee",
+  "path": "Blueprint/Enemy/Scorpion/DA_AOE_Scorpion_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": "BP_DamageArea_Scorpion"
+ },
+ {
+  "id": "DA_AOE_Slug_ProximityExplosion",
+  "path": "Blueprint/Enemy/Slug/DA_AOE_Slug_ProximityExplosion",
+  "class": "CrabAOEDA",
+  "Radius": 1500,
+  "Damage": 30,
+  "DamageType": "Radial",
+  "KnockbackStrength": 3000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_SniperCrab_Melee",
+  "path": "Blueprint/Enemy/Crab/Sniper/DA_AOE_SniperCrab_Melee",
+  "class": "CrabAOEDA",
+  "Radius": 1000,
+  "Damage": 40,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ },
+ {
+  "id": "DA_AOE_Starfish_LaunchLand",
+  "path": "Blueprint/Enemy/Starfish/DA_AOE_Starfish_LaunchLand",
+  "class": "CrabAOEDA",
+  "Radius": 750,
+  "Damage": 15,
+  "DamageType": "Melee",
+  "KnockbackStrength": 5000,
+  "DamageAreaToSpawn": null
+ }
+]

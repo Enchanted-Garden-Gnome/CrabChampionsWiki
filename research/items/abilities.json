@@ -1,0 +1,574 @@
+{
+ "DA_Ability_Grenade": {
+  "summary": "A grenade that flies in an arc and explodes after 2.5 s or on impact.",
+  "effect": "Throws a grenade from your claw. It falls with gravity, so the game aims it 6 m (600 units) above the point 50 m in front of your camera. It explodes when it hits an enemy or something solid, or after 2.5 s at the latest.\n\nThe explosion deals **250** damage to every enemy within **15 m** (1500 units) that it can see (walls block it), with the usual [explosion falloff](Explosions.md#falloff) (full within 1 m, 25% at the edge).\n\nThe Grenade is the only ability you have from the start; all others must be unlocked.",
+  "stats": [
+   [
+    "Cooldown",
+    "6 s"
+   ],
+   [
+    "Damage",
+    "250 (explosion)"
+   ],
+   [
+    "Explosion radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Speed",
+    "85 m/s (8500 units/s), gravity x1.2"
+   ],
+   [
+    "Fuse",
+    "2.5 s (explodes earlier on impact)"
+   ],
+   [
+    "Collision size",
+    "0.33 m radius"
+   ],
+   [
+    "Aiming",
+    "Claw: thrown from your claw, aimed 6 m above the point 50 m ahead"
+   ],
+   [
+    "Delay",
+    "0.2 s after pressing (throw animation)"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Available from the start"
+   ]
+  ],
+  "details": [
+   "Explosion needs line of sight to the target (bExplosionLOSCheck).",
+   "Uses the loud hit sound (HitmarkerType Loud)."
+  ],
+  "interactions": [
+   "[Bouncing Explosion](Bouncing_Explosion.md) adds bounces and extra gravity, and each bounce explodes.",
+   "[Glue Explosion](Glue_Explosion.md) makes it stick to the enemy it hits and explode 0.5 s later."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d46990: explosion"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_AirStrike": {
+  "summary": "Marks a spot under your crosshair; a missile falls from the sky for a huge armor-piercing explosion.",
+  "effect": "When you press the ability key, the game traces up to 1 km (100000 units) along your crosshair and marks the point it hits (a telegraph effect appears there). The strike projectile is created **1 km above** that point and falls straight down, speeding up all the way. It passes through everything until it is 20 m above the height of the marked spot. Then its collision is switched on, and it explodes on the first thing it hits, normally the ground.\n\nThe explosion deals **1250** damage to every enemy within **30 m** (3000 units). It ignores walls (no line-of-sight check), **penetrates armor and shields**, and knocks enemies away (knockback 5000).\n\nBecause it falls from very high, the hit comes **3 seconds** after you press the key. Aim at the ground where enemies will be.",
+  "stats": [
+   [
+    "Cooldown",
+    "15 s"
+   ],
+   [
+    "Damage",
+    "1250 (explosion), armor and shield penetration"
+   ],
+   [
+    "Explosion radius",
+    "30 m (3000 units)"
+   ],
+   [
+    "Knockback",
+    "5000"
+   ],
+   [
+    "Start height",
+    "1 km (100000 units) above the marked point"
+   ],
+   [
+    "Speed",
+    "4 m/s at the start; more than doubles every 0.3 s, up to 1000 m/s"
+   ],
+   [
+    "Max lifetime",
+    "5 s (never reached in a normal drop)"
+   ],
+   [
+    "Aiming",
+    "AboveCrosshair: marks the point under your crosshair (up to 1 km away)"
+   ],
+   [
+    "Delay",
+    "3.0 s from pressing the key to the explosion"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "The explosion does not check line of sight, so it hits enemies behind cover.",
+   "With [Triple Ability](Triple_Ability.md) the extra strikes fall tilted by +-1 degree (the triple pattern's 10 degree spread is scaled by 0.1 for this aim type).",
+   "If the crosshair trace hits nothing (looking at the sky), the target point is undefined; aim at ground."
+  ],
+  "interactions": [
+   "[Fast Ability](Fast_Ability.md) makes it fall faster (shorter delay); [Big Ability](Big_Ability.md) slows it.",
+   "Its 30 m radius makes it the best carrier for explosion-spawn mods like [Bigger Boom](Bigger_Boom.md)."
+  ],
+  "notes": [
+   "The 3.0 s was worked out from the movement code (60 frames per second), not timed in the game. The frame rate changes it by a few hundredths of a second."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140cf4a50: crosshair trace (100000 units)",
+   "0x140d49f0d: main Air Strike projectile gets collision disabled and target height (PMC+0x154)",
+   "0x140c7acfb-0x140c7ad4a: within 2000 units of the target height -> collision on (0x140d4e190)",
+   "0x140c78960: speed x (1 + 2 x frame time) each frame plus gravity; speed limit 100000 units/s (0x140c7a5ba)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_BlackHole": {
+  "summary": "Shoots a fast orb that becomes a black hole, pulling enemies in and damaging them for 4 s.",
+  "effect": "Fires a small, fast orb straight ahead. While flying (0.66 s, up to about 66 m) it damages enemies within 5 m (500 units) by **30** every 0.05 s.\n\nWhen it stops (hits something or its 0.66 s run out) it creates a **black hole** for **4 s**: every 0.1 s it deals **16** damage to enemies within **15 m** (1500 units) and pulls them toward the centre (suction).\n\nThe orb itself has no explosion radius, so all of its damage comes from the fly-by damage and the black hole.",
+  "stats": [
+   [
+    "Cooldown",
+    "10 s"
+   ],
+   [
+    "Black hole",
+    "16 damage every 0.1 s (160/s) for 4 s, radius 15 m (1500 units), pulls enemies in (knockback -1000, suction 3)"
+   ],
+   [
+    "Fly-by damage",
+    "30 every 0.05 s within 5 m (500 units)"
+   ],
+   [
+    "Explosion",
+    "none (radius 0)"
+   ],
+   [
+    "Speed",
+    "100 m/s (10000 units/s), no gravity"
+   ],
+   [
+    "Lifetime",
+    "0.66 s"
+   ],
+   [
+    "Aiming",
+    "Claw: thrown from your claw toward the point 50 m ahead"
+   ],
+   [
+    "Delay",
+    "0.2 s after pressing"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "The black hole's damage is multiplied by the projectile's damage multiplier and its radius by the radius multiplier, so ability damage mods and [Bigger Boom](Bigger_Boom.md) affect it.",
+   "Black holes may overlap (several can exist at once)."
+  ],
+  "interactions": [
+   "[Bouncing Explosion](Bouncing_Explosion.md) does not add extra gravity to Black Hole (special case in code), but still adds bounces."
+  ],
+  "notes": [
+   "Fly-by (proximity) damage ticks every 0.05 s on every enemy in range; no per-enemy limit found."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d465f0: proximity damage tick (0.05 s)",
+   "0x140d1a310: spawns BP_DamageArea_AbilityBlackHole"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_Boomerang": {
+  "summary": "A big boomerang that flies out and curves back, hitting everything it passes.",
+  "effect": "Throws a large, fast boomerang (2 m hit radius) that curves around (BoomerangScale 0.5) and may come back. It passes through up to 99 enemies and bounces off walls up to 99 times. It lasts **4 s**.\n\nIt hurts enemies in two ways:\n- **Each enemy it touches** sets off a small explosion: **25** damage within **15 m** (1500 units).\n- **Fly-by damage**: every 0.05 s it deals **25** damage to all enemies within 15 m.\n\nIt also explodes once more when its 4 s run out.",
+  "stats": [
+   [
+    "Cooldown",
+    "8 s"
+   ],
+   [
+    "Damage",
+    "25 per explosion (on every enemy hit and at the end); 25 every 0.05 s fly-by"
+   ],
+   [
+    "Explosion / fly-by radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Speed",
+    "150 m/s (15000 units/s), gravity x1"
+   ],
+   [
+    "Lifetime",
+    "4 s"
+   ],
+   [
+    "Pierce / bounces",
+    "99 / 99"
+   ],
+   [
+    "Hit size",
+    "2 m radius (200 units)"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "Ability mods that spawn things on explosion (bubbles, turrets, areas...) only trigger on its first enemy hit; after it has passed through one enemy, later explosions skip them (unless [Bouncing Explosion](Bouncing_Explosion.md) bounces remain)."
+  ],
+  "interactions": [
+   "[Glue Explosion](Glue_Explosion.md) cannot make it stick (it always has pierces left); only the damage bonus applies."
+  ],
+  "notes": [
+   "'Returns... sometimes': the boomerang curve is a movement pattern, not a guaranteed return."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d4c090: explode on every hit while pierces remain",
+   "0x140d4768e: mod spawns skipped once pierced"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_ElectroGlobe": {
+  "summary": "A slow orb that shocks everything near it and leaves short lightning fields.",
+  "effect": "Fires a slow orb (20 m/s) that floats straight ahead for **4 s** and passes through up to 99 enemies.\n\n- **Aura**: every 0.05 s it deals **7.5** damage and **3** [Lightning](Status_Effects.md#lightning) stacks to enemies within **15 m** (1500 units).\n- **On each enemy it touches** (and when it ends) it explodes: **75** damage and **50** lightning stacks within 15 m, and leaves a lightning field (10 m radius, 1 s) that adds **10** lightning stacks every 0.25 s.",
+  "stats": [
+   [
+    "Cooldown",
+    "12 s"
+   ],
+   [
+    "Explosion",
+    "75 damage + 50 lightning stacks, radius 15 m (1500 units)"
+   ],
+   [
+    "Aura",
+    "7.5 damage + 3 lightning stacks every 0.05 s, radius 15 m"
+   ],
+   [
+    "Lightning field",
+    "10 m (1000 units) radius, 1 s, 10 lightning stacks every 0.25 s (no damage)"
+   ],
+   [
+    "Speed",
+    "20 m/s (2000 units/s), no gravity"
+   ],
+   [
+    "Lifetime",
+    "4 s"
+   ],
+   [
+    "Pierce",
+    "99"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability (field: Lesser)"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "Aura stacks = 5% of the explosion's 50 stacks, rounded (3).",
+   "Lightning stacks of the field scale with the damage multiplier."
+  ],
+  "interactions": [
+   "[Bouncing Explosion](Bouncing_Explosion.md) does not add gravity to Electro Globe (special case), only bounces."
+  ],
+  "notes": [
+   "Explosion-spawn mods only trigger on its first enemy hit (see Boomerang)."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d4b3dd: proximity damage = damage x ProximityDamageMultiplier (0.1)",
+   "0x140d4b410: proximity stacks = round(stack x 0.05)"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_GrapplingHook": {
+  "summary": "A hook that pulls you to wherever it lands; it also sticks to enemies and pops for small damage.",
+  "effect": "Fires a very fast hook (250 m/s, falls with gravity x3, lasts 2 s). When it hits anything, enemy or terrain, you are **launched toward that spot**: your new velocity is a third of a throw toward the point plus 20 m/s upward.\n\nIf it hits an enemy it sticks to it and explodes 0.5 s later for **10** damage (radius at least 1.5 m). While flying it deals 10 damage every 0.05 s to enemies within 5 m.",
+  "stats": [
+   [
+    "Cooldown",
+    "5 s"
+   ],
+   [
+    "Damage",
+    "10 (explosion when stuck), 10 every 0.05 s fly-by within 5 m (500 units)"
+   ],
+   [
+    "Pull",
+    "launch = 0.33 x aimed velocity (speed 20000) + 2000 upward"
+   ],
+   [
+    "Speed",
+    "250 m/s (25000 units/s), gravity x3"
+   ],
+   [
+    "Lifetime",
+    "2 s"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "The pull is skipped in some states of your crab (flags checked in code, not decoded).",
+   "Mainly a movement tool; its damage is tiny."
+  ],
+  "interactions": [],
+  "notes": [
+   "The stuck explosion uses radius max(1.5 m, 1.25 x the hook's collision radius) because its base radius is 0 (glue rule)."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140c9b740: grapple launch",
+   "0x140d4cbd3: glue stick, 0.5 s",
+   "0x140c9b740: grapple pull; checks some PlayerC state flags first"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_IceBlast": {
+  "summary": "A short-range blast that freezes enemies and leaves a freezing zone for 4 s.",
+  "effect": "Fires a fast orb that only lives **0.66 s** (about 66 m). While flying it deals **15** damage and **3** [Ice](Status_Effects.md#ice) stacks every 0.05 s to enemies within 5 m.\n\nWhen it hits something or runs out it explodes: **15** damage and **50** ice stacks within **7.5 m** (750 units). It then leaves a **freezing zone** for **4 s**: every 0.25 s it deals **40** damage and **25** ice stacks to enemies within **10 m** (1000 units).",
+  "stats": [
+   [
+    "Cooldown",
+    "8 s"
+   ],
+   [
+    "Explosion",
+    "15 damage + 50 ice stacks, radius 7.5 m (750 units)"
+   ],
+   [
+    "Freezing zone",
+    "40 damage + 25 ice stacks every 0.25 s for 4 s, radius 10 m (1000 units)"
+   ],
+   [
+    "Fly-by",
+    "15 damage + 3 ice stacks every 0.05 s, radius 5 m"
+   ],
+   [
+    "Speed",
+    "100 m/s (10000 units/s)"
+   ],
+   [
+    "Lifetime",
+    "0.66 s"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "Zone damage and stacks scale with the damage multiplier; zone radius with the radius multiplier."
+  ],
+  "interactions": [
+   "[Ice Explosion](Ice_Explosion.md) stacks even more ice."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d1a310: spawns BP_DamageArea_IceBlast"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_LaserBeam": {
+  "summary": "Fires a fast laser bolt that leaves a damaging laser field for 4 s.",
+  "effect": "Fires a very fast bolt (200 m/s, 2.5 s). When it hits something it explodes for **30** damage within **5 m** (500 units), then creates a **laser field** for **4 s** that deals **7** damage every 0.05 s (140 per second) to enemies within **10 m** (1000 units).",
+  "stats": [
+   [
+    "Cooldown",
+    "8 s"
+   ],
+   [
+    "Explosion",
+    "30 damage, radius 5 m (500 units)"
+   ],
+   [
+    "Laser field",
+    "7 damage every 0.05 s for 4 s, radius 10 m (1000 units)"
+   ],
+   [
+    "Speed",
+    "200 m/s (20000 units/s), no gravity"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "Field damage scales with the damage multiplier, field size with the radius multiplier."
+  ],
+  "interactions": [
+   "[Bouncing Explosion](Bouncing_Explosion.md) does not add gravity to Laser Beam (special case)."
+  ],
+  "notes": [
+   "The bolt itself does not pierce (MaxPiercings 0); the 'piercing laser' look comes from the field."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d1a310: spawns BP_DamageArea_LaserBeam"
+  ],
+  "confidence": "code"
+ },
+ "DA_Ability_Tornado": {
+  "summary": "A slow tornado that lifts enemies into the air and makes your projectiles orbit it.",
+  "effect": "Sends a large tornado (2 m hit size) forward at 20 m/s for **5 s**. It passes through up to 99 enemies, bounces up to 9 times and ignores destructible objects.\n\nEvery 0.05 s it deals **10** damage to enemies within **15 m** (1500 units) and knocks them **upward** (knockback 2000). Your own projectiles that come near it start to **orbit** it.\n\nIt has no explosion radius, so it does no burst damage.",
+  "stats": [
+   [
+    "Cooldown",
+    "8 s"
+   ],
+   [
+    "Damage",
+    "10 every 0.05 s (200/s) within 15 m (1500 units), upward knockback 2000"
+   ],
+   [
+    "Explosion",
+    "none (radius 0)"
+   ],
+   [
+    "Speed",
+    "20 m/s (2000 units/s), almost no gravity (x0.01)"
+   ],
+   [
+    "Lifetime",
+    "5 s"
+   ],
+   [
+    "Pierce / bounces",
+    "99 / 9 (keeps 45% speed per bounce)"
+   ],
+   [
+    "Aiming",
+    "Claw"
+   ],
+   [
+    "Delay",
+    "0.2 s"
+   ],
+   [
+    "Damage type",
+    "Ability"
+   ],
+   [
+    "Unlock",
+    "Must be unlocked"
+   ]
+  ],
+  "details": [
+   "Projectile orbit: nearby projectiles within the same radius are caught (bMakesNearbyProjectilesOrbit)."
+  ],
+  "interactions": [
+   "[Bouncing Explosion](Bouncing_Explosion.md) does not add gravity to Tornado (special case)."
+  ],
+  "notes": [
+   "Because its radius is 0, ability-mod explosion spawns still happen at its explosions but the explosion itself deals no damage."
+  ],
+  "code": [
+   "0x140cf21a0: use ability (charges, cooldown start, telegraph trace, spawn timer)",
+   "0x140cfda20: spawn ability projectile(s) (Triple Ability, aim)",
+   "0x140cfe230: cooldown formula; 0x140d00730: 0.25 s cooldown tick",
+   "0x140d465f0: proximity tick also handles orbit capture"
+  ],
+  "confidence": "code"
+ }
+}

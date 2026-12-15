@@ -1,0 +1,7 @@
+# Raw values read from the game by tools/run_dump.sh (large)
+/raw/
+__pycache__/
+.venv/
+Thumbs.db
+.vscode/
+_site/

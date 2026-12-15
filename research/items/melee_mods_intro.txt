@@ -1,0 +1,15 @@
+Melee mods change your [melee](Melee.md) attack. Like other items they level up when you pick up the same one again, and they go in your melee mod slots (see [Inventory](Inventory.md)). [Melee Specialist](Melee_Specialist.md) makes them much more likely to appear.
+
+How they combine:
+
+| What | Formula |
+|---|---|
+| Melee damage | weapon damage x (1 + [Sharp](Sharp_Claws.md) + [Iron](Iron_Claws.md) + [Time](Time_Claws.md)) x (1 + [Brawler](Brawler.md)) |
+| Melee cooldown | weapon cooldown x (1 + 0.4 x Iron level) x 0.8^[Blender](Blender.md) level, at least 0.025 s |
+| Melee range | weapon range x (1 + 0.2 x [Big Claws](Big_Claws.md) level), then [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) |
+| Knockback | weapon knockback x (1 + 0.4 x [Knockback Claws](Knockback_Claws.md) level) |
+| Elemental stacks per hit | round(mod value x the weapon's melee mod debuff multiplier) |
+
+The "melee damage multiplier" above also scales the [Hammer](Hammer.md)'s damage area, the [Pickaxe](Pickaxe.md)'s quakes and [Hard Landing](Hard_Landing.md) explosions.
+
+Several mods ([Vampire](Vampire.md), [Crystal Claws](Crystal_Claws.md), [Potent Claws](Potent_Claws.md)) need the enemy to take **melee-type damage**. That is the main melee hit and the Pickaxe's quakes, but not the Hammer's damage area.

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "BP_HarvestArea_Charger",
+  "path": "Blueprint/HarvestArea/BP_HarvestArea_Charger",
+  "parent": "CrabHarvestArea",
+  "HarvestAreaWC": {},
+  "HarvestAreaType": "Loot",
+  "Radius": 2500,
+  "OverlappingPlayerC": null,
+  "UpdateRate": 0.1,
+  "InitialCountdown": 500,
+  "AmountToDecrement": 10,
+  "AmountToIncrement": 1,
+  "PlayerToRevive": null,
+  "native_class": "CrabHarvestArea"
+ },
+ {
+  "id": "BP_HarvestArea_Revival",
+  "path": "Blueprint/HarvestArea/BP_HarvestArea_Revival",
+  "parent": "CrabHarvestArea",
+  "HarvestAreaWC": {},
+  "HarvestAreaType": "Revival",
+  "Radius": 3500,
+  "OverlappingPlayerC": null,
+  "UpdateRate": 0.1,
+  "InitialCountdown": 1000,
+  "AmountToDecrement": 8,
+  "AmountToIncrement": 1,
+  "PlayerToRevive": null,
+  "native_class": "CrabHarvestArea"
+ },
+ {
+  "id": "BP_HarvestArea_TEST",
+  "path": "Blueprint/HarvestArea/BP_HarvestArea_TEST",
+  "parent": "CrabHarvestArea",
+  "HarvestAreaWC": {},
+  "HarvestAreaType": "Crystal",
+  "Radius": 1500,
+  "OverlappingPlayerC": null,
+  "UpdateRate": 0.1,
+  "InitialCountdown": 20,
+  "AmountToDecrement": 1,
+  "AmountToIncrement": 0,
+  "PlayerToRevive": null,
+  "native_class": "CrabHarvestArea"
+ }
+]

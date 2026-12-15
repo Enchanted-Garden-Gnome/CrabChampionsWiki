@@ -1,0 +1,56 @@
+Weapon mods change the shots of your gun. Each mod has a **level**: picking up a mod you already own raises its level, picking up a new one needs a free weapon-mod slot (see [Inventory](Inventory.md)). Most values grow with level using the item buff formula; the per-level tables on each page show the result.
+
+### How a shot gets its mods
+
+When you fire, every normal bullet takes a copy of your weapon-mod list and the mods are applied **once, at the moment the bullet spawns**: damage, speed, size, pattern, elements, pierces, bounces. Changing your build later does not change bullets already in the air.
+
+Damage of a normal bullet:
+
+`base damage x (1 + sum of all "+X% damage" weapon mods) x (1 - Brawler) x (1 + Ring Of Power) x (1 - Trigger Ring) + Sharp Shot`
+
+All "damage increased by X%" weapon mods ([Accelerating Shot](Accelerating_Shot.md), [Big Shot](Big_Shot.md), [Steady Shot](Steady_Shot.md), [Wind Up](Wind_Up.md), [Streak Shot](Streak_Shot.md)...) are **added together**, not multiplied. Their "(+X damage)" text is just your weapon's base bullet damage x that mod's bonus. See [Damage](Damage.md), [Brawler](Brawler.md), [Ring Of Power](Ring_Of_Power.md), [Trigger Ring](Trigger_Ring.md).
+
+Some mods fire their own **extra projectiles** ([Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md), [Reload Arc](Reload_Arc.md) and many rarer ones). These do **not** get your other weapon mods: no "+% damage", no [Sharp Shot](Sharp_Shot.md), no elements, no [Double Tap](Double_Tap.md), no storms or strikes. Their base damage only depends on the mod's own level and on the [enhancements](Enhancements.md) of that mod. Like every hit you cause, they still get your global damage bonuses (perks, relics) and can crit; their damage type is *Lesser*, whose crits are limited (see [Critical Hits](Critical_Hits.md)).
+
+### Trigger chances
+
+Each mod has a `TriggerChanceType`:
+
+| Type | Meaning |
+|---|---|
+| NotChanceBased | Always active (e.g. [Rapid Fire](Rapid_Fire.md), [Big Shot](Big_Shot.md)). |
+| FullScalingTriggerChance | Chance uses the normal level formula: base chance x level, capped at 100%, for most (e.g. [Fire Shot](Fire_Shot.md): 3%, 6%, 9%...); diminishing for [Landmine Shot](Landmine_Shot.md) and [Spore Shot](Spore_Shot.md). |
+| HalfScalingTriggerChance | Chance = base chance x (1 + 0.5 x (level - 1)): each level adds half of the level-1 value (e.g. [Ultra Shot](Ultra_Shot.md): 4%, 6%, 8%...). The data marks these as diminishing, but the game ignores that. The extra projectile's damage grows the same way. |
+
+The chance is then multiplied:
+
+`final chance = chance x (1 + Lucky Shot + Dice Shot [+ Ring Of Favoritism]) x weapon trigger roll multiplier`
+
+At 100% or more it always triggers. The inventory text shows this final chance (capped at 100%). [Lucky Shot](Lucky_Shot.md) adds 0.33 per level and [Dice Shot](Dice_Shot.md) 1 per level to the bracket; [Ring Of Favoritism](Ring_Of_Favoritism.md) adds 5, but only if you own at most one chance-based enhanceable weapon mod. [Ring Of Luck](Ring_Of_Luck.md) does not affect weapon mods.
+
+**Weapon trigger roll multiplier** (`WeaponModTriggerRollMultiplier`): every weapon multiplies all weapon-mod chances by its own number. Slow, hard-hitting weapons have big numbers, fast ones small:
+
+| Weapon | Multiplier | Weapon | Multiplier |
+|---|---|---|---|
+| [LMG](LMG.md), [SMG](SMG.md) | 1 | [Burst Pistol](Burst_Pistol.md), [Cluster Launcher](Cluster_Launcher.md), [Dual Pistols](Dual_Pistols.md), [Dual Shotguns](Dual_Shotguns.md), [Popcorn Shotgun](Popcorn_Shotgun.md), [Seagle](Seagle.md) | 4 |
+| [Laser Cannons](Laser_Cannons.md), [Minigun](Minigun.md) | 1.5 | [Blade Launcher](Blade_Launcher.md), [Crossbow](Crossbow.md), [Marksman Rifle](Marksman_Rifle.md), [Poison Cannon](Poison_Cannon.md), [Shrapnel Shotgun](Shrapnel_Shotgun.md) | 5 |
+| [Orb Launcher](Orb_Launcher.md) | 2 | [Arcane Wand](Arcane_Wand.md) | 5.5 |
+| [Auto Rifle](Auto_Rifle.md), [Burst Rifle](Burst_Rifle.md) | 2.5 | [Rocket Launcher](Rocket_Launcher.md), [Sniper](Sniper.md) | 7 |
+| [Flamethrower](Flamethrower.md) | 2.875 | [Proc Generator](Proc_Generator.md) | 100 |
+| [Lightning Scepter](Lightning_Scepter.md) | 3 | | |
+| [Auto Shotgun](Auto_Shotgun.md), [Ice Staff](Ice_Staff.md) | 3.5 | | |
+
+The multiplier applies to every chance roll. It also scales the amounts of [Health Shot](Health_Shot.md), [Money Shot](Money_Shot.md) and [Knockback Shot](Knockback_Shot.md). The flag `bIsAffectedByWeaponModTriggerRollMultiplier` only matters for **"maxed" mods**: a mod with a capped value (the full-scaling chance mods except Landmine and Spore Shot, plus [Full Focus](Full_Focus.md) and [Grip Tape](Grip_Tape.md)) can no longer be picked up once its value (x the weapon multiplier, if the flag is set) reaches 100%. Half-scaling mods are never maxed. Example: [Fire Shot](Fire_Shot.md) on the [Sniper](Sniper.md) is maxed at level 5 (3% x 5 x 7 = 105%). Lucky Shot does not count for this check.
+
+**When the roll happens:**
+- Per shot (one trigger pull or burst shot): [Double Shot](Double_Shot.md) and the other formation mods, [Time Bolt](Time_Bolt.md), [Ultra Shot](Ultra_Shot.md).
+- Per bullet, when it is fired: elemental shots and [Random Shot](Random_Shot.md) (each shotgun pellet rolls on its own).
+- Per bullet, when it hits: [Double Tap](Double_Tap.md), [Efficient Shot](Efficient_Shot.md).
+
+### Enhanceable mods
+
+`EnhanceableType` says whether a mod can get [enhancements](Enhancements.md) at an anvil: NotEnhanceable, Enhanceable, EnhanceableNonElemental (by its name: no elemental enhancements) and EnhanceableNonHoming (by its name: no Homing enhancement). Enhanceable mods are the ones that fire their own projectiles; the mod's enhancements are copied onto every projectile it spawns.
+
+### Cooldowns
+
+A few mods (e.g. [Reload Arc](Reload_Arc.md) 2 s, [Sonic Boom](Sonic_Boom.md) 5 s) have a cooldown. It counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.

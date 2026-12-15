@@ -1,0 +1,74 @@
+[
+ {
+  "id": "BP_SpawnPoint_Destructible",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Destructible",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Destructible",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Enemy",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Enemy",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Enemy",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Gauntlet",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Gauntlet",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Gauntlet",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Player",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Player",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Player",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Portal",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Portal",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Portal",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Reward",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Reward",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Reward",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Secret",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Secret",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Secret",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Shop",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Shop",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Shop",
+  "native_class": "CrabSpawnPoint"
+ },
+ {
+  "id": "BP_SpawnPoint_Totem",
+  "path": "Blueprint/SpawnPoint/BP_SpawnPoint_Totem",
+  "parent": "CrabSpawnPoint",
+  "SpawnPointRoot": {},
+  "SpawnPointType": "Totem",
+  "native_class": "CrabSpawnPoint"
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "id": "BP_Gauntlet_EndIsland",
+  "path": "Blueprint/Gauntlet/BP_Gauntlet_EndIsland",
+  "parent": "CrabGauntlet",
+  "GauntletType": "EndIsland",
+  "GauntletInfo": {
+   "ChallengeModifier": "None",
+   "Reward": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "INTERACT",
+  "InteractCooldown": 2,
+  "native_class": "CrabGauntlet"
+ },
+ {
+  "id": "BP_Gauntlet_IncreaseChallenge",
+  "path": "Blueprint/Gauntlet/BP_Gauntlet_IncreaseChallenge",
+  "parent": "CrabGauntlet",
+  "GauntletType": "IncreaseChallenge",
+  "GauntletInfo": {
+   "ChallengeModifier": "None",
+   "Reward": "None"
+  },
+  "InteractableCollision": {},
+  "InteractWC": {},
+  "InteractUIHeightOffset": 50,
+  "InteractMessage": "INTERACT",
+  "InteractCooldown": 2,
+  "native_class": "CrabGauntlet"
+ }
+]

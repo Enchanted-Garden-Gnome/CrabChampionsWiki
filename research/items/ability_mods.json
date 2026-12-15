@@ -1,0 +1,1529 @@
+{
+ "DA_AbilityMod_DamageExplosion": {
+  "summary": "Your ability deals much more damage.",
+  "effect": "Adds **+250% ability damage per level** (linear). Nothing else.",
+  "stats": [
+   [
+    "Damage",
+    "+250% per level"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "2.5x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + Damage Explosion + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_FastAbility": {
+  "summary": "Your ability flies faster and deals more damage.",
+  "effect": "Adds **+50% ability damage** and **+50% projectile speed** per level (both linear).",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Speed",
+    "+50% per level (added to the speed multiplier)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "0.5x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + Fast Ability + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...).",
+   "Speed stacks additively with Big Ability's -50% (speed multiplier = 1 + 0.5 x Fast level - 0.5 if you have Big Ability, at least 0.01)."
+  ],
+  "interactions": [
+   "Shortens the fall time of [Air Strike](Air_Strike.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_BigAbility": {
+  "summary": "Your ability is bigger and deals more damage, but moves 50% slower.",
+  "effect": "Adds **+50% ability damage per level** (linear) and makes the ability projectile bigger. The size bonus shrinks per level: size bonus = 8.33 x (1 - 0.94^level), so +50% at level 1, +97% at 2, +141% at 3, +222% at 5, and never more than +833%. The ability moves **50% slower** (a flat -0.5 on the speed multiplier, not per level).\n\nSize makes the projectile's hit size, its look and its fly-by damage radius larger. It does **not** change the explosion radius (that is [Bigger Boom](Bigger_Boom.md)).",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Size",
+    "+8.33 x (1 - 0.94^level): 50% / 97% / 141% / 182% / 222% at levels 1-5"
+   ],
+   [
+    "Speed",
+    "-50% (once)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "0.5x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + Big Ability + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...)."
+  ],
+  "interactions": [],
+  "notes": [
+   "The text says the size grows by the same +50% per level as the damage, but the real size bonus is diminishing: +97% at level 2 instead of +100%, +222% at level 5 instead of +250%."
+  ],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d44e36: size = (Buff/level) x (1-0.94^level) x 16.667",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_ChaoticExplosion": {
+  "summary": "Your ability deals more damage but flies in a random, wobbly path.",
+  "effect": "Adds **+50% ability damage per level** and adds 1 to the projectile's chaotic movement (random direction changes). The chaotic part does not grow with level.",
+  "stats": [
+   [
+    "Damage",
+    "+50% per level"
+   ],
+   [
+    "Movement",
+    "Chaotic scale +1 (flat)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "0.5x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + Chaotic Explosion + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_IronExplosion": {
+  "summary": "Your ability deals much more damage but its cooldown is longer.",
+  "effect": "Adds **+200% ability damage per level** and makes the cooldown **40% longer per level** (linear): cooldown x (1 + 0.4 x level).",
+  "stats": [
+   [
+    "Damage",
+    "+200% per level"
+   ],
+   [
+    "Cooldown",
+    "+40% per level (multiplies the whole cooldown)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "2x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + Iron Explosion + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...).",
+   "Cooldown formula: max(0.25 s, base x (1 - Heat Sink - Ability Ring) x (1 + 0.4 x Iron level))."
+  ],
+  "interactions": [
+   "[Heat Sink](Heat_Sink.md) and [Ability Ring](Ability_Ring.md) offset it."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140cfe230: cooldown",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_ImplodingExplosion": {
+  "summary": "Your ability deals more damage but has a smaller explosion.",
+  "effect": "Adds **+100% ability damage per level**, but shrinks the ability's radius multiplier by 20% per level with diminishing returns (1 - 0.8^level): -20%, -36%, -49%, -59%, -67% at levels 1-5.",
+  "stats": [
+   [
+    "Damage",
+    "+100% per level"
+   ],
+   [
+    "Explosion radius",
+    "-20% hyperbolic (1-0.8^level)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "1x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + Imploding Explosion + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...).",
+   "The radius loss is subtracted from the same multiplier that [Bigger Boom](Bigger_Boom.md) adds to, so they cancel out.",
+   "Also shrinks the fly-by radius and the ability's own field (radius multiplier)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_GlueExplosion": {
+  "summary": "Your ability sticks to the enemy it hits and explodes a moment later, with more damage.",
+  "effect": "Adds **+75% ability damage per level**. When the ability hits an enemy it **sticks to it** and explodes **0.5 s later**. The explosion radius becomes at least 1.5 m (150 units) or 1.25 x the projectile's own collision radius, whichever is bigger.",
+  "stats": [
+   [
+    "Damage",
+    "+75% per level"
+   ],
+   [
+    "Stick delay",
+    "0.5 s"
+   ],
+   [
+    "Minimum radius",
+    "1.5 m (150 units)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "0.75x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + Glue Explosion + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...).",
+   "Sticking only happens when the ability has no pierces left. [Boomerang](Boomerang.md), [Electro Globe](Electro_Globe.md) and [Tornado](Tornado.md) pierce 99 enemies, so they never stick; only the damage bonus applies.",
+   "Sticking does not grow with level."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d4cbd3: glue on hit",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs",
+   "0x140d4cc4b: glue: lifetime 0.5 s (main/duplicate) or 1 s (lesser), radius = max(radius, 150, 1.25 x ProjectileCollision.SphereRadius), explode after lifetime"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_TimeExplosion": {
+  "summary": "Your ability deals more damage, but the damage arrives over time.",
+  "effect": "Adds **+100% ability damage per level** and marks the ability's hits as **damage over time** (DOT tag). Such a hit deals only 5% at once; the other 95% goes into the enemy's damage-over-time pool, which pays out 7.5% of what is left (at least 1) every 0.15 s (about half after 1.35 s). See [Status Effects](Status_Effects.md#damage-over-time-pool).",
+  "stats": [
+   [
+    "Damage",
+    "+100% per level"
+   ],
+   [
+    "Paid at once",
+    "5% of each hit"
+   ],
+   [
+    "Paid over time",
+    "95%: every 0.15 s, 7.5% of the remaining pool (min 1)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "1x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + Time Explosion + [Imploding Explosion](Imploding_Explosion.md) + [Orbiting Ability](Orbiting_Ability.md), all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...).",
+   "If the enemy dies before the pool is empty, the rest is lost."
+  ],
+  "interactions": [
+   "[Time Ring](Time_Ring.md) multiplies the pooled 95% by 2.5.",
+   "Pool ticks are DOT damage: they can crit, but at only 15% of your [crit chance](Critical_Hits.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d44eb5: adds damage tag 2 (DOT)",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs",
+   "0x140c99fd0: DOT-tagged hit -> 5% now, 95% x (Time Ring 2.5 if owned) into the target's pool (C+0x68C)",
+   "0x140c9c320: pool tick every 0.15 s, max(1, 7.5% of pool) as DOT damage"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_OrbitingAbility": {
+  "summary": "Your ability circles around you and deals more damage.",
+  "effect": "Adds **+100% ability damage per level**. The ability no longer flies forward but **orbits around you**. It lives at least 2.5 s, can pass through 3 more enemies and explodes with a radius of at least 2.5 m (250 units). The orbit part does not grow with level.",
+  "stats": [
+   [
+    "Damage",
+    "+100% per level"
+   ],
+   [
+    "Lifetime",
+    "at least 2.5 s"
+   ],
+   [
+    "Pierce",
+    "+3"
+   ],
+   [
+    "Minimum explosion radius",
+    "2.5 m (250 units)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text is this bonus x your current ability's base explosion damage (e.g. [Grenade](Grenade.md): 250).",
+  "secondary_l1": "1x your ability's base damage",
+  "details": [
+   "Adds to the shared ability damage multiplier: 1 + [Damage Explosion](Damage_Explosion.md) + [Iron Explosion](Iron_Explosion.md) + [Fast Ability](Fast_Ability.md) + [Big Ability](Big_Ability.md) + [Chaotic Explosion](Chaotic_Explosion.md) + [Glue Explosion](Glue_Explosion.md) + [Time Explosion](Time_Explosion.md) + [Imploding Explosion](Imploding_Explosion.md) + Orbiting Ability, all **added** together. It boosts the ability's explosion, its fly-by damage and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe), but **not** what other ability mods spawn (bubbles, turrets, strikes...)."
+  ],
+  "interactions": [],
+  "notes": [
+   "Orbiting projectiles get a much larger collision sphere (x11, or x40 if their base size is under 0.5 m); what this does to hits is unclear."
+  ],
+  "code": [
+   "0x140d04420: ability damage multiplier sum",
+   "0x140d44d50: ability projectile mod setup",
+   "0x140d4509c: orbit setup",
+   "0x140d3e061: SecondaryBuff = PrimaryBuff x the ability's base explosion damage",
+   "0x140d04420: ability damage multiplier = 1 + sum of the nine damage mods' buffs",
+   "0x140d4acdc: orbiting collision sphere x11 (x40 if CollisionRadius < 50)"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_HeatSink": {
+  "summary": "Shortens your ability cooldown.",
+  "effect": "Cuts your ability cooldown by 10% per level with diminishing returns (1 - 0.9^level): 10%, 19%, 27.1%, 34.4%, 41% at levels 1-5. It never reaches 100%.",
+  "stats": [
+   [
+    "Cooldown",
+    "-10% hyperbolic (1 - 0.9^level)"
+   ],
+   [
+    "Minimum cooldown",
+    "0.25 s"
+   ]
+  ],
+  "details": [
+   "Cooldown = max(0.25 s, base cooldown x (1 - Heat Sink - Ability Ring) x (1 + Iron Explosion debuff)). Heat Sink and [Ability Ring](Ability_Ring.md) (-60%) are added together before multiplying.",
+   "Cooldowns count down in 0.25 s steps.",
+   "The cooldown is fixed when it starts; picking up Heat Sink does not shorten a cooldown already running."
+  ],
+  "interactions": [
+   "Offsets [Iron Explosion](Iron_Explosion.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cfe230: cooldown formula",
+   "0x140d00730: 0.25 s tick"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_Grenadier": {
+  "summary": "Gives your ability extra charges.",
+  "effect": "Your ability gets **1 extra charge per level**: max charges = 1 + level. You can use the ability once per stored charge without waiting. Charges refill **one at a time**: whenever you have fewer than the maximum, one cooldown runs, and when it ends you get one charge back and the next cooldown starts.",
+  "stats": [
+   [
+    "Charges",
+    "1 + level"
+   ],
+   [
+    "Refill",
+    "one charge per cooldown"
+   ]
+  ],
+  "details": [
+   "When the maximum changes (picking up Grenadier, changing ability) your charges are set to max - 1 and the missing one refills on the next 0.25 s tick, i.e. almost at once.",
+   "The HUD shows the charge count next to the ability icon."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cf9d50: max charges = 1 + round(Buff)",
+   "0x140cf21a0: uses a charge"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_BiggerBoom": {
+  "summary": "Bigger ability explosions.",
+  "effect": "Adds **+33% per level** (linear) to the ability's radius multiplier. This enlarges the ability's explosion, its fly-by damage radius and its own field (Black Hole, Ice Blast, Laser Beam, Electro Globe).",
+  "stats": [
+   [
+    "Radius",
+    "+33% per level"
+   ]
+  ],
+  "details": [
+   "Does **not** enlarge things spawned by other ability mods (their areas and strikes are spawned with radius multiplier 1).",
+   "[Imploding Explosion](Imploding_Explosion.md) subtracts from the same multiplier."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d44f29: RadiusMultiplier += Buff",
+   "0x140d4acb0: ExplosionRadius x RadiusMultiplier"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_BouncingExplosion": {
+  "summary": "Your ability bounces off surfaces and explodes on each bounce.",
+  "effect": "Gives the ability **+1 bounce per level**. Each of the first *level* bounces off a surface sets off a full explosion (with all explosion mods); the ability then keeps flying.\n\nFor abilities other than Black Hole, Laser Beam, Electro Globe and Tornado it also adds **+2.5 gravity** so the ability arcs down and bounces. If the ability had fewer than 99 bounces before, its lifetime is **tripled** (+200%).",
+  "stats": [
+   [
+    "Bounces",
+    "+1 per level"
+   ],
+   [
+    "Explosions",
+    "one per bounce, up to level"
+   ],
+   [
+    "Gravity",
+    "+2.5 (not for Black Hole, Laser Beam, Electro Globe, Tornado)"
+   ],
+   [
+    "Lifetime",
+    "x3 if the ability had < 99 bounces"
+   ]
+  ],
+  "details": [
+   "Only the main ability projectile and its duplicates (Split, Targeting) get this.",
+   "It also lets piercing abilities keep making mod effects: after an ability has passed through an enemy, explosion mods only trigger while its bounce count is below the Bouncing Explosion level."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d44f36: setup (names compared as text)",
+   "0x140d4cf34: explode on bounce while bounces < level",
+   "0x140d4768e: pierced-projectile gate"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_HomingAbility": {
+  "summary": "Your ability homes in on nearby enemies.",
+  "effect": "Adds **2.5 homing strength per level** to the ability (abilities normally have none), so it steers toward nearby enemies. The text shows this as +100% homing speed per level.",
+  "stats": [
+   [
+    "Homing",
+    "+2.5 per level"
+   ]
+  ],
+  "details": [
+   "Uses the projectile's normal homing rules (homing target search every 0.04 s)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4511c: HomingScale += Buff x 2.5"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_TripleAbility": {
+  "summary": "Chance to throw 3 abilities at once.",
+  "effect": "Each use has a **25% chance per level** (linear, max 100% at level 4) to throw **3** ability projectiles instead of 1. The side ones fly 10 degrees left and right. Only one charge is used.",
+  "stats": [
+   [
+    "Chance",
+    "25% per level, capped at 100%"
+   ],
+   [
+    "Projectiles",
+    "3 (spread -10, 0, +10 degrees)"
+   ]
+  ],
+  "details": [
+   "All three are full main projectiles: each gets every ability mod and can split, clone, etc.",
+   "For [Air Strike](Air_Strike.md) the spread is only +-1 degree."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cfdac4: RollChance(TripleAbility)",
+   "0x140d18464: pattern 7"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_SplitAbility": {
+  "summary": "Chance for your ability to split into 4 copies right after launch.",
+  "effect": "Each ability projectile has a **30% chance per level** (linear, max 100%) to split. 0.01 s after launch it creates **3 copies** flying in a 10 degree cone around its path, for 4 projectiles in total.",
+  "stats": [
+   [
+    "Chance",
+    "30% per level, capped at 100%"
+   ],
+   [
+    "Copies",
+    "3 extra (4 total)"
+   ],
+   [
+    "Spread",
+    "10 degree cone"
+   ]
+  ],
+  "details": [
+   "Copies are 'duplicates': they get all ability mods and make explosion mod effects, but cannot split again, are not cloned by [Clone Explosion](Clone_Explosion.md) and do not spawn [Targeting Explosion](Targeting_Explosion.md) copies.",
+   "Rolled once per projectile when it is created, so each Triple Ability projectile rolls separately."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d45146: RollChance(SplitAbility)",
+   "0x140d4d510 / 0x140d4e350: split timer and spawn"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_LayeredExplosion": {
+  "summary": "Chance for your ability to explode a second time.",
+  "effect": "After the ability explodes, it has a **25% chance per level** (linear, max 100%) to stay where it is and explode **again 0.2 s later**. This can happen only once per projectile. The second explosion has a radius of at least 1.5 m (150 units).\n\nThe second explosion is a full one: it triggers your explosion mods (bubbles, turrets, fields...) again.",
+  "stats": [
+   [
+    "Chance",
+    "25% per level, capped at 100%"
+   ],
+   [
+    "Second explosion",
+    "0.2 s later, once"
+   ]
+  ],
+  "details": [
+   "Works for the main ability and its duplicates, not for projectiles spawned by other mods.",
+   "If the ability was stuck to an enemy it stays attached for the second blast.",
+   "The chance is rolled when the ability is finished: not on explosions caused by a bounce from [Bouncing Explosion](Bouncing_Explosion.md) or by piercing an enemy.",
+   "Mods with a cooldown, such as [Ultra Mushroom](Ultra_Mushroom.md), do not trigger twice."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4902c: RollChance(LayeredExplosion)",
+   "0x140d490a6: 0.2 s re-explode timer",
+   "0x140d4bf50 -> 0x140d46990: the timer runs the same explode function; only flag +0x458 stops a third explosion. Bounce / pierce checks before the roll: 0x140d48ef8-0x140d48f6e"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_TargetingExplosion": {
+  "summary": "When your ability hits an enemy directly, it sends copies at other enemies.",
+  "effect": "When a projectile carrying your ability mods **directly hits an enemy**, it spawns **1 copy per level** that flies at other living enemies within **100 m** (10000 units) of the hit enemy. Each copy picks one of them at random. If there is no other enemy, the copies fly off in random, mostly level directions.",
+  "stats": [
+   [
+    "Copies",
+    "1 per level"
+   ],
+   [
+    "Target range",
+    "100 m (10000 units) around the hit enemy"
+   ]
+  ],
+  "details": [
+   "Copies are duplicates (they get ability mods) but cannot make further Targeting copies.",
+   "Needs a direct hit; explosion splash does not count.",
+   "Things made by other ability mods (bubbles, daggers, turret shots...) do not trigger it."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c921: check",
+   "0x140d492f0: target search",
+   "0x140d4bb00: spawn copies",
+   "0x140d4c3a9: projectiles other than main shots and duplicates skip this block",
+   "0x140d4bb00: random target per copy, random direction without one"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_CloneExplosion": {
+  "summary": "When your ability explodes it launches copies of itself.",
+  "effect": "Each time the main ability explodes it launches **1 copy per level** of the ability, flying out in random directions within a 120 degree cone pointing up. The copies fly and explode like the ability.",
+  "stats": [
+   [
+    "Copies",
+    "1 per level, 120 degree cone upward"
+   ]
+  ],
+  "details": [
+   "Copies count as lesser projectiles: they deal the ability's **base** damage (no ability damage mods), and they do **not** trigger other explosion mods (no bubbles, turrets...).",
+   "Duplicates (Split/Targeting copies) do not make clones."
+  ],
+  "interactions": [],
+  "notes": [
+   "Copies keep the ability's own field (e.g. black hole) at base strength."
+  ],
+  "code": [
+   "0x140d4798c: clone spawn (lesser type 35)"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_BubbleBlast": {
+  "summary": "Ability explosions release 3 slow, damaging bubbles.",
+  "effect": "Each explosion releases **3 bubbles** (5 m apart, 2 m above the blast, angled -10/0/+10 degrees). Bubbles drift slowly and randomly for **2 s**, passing through enemies, and deal **3 x level** damage every 0.05 s to enemies within 2.5 m (**60 x level per second**).",
+  "stats": [
+   [
+    "Bubbles",
+    "3 per explosion"
+   ],
+   [
+    "Damage",
+    "3 x level every 0.05 s (60 x level per second) within 2.5 m (250 units)"
+   ],
+   [
+    "Lifetime",
+    "2 s"
+   ],
+   [
+    "Speed",
+    "5 m/s, chaotic"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Enhanceable: its [Enhancements](Enhancements.md) are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d476bb: spawn (pattern 7, spread 500)"
+  ],
+  "confidence": "code",
+  "primary_l1": "60"
+ },
+ "DA_AbilityMod_DaggerBlast": {
+  "summary": "Ability explosions shoot a ring of 16 daggers.",
+  "effect": "Each explosion shoots **16 daggers** in a full ring. Daggers fly at 50 m/s for **1.5 s**, pierce and bounce, and deal **5 x level** damage every 0.05 s to enemies within 2.5 m (**100 x level per second**).",
+  "stats": [
+   [
+    "Daggers",
+    "16 per explosion (ring)"
+   ],
+   [
+    "Damage",
+    "5 x level every 0.05 s (100 x level per second) within 2.5 m"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Speed",
+    "50 m/s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Enhanceable: its [Enhancements](Enhancements.md) are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d4778a: spawn (pattern 0x17 = 16-ring)"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_FireworkExplosion": {
+  "summary": "Ability explosions launch 6 homing fireworks.",
+  "effect": "Each explosion launches **6 fireworks** upward (random directions in a 120 degree cone). They fly chaotically with light homing for up to 3 s and explode for **50 x level** damage within **7.5 m** (750 units).",
+  "stats": [
+   [
+    "Fireworks",
+    "6 per explosion"
+   ],
+   [
+    "Damage",
+    "50 x level, radius 7.5 m (750 units)"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ],
+   [
+    "Speed",
+    "50 m/s, homing 0.5, chaotic"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Enhanceable: its [Enhancements](Enhancements.md) are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d477ef: spawn 6, cone 120"
+  ],
+  "confidence": "code",
+  "primary_l1": "50"
+ },
+ "DA_AbilityMod_ThornExplosion": {
+  "summary": "Ability explosions shoot 6 homing thorns that stick to enemies.",
+  "effect": "Each explosion shoots **6 thorns** in random directions (180 degree cone, upper half). They home strongly (homing 5), stick to the enemy they hit and deal **3 x level** damage every 0.05 s to enemies within 1.5 m (**60 x level per second**). A stuck thorn pops after 1 s.",
+  "stats": [
+   [
+    "Thorns",
+    "6 per explosion"
+   ],
+   [
+    "Damage",
+    "3 x level every 0.05 s (60 x level per second) within 1.5 m"
+   ],
+   [
+    "Lifetime",
+    "3 s, 1 s once stuck"
+   ],
+   [
+    "Speed",
+    "150 m/s, homing 5"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Can get [enhancements](Enhancements.md) except Homing ones; they are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d4787e: spawn 6, cone 180",
+   "0x140d4cc39: lesser glue lifetime 1 s"
+  ],
+  "confidence": "code",
+  "primary_l1": "60"
+ },
+ "DA_AbilityMod_SparkExplosion": {
+  "summary": "Ability explosions spray 6 bouncing sparks.",
+  "effect": "Each explosion sprays **6 sparks** (180 degree cone). Sparks fall with heavy gravity, bounce and pierce for **1.5 s**, dealing **4 x level** damage every 0.05 s to enemies within 2 m (**80 x level per second**).",
+  "stats": [
+   [
+    "Sparks",
+    "6 per explosion"
+   ],
+   [
+    "Damage",
+    "4 x level every 0.05 s (80 x level per second) within 2 m"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Speed",
+    "50 m/s, gravity x4"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Enhanceable: its [Enhancements](Enhancements.md) are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d47905: spawn 6, cone 180"
+  ],
+  "confidence": "code",
+  "primary_l1": "80"
+ },
+ "DA_AbilityMod_BombExplosion": {
+  "summary": "Ability explosions scatter 4 bombs.",
+  "effect": "Each explosion throws **4 bombs** (120 degree cone upward). They fall and explode after 1 s or on impact for **100 x level** damage within **12.5 m** (1250 units).",
+  "stats": [
+   [
+    "Bombs",
+    "4 per explosion"
+   ],
+   [
+    "Damage",
+    "100 x level, radius 12.5 m (1250 units)"
+   ],
+   [
+    "Fuse",
+    "1 s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Enhanceable: its [Enhancements](Enhancements.md) are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d47a28: spawn 4, cone 120"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_SpinningBlade": {
+  "summary": "Ability explosions release a homing spinning blade.",
+  "effect": "Each explosion releases **1 spinning blade** (40 degree cone upward). It homes toward enemies for **4 s**, passing through them, and deals **5 x level** damage every 0.05 s to enemies within 4 m (**100 x level per second**).",
+  "stats": [
+   [
+    "Blades",
+    "1 per explosion"
+   ],
+   [
+    "Damage",
+    "5 x level every 0.05 s (100 x level per second) within 4 m (400 units)"
+   ],
+   [
+    "Lifetime",
+    "4 s"
+   ],
+   [
+    "Speed",
+    "25 m/s, homing 1"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Can get [enhancements](Enhancements.md) except Homing ones; they are copied onto the projectiles it spawns."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d47aaf: spawn 1, cone 40"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_IceExplosion": {
+  "summary": "Ability explosions leave an ice field that keeps adding ice stacks.",
+  "effect": "Each explosion leaves an **ice field** for **5 s** with a radius of **10 m** (1000 units). Every 0.25 s it gives each enemy inside **25 x level** [Ice](Status_Effects.md#ice) stacks, **500 x level** stacks over its whole life. The field deals no direct damage.",
+  "stats": [
+   [
+    "Stacks",
+    "25 x level every 0.25 s (500 x level in total)"
+   ],
+   [
+    "Radius",
+    "10 m (1000 units)"
+   ],
+   [
+    "Duration",
+    "5 s"
+   ],
+   [
+    "Damage",
+    "none"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Its field does not allow overlapping fields: a new field removes an older one it overlaps instead of stacking with it.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Ice Cold](Ice_Cold.md) and [Ice Ring](Ice_Ring.md) multiply the stacks; [Fire Ring](Fire_Ring.md) cancels them. See [element strength](Status_Effects.md#element-strength)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140c9ece0 (end): overlapping damage areas with bAllowOverlappingDamageAreas false get an event call (0x140d58130), probably their removal"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = 25 / 0.25 x 5 x level = 500 x level stacks (total over the field's life).",
+  "secondary_l1": "500",
+  "duration_l1": "5"
+ },
+ "DA_AbilityMod_FireExplosion": {
+  "summary": "Ability explosions leave a fire field that keeps adding fire stacks.",
+  "effect": "Each explosion leaves a **fire field** for **6 s** with a radius of **10 m** (1000 units). Every 0.25 s it gives each enemy inside **15 x level** [Fire](Status_Effects.md#fire) stacks, **360 x level** stacks over its whole life. The field deals no direct damage.",
+  "stats": [
+   [
+    "Stacks",
+    "15 x level every 0.25 s (360 x level in total)"
+   ],
+   [
+    "Radius",
+    "10 m (1000 units)"
+   ],
+   [
+    "Duration",
+    "6 s"
+   ],
+   [
+    "Damage",
+    "none"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Its field does not allow overlapping fields: a new field removes an older one it overlaps instead of stacking with it.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Firestarter](Firestarter.md) and [Fire Ring](Fire_Ring.md) multiply the stacks; [Ice Ring](Ice_Ring.md) cancels them. See [element strength](Status_Effects.md#element-strength)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140c9ece0 (end): overlapping damage areas with bAllowOverlappingDamageAreas false get an event call (0x140d58130), probably their removal"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = 15 / 0.25 x 6 x level = 360 x level stacks (total over the field's life).",
+  "secondary_l1": "360",
+  "duration_l1": "6"
+ },
+ "DA_AbilityMod_LightningExplosion": {
+  "summary": "Ability explosions leave a lightning field that keeps adding lightning stacks.",
+  "effect": "Each explosion leaves a **lightning field** for **6 s** with a radius of **12.5 m** (1250 units). Every 0.25 s it gives each enemy inside **50 x level** [Lightning](Status_Effects.md#lightning) stacks, **1200 x level** stacks over its whole life. The field deals no direct damage.",
+  "stats": [
+   [
+    "Stacks",
+    "50 x level every 0.25 s (1200 x level in total)"
+   ],
+   [
+    "Radius",
+    "12.5 m (1250 units)"
+   ],
+   [
+    "Duration",
+    "6 s"
+   ],
+   [
+    "Damage",
+    "none"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Its field does not allow overlapping fields: a new field removes an older one it overlaps instead of stacking with it.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[High Voltage](High_Voltage.md) and [Lightning Ring](Lightning_Ring.md) multiply the stacks; [Poison Ring](Poison_Ring.md) cancels them. See [element strength](Status_Effects.md#element-strength)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140c9ece0 (end): overlapping damage areas with bAllowOverlappingDamageAreas false get an event call (0x140d58130), probably their removal"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = 50 / 0.25 x 6 x level = 1200 x level stacks (total over the field's life).",
+  "secondary_l1": "1200",
+  "duration_l1": "6"
+ },
+ "DA_AbilityMod_PoisonExplosion": {
+  "summary": "Ability explosions leave a poison field that keeps adding poison stacks.",
+  "effect": "Each explosion leaves a **poison field** for **6 s** with a radius of **15 m** (1500 units). Every 0.25 s it gives each enemy inside **15 x level** [Poison](Status_Effects.md#poison) stacks, **360 x level** stacks over its whole life. The field deals no direct damage.",
+  "stats": [
+   [
+    "Stacks",
+    "15 x level every 0.25 s (360 x level in total)"
+   ],
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "6 s"
+   ],
+   [
+    "Damage",
+    "none"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Its field does not allow overlapping fields: a new field removes an older one it overlaps instead of stacking with it.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Poison Ring](Poison_Ring.md) multiplies the stacks (x3.5); [Lightning Ring](Lightning_Ring.md) cancels them. See [element strength](Status_Effects.md#element-strength)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140c9ece0 (end): overlapping damage areas with bAllowOverlappingDamageAreas false get an event call (0x140d58130), probably their removal"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = 15 / 0.25 x 6 x level = 360 x level stacks (total over the field's life).",
+  "secondary_l1": "360",
+  "duration_l1": "6"
+ },
+ "DA_AbilityMod_GiantDrill": {
+  "summary": "Ability explosions create a giant drill that shreds the ground area.",
+  "effect": "Each explosion creates a **giant drill** on the ground for **5 s**. Every 0.05 s it deals **10 x level** damage to enemies within **12.5 m** (1250 units): **1000 x level** over its life.",
+  "stats": [
+   [
+    "Damage",
+    "10 x level every 0.05 s (200 x level per second, 1000 x level total)"
+   ],
+   [
+    "Radius",
+    "12.5 m (1250 units)"
+   ],
+   [
+    "Duration",
+    "5 s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Snaps to the ground (needs ground within 20 m below).",
+   "Spawned by the host in multiplayer.",
+   "The damage number in the item text is the total over the area's whole lifetime."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140d3e610: area text = Damage / Interval x LifeTime x level; Duration = LifeTime"
+  ],
+  "confidence": "code",
+  "duration_l1": "5",
+  "primary_l1": "1000"
+ },
+ "DA_AbilityMod_ScytheVortex": {
+  "summary": "Ability explosions create a scythe vortex that pulls enemies in and cuts them.",
+  "effect": "Each explosion creates a **scythe vortex** on the ground for **5 s**. Every 0.033 s it deals **10 x level** damage to enemies within **15 m** (1500 units), about **1515 x level** over its life, and pulls them toward its centre (suction 0.5, knockback -250).",
+  "stats": [
+   [
+    "Damage",
+    "10 x level every 0.033 s (about 300 x level per second, ~1515 x level total)"
+   ],
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "5 s"
+   ],
+   [
+    "Pull",
+    "suction 0.5"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Snaps to the ground.",
+   "Spawned by the host in multiplayer.",
+   "The damage number in the item text is the total over the area's whole lifetime."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140d3e610: area text = Damage / Interval x LifeTime x level; Duration = LifeTime"
+  ],
+  "confidence": "code",
+  "duration_l1": "5",
+  "primary_l1": "1515"
+ },
+ "DA_AbilityMod_CrystalBarrage": {
+  "summary": "Ability explosions call a crystal barrage over a huge area (at most once per second).",
+  "effect": "An explosion creates a **crystal barrage** for **6 s** that deals **6 x level** damage every 0.05 s to enemies within **25 m** (2500 units): **720 x level** over its life. It has a **1 s cooldown**: explosions within 1 s of the last barrage make none.",
+  "stats": [
+   [
+    "Damage",
+    "6 x level every 0.05 s (120 x level per second, 720 x level total)"
+   ],
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Duration",
+    "6 s"
+   ],
+   [
+    "Cooldown",
+    "1 s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Spawned by the host in multiplayer.",
+   "The damage number in the item text is the total over the area's whole lifetime."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)",
+   "0x140d14780: item cooldown (DA Cooldown 1, ticked per second)",
+   "0x140d3e610: area text = Damage / Interval x LifeTime x level; Duration = LifeTime"
+  ],
+  "confidence": "code",
+  "duration_l1": "6",
+  "primary_l1": "720"
+ },
+ "DA_AbilityMod_EnergyRing": {
+  "summary": "Ability explosions send out an expanding energy ring that knocks enemies back.",
+  "effect": "Each explosion sends out an **energy ring** that expands at 25 m/s for **2.5 s**. Enemies it passes take **20 x level** damage and are knocked back (knockback 2500).",
+  "stats": [
+   [
+    "Damage",
+    "20 x level per hit"
+   ],
+   [
+    "Ring speed",
+    "25 m/s (2500 units/s)"
+   ],
+   [
+    "Duration",
+    "2.5 s"
+   ],
+   [
+    "Knockback",
+    "2500"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1a310: spawn damage area (damage mult = level, radius mult 1)"
+  ],
+  "confidence": "code",
+  "primary_l1": "20"
+ },
+ "DA_AbilityMod_CrystalStrike": {
+  "summary": "Ability explosions call down a crystal strike.",
+  "effect": "Each explosion marks a **crystal strike** at the blast point. After **1 s** it hits for **500 x level** damage within **25 m** (2500 units).",
+  "stats": [
+   [
+    "Damage",
+    "500 x level"
+   ],
+   [
+    "Radius",
+    "25 m (2500 units)"
+   ],
+   [
+    "Delay",
+    "1 s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1b6b0: spawn strike BP_Strike_Crystal"
+  ],
+  "confidence": "code",
+  "primary_l1": "500"
+ },
+ "DA_AbilityMod_SpikeStrike": {
+  "summary": "Ability explosions call down a spike strike.",
+  "effect": "Each explosion marks a **spike strike** at the blast point. After **0.5 s** it hits for **1000 x level** damage within **20 m** (2000 units).",
+  "stats": [
+   [
+    "Damage",
+    "1000 x level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Delay",
+    "0.5 s"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d1b6b0: spawn strike BP_Strike_Spike"
+  ],
+  "confidence": "code",
+  "primary_l1": "1000"
+ },
+ "DA_AbilityMod_BarrelExplosion": {
+  "summary": "Ability explosions drop 3 homing explosive barrels.",
+  "effect": "Each explosion drops **3 explosive barrels** from 10 m above random points inside the explosion radius, thrown with a random push. Each barrel then rolls toward an enemy within 100 m and keeps chasing it until it dies. When a barrel blows up it deals **100 x level** damage within **17.5 m** (1750 units) with knockback 1000.\n\n**What sets a barrel off:**\n\n- it touches the enemy it is chasing,\n- its health runs out. Any damage except Melee and Lesser works, yours or an enemy's,\n- a leak: every hit that does not destroy it adds a leak, and each leak drains 2 health every 0.2 s.",
+  "stats": [
+   [
+    "Barrels",
+    "3 per explosion"
+   ],
+   [
+    "Damage",
+    "100 x level, radius 17.5 m (1750 units)"
+   ],
+   [
+    "Barrel health",
+    "15 (scaled by island)"
+   ],
+   [
+    "Immune to",
+    "melee and lesser damage"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)). The blast is Radial damage caused by you (not Lesser), so your normal damage bonuses and crits apply without the Lesser crit limit. See [Ability Mods](Ability_Mods.md).",
+   "At most 300 spawned destructibles (barrels, landmines, mushrooms) can exist in the game at once; extra ones are not spawned.",
+   "Spawned by the host in multiplayer.",
+   "Barrels ignore melee and Lesser damage, so other mod effects cannot set them off.",
+   "Hitting a barrel with your melee weapon does not damage it, it only knocks it away.",
+   "The blast goes through walls."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d47b5b: 3 barrels, impulse 250-2500",
+   "0x140ca1e30: destructible init (mult, homing)",
+   "0x140d1abc0 / 0x140cd9d30: destructible spawn cap 300 (GM+0x538 / +0x53C)",
+   "0x140ca0bb0 (destructible explode): damage type = the destructible's ExplosionDamageType (Radial for HomingBarrel, LandmineShot, Spore/Ultra mushroom in data), causer = destructible+0x340 (the spawning player), damage x level multiplier (+0x348); radial damage via 0x140d10a10",
+   "0x140ca2af0 (OnComponentHit): explodes when the touched actor is its HomingTarget (+0x318)",
+   "0x140ca19e0: homing push every 0.1 s, target search 10000 units, keeps the target while it lives",
+   "0x140ca3450: damage receive (immune types, melee push x4); 0x140ca3950: explodes at 0 health, else adds a leak",
+   "0x140ca0160: leak tick, 2 x leaks Radial damage every 0.2 s"
+  ],
+  "confidence": "code"
+ },
+ "DA_AbilityMod_LandmineExplosion": {
+  "summary": "Ability explosions scatter 3 landmines.",
+  "effect": "Each explosion tosses **3 landmines** within 5 m sideways and 2.5-7.5 m up. A landmine goes off **0.5 s** after an enemy comes within **15 m** (1500 units), dealing **200 x level** damage within **12.5 m** (1250 units).",
+  "stats": [
+   [
+    "Landmines",
+    "3 per explosion"
+   ],
+   [
+    "Damage",
+    "200 x level, radius 12.5 m (1250 units)"
+   ],
+   [
+    "Trigger",
+    "enemy within 15 m, 0.5 s delay"
+   ],
+   [
+    "Health",
+    "500 (scaled by island)"
+   ],
+   [
+    "Immune to",
+    "melee and lesser damage"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)). The blast is Radial damage caused by you (not Lesser), so your normal damage bonuses and crits apply without the Lesser crit limit. See [Ability Mods](Ability_Mods.md).",
+   "At most 300 spawned destructibles (barrels, landmines, mushrooms) can exist in the game at once; extra ones are not spawned.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d47ff4: 3 landmines",
+   "0x140d1abc0 / 0x140cd9d30: destructible spawn cap 300 (GM+0x538 / +0x53C)",
+   "0x140ca0bb0 (destructible explode): damage type = the destructible's ExplosionDamageType (Radial for HomingBarrel, LandmineShot, Spore/Ultra mushroom in data), causer = destructible+0x340 (the spawning player), damage x level multiplier (+0x348); radial damage via 0x140d10a10"
+  ],
+  "confidence": "code",
+  "primary_l1": "200"
+ },
+ "DA_AbilityMod_SporeExplosion": {
+  "summary": "Ability explosions grow 3 poisonous mushrooms.",
+  "effect": "Each explosion grows **3 spore mushrooms** on the ground at random points inside the explosion radius. When a mushroom is destroyed it explodes for **150 x level** damage and **25 x level** [Poison](Status_Effects.md#poison) stacks within **10 m** (1000 units).\n\nA mushroom only explodes when its health runs out. Any damage does it, from you (also Lesser and Melee), from enemies or from another mushroom. It has no timer and touching it does nothing.",
+  "stats": [
+   [
+    "Mushrooms",
+    "3 per explosion"
+   ],
+   [
+    "Damage",
+    "150 x level + 25 x level poison stacks, radius 10 m"
+   ],
+   [
+    "Mushroom health",
+    "75 (scaled by island)"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)). The blast is Radial damage caused by you (not Lesser), so your normal damage bonuses and crits apply without the Lesser crit limit. See [Ability Mods](Ability_Mods.md).",
+   "At most 300 spawned destructibles (barrels, landmines, mushrooms) can exist in the game at once; extra ones are not spawned.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d482ff: 3 mushrooms, snapped to ground",
+   "0x140d1abc0 / 0x140cd9d30: destructible spawn cap 300 (GM+0x538 / +0x53C)",
+   "0x140ca0bb0 (destructible explode): damage type = the destructible's ExplosionDamageType (Radial for HomingBarrel, LandmineShot, Spore/Ultra mushroom in data), causer = destructible+0x340 (the spawning player), damage x level multiplier (+0x348); radial damage via 0x140d10a10",
+   "data/destructibles.json: no immune damage types, no proximity radius, no physics (so no touch event), no leaks",
+   "0x140ca3950: explodes when health reaches 0; no timer in 0x140ca0240 / 0x140ca1e30"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = 25 x level poison stacks (destructible's debuff stack x level).",
+  "secondary_l1": "25",
+  "primary_l1": "150"
+ },
+ "DA_AbilityMod_UltraMushroom": {
+  "summary": "Ability explosions grow a giant poisonous mushroom (once every 4 s).",
+  "effect": "An explosion grows **1 giant mushroom** at the blast point. When it is destroyed it explodes for **200 x level** damage and **50 x level** [Poison](Status_Effects.md#poison) stacks within **25 m** (2500 units), and throws up 2-6 small mushroom bombs (33 damage, 5 m radius each). **Each bomb grows a spore mushroom where it lands**, the same kind as from [Spore Explosion](Spore_Explosion.md): 150 x level damage and 25 x level Poison stacks within 10 m when destroyed. It has a **4 s cooldown**.\n\nLike spore mushrooms, it only explodes when its health runs out. Any damage does it, from you or from enemies. It has no timer.",
+  "stats": [
+   [
+    "Mushrooms",
+    "1, at most once every 4 s"
+   ],
+   [
+    "Damage",
+    "200 x level + 50 x level poison stacks, radius 25 m (2500 units)"
+   ],
+   [
+    "Extra",
+    "2-6 bombs, 33 damage each in 5 m (does not grow with level); each one leaves a spore mushroom (150 x level, 10 m)"
+   ],
+   [
+    "Mushroom health",
+    "30 (scaled by island)"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)). The blast is Radial damage caused by you (not Lesser), so your normal damage bonuses and crits apply without the Lesser crit limit. See [Ability Mods](Ability_Mods.md).",
+   "At most 300 spawned destructibles (barrels, landmines, mushrooms) can exist in the game at once; extra ones are not spawned.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990: explosion mod spawns",
+   "0x140d3dfd0: item text numbers",
+   "0x140d48603: item cooldown check (DA Cooldown 4)",
+   "0x140d1abc0 / 0x140cd9d30: destructible spawn cap 300 (GM+0x538 / +0x53C)",
+   "0x140ca0bb0 (destructible explode): damage type = the destructible's ExplosionDamageType (Radial for HomingBarrel, LandmineShot, Spore/Ultra mushroom in data), causer = destructible+0x340 (the spawning player), damage x level multiplier (+0x348); radial damage via 0x140d10a10",
+   "0x140ca29a5-0x140ca2abc: 2-6 DA_Projectile_Mushroom thrown up when it explodes, no damage multiplier",
+   "DA_Projectile_Mushroom ExplosionDestructibleToSpawn = BP_Destructible_SporeMushroom; 0x140d46e50-0x140d46e7f passes on the level multiplier of the mushroom that threw it"
+  ],
+  "confidence": "code",
+  "primary_l1": "200"
+ },
+ "DA_AbilityMod_SentryTurret": {
+  "summary": "Ability explosions build a fast-firing sentry turret.",
+  "effect": "Each explosion builds a **sentry turret**. It fires **4 shots per second**, each dealing **10 x level** damage (tiny 0.1 m blast): **40 x level damage per second**.",
+  "stats": [
+   [
+    "Fire rate",
+    "4 shots/s"
+   ],
+   [
+    "Damage",
+    "10 x level per shot (40 x level per second)"
+   ],
+   [
+    "Spread",
+    "100"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Turret rules: each shot deals base x level x (1 + [Enhanced Turrets](Enhanced_Turrets.md)). Turrets appear on the ground within 5 m of the blast (at most 75 at once), shoot enemies up to 100 m away (never Shielded ones), and have 50 x (1 + 0.25 x island) health that drains by 12.5% every second, so they last about 8 s. [Twin Ring](Twin_Ring.md) spawns every turret twice. See [Turrets](Turrets.md).",
+   "Enhanceable: its [enhancements](Enhancements.md) are copied onto the turret's shots.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md) doubles turret health (its text says +200%), so turrets last about 16 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d48a47: turret list",
+   "0x140d49f90: turret shot damage = level",
+   "0x140d3e424: text = shot damage x FireRate x level",
+   "0x140d1bde0: spawn turret (random +-500 X/Y, ground trace), global cap 75",
+   "0x140d4a07b: turret shot damage x level x (1 + Enhanced Turrets)",
+   "0x140d1ddb0: turret health 50 x (1 + 0.25 x island), drain 12.5%/s of it, Ring Of Healthy Turrets x2 after the drain is fixed"
+  ],
+  "confidence": "code",
+  "primary_l1": "40"
+ },
+ "DA_AbilityMod_SniperTurret": {
+  "summary": "Ability explosions build a sniper turret.",
+  "effect": "Each explosion builds a **sniper turret**. It fires **0.66 shots per second**, each dealing **100 x level** damage: **66 x level damage per second**.",
+  "stats": [
+   [
+    "Fire rate",
+    "0.66 shots/s"
+   ],
+   [
+    "Damage",
+    "100 x level per shot (66 x level per second)"
+   ],
+   [
+    "Spread",
+    "25"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Turret rules: each shot deals base x level x (1 + [Enhanced Turrets](Enhanced_Turrets.md)). Turrets appear on the ground within 5 m of the blast (at most 75 at once), shoot enemies up to 100 m away (never Shielded ones), and have 50 x (1 + 0.25 x island) health that drains by 12.5% every second, so they last about 8 s. [Twin Ring](Twin_Ring.md) spawns every turret twice. See [Turrets](Turrets.md).",
+   "Enhanceable: its [enhancements](Enhancements.md) are copied onto the turret's shots.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md) doubles turret health (its text says +200%), so turrets last about 16 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d48a47: turret list",
+   "0x140d49f90: turret shot damage = level",
+   "0x140d3e424: text = shot damage x FireRate x level",
+   "0x140d1bde0: spawn turret (random +-500 X/Y, ground trace), global cap 75",
+   "0x140d4a07b: turret shot damage x level x (1 + Enhanced Turrets)",
+   "0x140d1ddb0: turret health 50 x (1 + 0.25 x island), drain 12.5%/s of it, Ring Of Healthy Turrets x2 after the drain is fixed"
+  ],
+  "confidence": "code",
+  "primary_l1": "66"
+ },
+ "DA_AbilityMod_MortarTurret": {
+  "summary": "Ability explosions build a mortar turret.",
+  "effect": "Each explosion builds a **mortar turret**. It lobs **0.5 shells per second**; each explodes for **150 x level** damage within **15 m** (1500 units): **75 x level damage per second**.",
+  "stats": [
+   [
+    "Fire rate",
+    "0.5 shots/s"
+   ],
+   [
+    "Damage",
+    "150 x level per shell, radius 15 m"
+   ],
+   [
+    "Spread",
+    "250"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Turret rules: each shot deals base x level x (1 + [Enhanced Turrets](Enhanced_Turrets.md)). Turrets appear on the ground within 5 m of the blast (at most 75 at once), shoot enemies up to 100 m away (never Shielded ones), and have 50 x (1 + 0.25 x island) health that drains by 12.5% every second, so they last about 8 s. [Twin Ring](Twin_Ring.md) spawns every turret twice. See [Turrets](Turrets.md).",
+   "Enhanceable: its [enhancements](Enhancements.md) are copied onto the turret's shots.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md) doubles turret health (its text says +200%), so turrets last about 16 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d48a47: turret list",
+   "0x140d49f90: turret shot damage = level",
+   "0x140d3e424: text = shot damage x FireRate x level",
+   "0x140d1bde0: spawn turret (random +-500 X/Y, ground trace), global cap 75",
+   "0x140d4a07b: turret shot damage x level x (1 + Enhanced Turrets)",
+   "0x140d1ddb0: turret health 50 x (1 + 0.25 x island), drain 12.5%/s of it, Ring Of Healthy Turrets x2 after the drain is fixed"
+  ],
+  "confidence": "code",
+  "primary_l1": "75"
+ },
+ "DA_AbilityMod_WaveTurret": {
+  "summary": "Ability explosions build a wave turret.",
+  "effect": "Each explosion builds a **wave turret**. It fires **0.66 waves per second**. Each wave travels 3 s at 30 m/s through enemies and deals **25 x level** damage every 0.05 s to enemies within 5 m (500 units). The text shows **330 x level per second** (25 x 0.66 x 20).",
+  "stats": [
+   [
+    "Fire rate",
+    "0.66 waves/s"
+   ],
+   [
+    "Damage",
+    "25 x level every 0.05 s within 5 m"
+   ],
+   [
+    "Spread",
+    "50"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Turret rules: each shot deals base x level x (1 + [Enhanced Turrets](Enhanced_Turrets.md)). Turrets appear on the ground within 5 m of the blast (at most 75 at once), shoot enemies up to 100 m away (never Shielded ones), and have 50 x (1 + 0.25 x island) health that drains by 12.5% every second, so they last about 8 s. [Twin Ring](Twin_Ring.md) spawns every turret twice. See [Turrets](Turrets.md).",
+   "Enhanceable: its [enhancements](Enhancements.md) are copied onto the turret's shots.",
+   "Spawned by the host in multiplayer."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md) doubles turret health (its text says +200%), so turrets last about 16 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d48a47: turret list",
+   "0x140d49f90: turret shot damage = level",
+   "0x140d3e424: text = shot damage x FireRate x level",
+   "0x140d1bde0: spawn turret (random +-500 X/Y, ground trace), global cap 75",
+   "0x140d4a07b: turret shot damage x level x (1 + Enhanced Turrets)",
+   "0x140d1ddb0: turret health 50 x (1 + 0.25 x island), drain 12.5%/s of it, Ring Of Healthy Turrets x2 after the drain is fixed"
+  ],
+  "confidence": "code",
+  "primary_l1": "330"
+ },
+ "DA_AbilityMod_BeamTurret": {
+  "summary": "Ability explosions build a beam turret.",
+  "effect": "Each explosion builds a **beam turret**. It fires **0.5 slow orbs per second**; each orb carries a beam for **5 s** that deals **6 x level** damage every 0.033 s, about **909 x level** per beam.",
+  "stats": [
+   [
+    "Fire rate",
+    "0.5 shots/s"
+   ],
+   [
+    "Damage",
+    "6 x level every 0.033 s per beam (~909 x level over 5 s)"
+   ],
+   [
+    "Spread",
+    "10"
+   ]
+  ],
+  "details": [
+   "Explosion-spawn rules: triggers on explosions of the main ability and its Split / Targeting duplicates (also Bouncing and Layered explosions), not on clones or mod-made projectiles; on piercing abilities only the first enemy hit counts. Damage grows only with this mod's level (Lesser damage, not boosted by ability damage mods or [Bigger Boom](Bigger_Boom.md)); your normal damage bonuses and crits still apply when it hits. See [Ability Mods](Ability_Mods.md).",
+   "Turret rules: each shot deals base x level x (1 + [Enhanced Turrets](Enhanced_Turrets.md)). Turrets appear on the ground within 5 m of the blast (at most 75 at once), shoot enemies up to 100 m away (never Shielded ones), and have 50 x (1 + 0.25 x island) health that drains by 12.5% every second, so they last about 8 s. [Twin Ring](Twin_Ring.md) spawns every turret twice. See [Turrets](Turrets.md).",
+   "Enhanceable: its [enhancements](Enhancements.md) are copied onto the turret's shots.",
+   "Spawned by the host in multiplayer.",
+   "Beam turret shots also carry a copy of your perks."
+  ],
+  "interactions": [
+   "[Ring Of Healthy Turrets](Ring_Of_Healthy_Turrets.md) doubles turret health (its text says +200%), so turrets last about 16 s."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d48a47: turret list",
+   "0x140d49f90: turret shot damage = level",
+   "0x140d3e424: text = shot damage x FireRate x level",
+   "0x140d1bde0: spawn turret (random +-500 X/Y, ground trace), global cap 75",
+   "0x140d4a07b: turret shot damage x level x (1 + Enhanced Turrets)",
+   "0x140d1ddb0: turret health 50 x (1 + 0.25 x island), drain 12.5%/s of it, Ring Of Healthy Turrets x2 after the drain is fixed",
+   "0x140d4a05d: beam turret shots copy the owner's perks"
+  ],
+  "confidence": "code",
+  "secondary": "The second number in the text = beam damage / interval x lifetime x level (6 / 0.033 x 5 = ~909 x level); Duration = 5 s.",
+  "secondary_l1": "909",
+  "duration_l1": "5"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "home and lists": [
+  "README",
+  "Items",
+  "Perks",
+  "Weapon_Mods",
+  "Ability_Mods",
+  "Melee_Mods",
+  "Relics",
+  "Consumables",
+  "Weapons",
+  "Abilities",
+  "Melee_Weapons",
+  "Enemies",
+  "Glossary",
+  "Game_Data_Sources"
+ ],
+ "combat": [
+  "Damage",
+  "Critical_Hits",
+  "Status_Effects",
+  "Health",
+  "Knockback",
+  "Combo",
+  "Explosions"
+ ],
+ "player": [
+  "Crab",
+  "Movement",
+  "Multiplayer",
+  "Controls"
+ ],
+ "weapons": [
+  "Shooting",
+  "Projectiles"
+ ],
+ "melee": [
+  "Melee"
+ ],
+ "enemies": [
+  "Enemy_Spawning",
+  "Enemy_Scaling",
+  "Elite_Enemies",
+  "Bosses",
+  "Enemy_Buffs",
+  "Enemy_Attacks",
+  "Turrets",
+  "Destructibles"
+ ],
+ "run": [
+  "Runs",
+  "Islands",
+  "Biomes",
+  "Tropical",
+  "Arctic",
+  "Desert",
+  "Volcanic",
+  "Portals",
+  "Blessings",
+  "Challenge_Modifiers",
+  "Looping",
+  "Gauntlet",
+  "Arcade",
+  "Holdout",
+  "Parkour",
+  "Lobby"
+ ],
+ "economy": [
+  "Loot",
+  "Rarity",
+  "Chests",
+  "Shop",
+  "Crystals",
+  "Keys",
+  "Totems",
+  "Salvaging",
+  "Inventory",
+  "Enhancements",
+  "Randomizer",
+  "Auto_Loot"
+ ],
+ "progression": [
+  "Difficulty",
+  "Difficulty_Modifiers",
+  "Ranks",
+  "Account_Level",
+  "Unlocks",
+  "Cosmetics",
+  "Stats"
+ ],
+ "differences": [
+  "Known_Differences"
+ ]
+}

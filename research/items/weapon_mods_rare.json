@@ -1,0 +1,2344 @@
+{
+ "DA_WeaponMod_TripleShot": {
+  "summary": "Chance for a shot to come out as 3 shots side by side.",
+  "effect": "Each shot has a chance (**7% per level**, max 100%) to become a **triple formation**: 3 parallel shots in a row. The gap is the weapon's formation spacing, scaled by spread ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it).",
+  "stats": [
+   [
+    "Shots",
+    "3 in a row"
+   ],
+   [
+    "Chance",
+    "7% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot fired"
+   ]
+  ],
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other formation mods ([Double Shot](Double_Shot.md), Triple Shot, [Arc Shot](Arc_Shot.md), [X Shot](X_Shot.md), [Square Shot](Square_Shot.md)); all that trigger fire together.",
+   "On a single-shot weapon the formation replaces the normal shot. A weapon's own formation (shotguns, [Crossbow](Crossbow.md), [Marksman Rifle](Marksman_Rifle.md) ...) is fired as well, and [Firepower](Firepower.md) shots are added on top. See [Shooting](Shooting.md#formations).",
+   "Every shot of the formation is a full normal shot: all weapon mods, on-hit rolls and its own Split / Scatter / Homing rolls.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [
+   "Each of the 3 shots can trigger on-hit mods and carries its own [Aura Shot](Aura_Shot.md) aura."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4ee40: BuildShotFormation; type 46 rolled with 0x140d50b50 -> AppendFormation(Triple=2, spacing = WeaponDA.FormationSpacing x spreadScale)",
+   "0x140d18090 case 2: offsets (-s,0,0), (0,0,0), (+s,0,0)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_ArcShot": {
+  "summary": "Chance for a shot to come out as a fan of 7 shots.",
+  "effect": "Each shot has a chance (**5% per level**, max 100%) to become an **arc of 7 shots**: one straight ahead and three on each side, turned 5, 10 and 15 degrees (and spaced apart sideways). The angles scale with your spread: [Grip Tape](Grip_Tape.md) makes the fan narrower, [Blind Fire](Blind_Fire.md) wider.",
+  "stats": [
+   [
+    "Shots",
+    "7"
+   ],
+   [
+    "Angles",
+    "0, ±5, ±10, ±15 degrees (x spread scale)"
+   ],
+   [
+    "Chance",
+    "5% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot fired"
+   ]
+  ],
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other formation mods ([Double Shot](Double_Shot.md), [Triple Shot](Triple_Shot.md), Arc Shot, [X Shot](X_Shot.md), [Square Shot](Square_Shot.md)); all that trigger fire together.",
+   "On a single-shot weapon the formation replaces the normal shot. A weapon's own formation (shotguns, [Crossbow](Crossbow.md), [Marksman Rifle](Marksman_Rifle.md) ...) is fired as well, and [Firepower](Firepower.md) shots are added on top. See [Shooting](Shooting.md#formations).",
+   "Every shot of the formation is a full normal shot: all weapon mods, on-hit rolls and its own Split / Scatter / Homing rolls.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4ee40: type 47 -> AppendFormation(LargeArc=10, spacing = FormationSpacing x spreadScale, angle scale = spreadScale (weapon+0x33c))",
+   "0x140d18090 case 10: 7 entries, sideways offsets +-0.5s/+-s/+-1.5s and yaw -15..+15 in 5 degree steps; angles multiplied by the 4th argument at the end",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_XShot": {
+  "summary": "Chance for a shot to come out as 5 shots in an X shape.",
+  "effect": "Each shot has a chance (**4% per level**, max 100%) to become an **X formation**: 5 parallel shots, one in the middle and one at each diagonal corner. The corners are 4x the weapon's formation spacing from the middle (scaled by spread, see [Grip Tape](Grip_Tape.md)).",
+  "stats": [
+   [
+    "Shots",
+    "5 (X shape)"
+   ],
+   [
+    "Spacing",
+    "4 x weapon formation spacing"
+   ],
+   [
+    "Chance",
+    "4% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot fired"
+   ]
+  ],
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other formation mods ([Double Shot](Double_Shot.md), [Triple Shot](Triple_Shot.md), [Arc Shot](Arc_Shot.md), X Shot, [Square Shot](Square_Shot.md)); all that trigger fire together.",
+   "On a single-shot weapon the formation replaces the normal shot. A weapon's own formation (shotguns, [Crossbow](Crossbow.md), [Marksman Rifle](Marksman_Rifle.md) ...) is fired as well, and [Firepower](Firepower.md) shots are added on top. See [Shooting](Shooting.md#formations).",
+   "Every shot of the formation is a full normal shot: all weapon mods, on-hit rolls and its own Split / Scatter / Homing rolls.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4ee40: type 48 -> AppendFormation(X=15, spacing = FormationSpacing x spreadScale x 4)",
+   "0x140d18090 case 15: offsets (-s,-s), (-s,+s), (0,0), (+s,+s), (+s,-s)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_SquareShot": {
+  "summary": "Chance for a shot to come out as 9 shots in a 3x3 square.",
+  "effect": "Each shot has a chance (**3.5% per level**, max 100%) to become a **square formation**: 9 parallel shots in a 3 by 3 grid. The grid spacing is 10x the weapon's formation spacing (scaled by spread, see [Grip Tape](Grip_Tape.md)).",
+  "stats": [
+   [
+    "Shots",
+    "9 (3 x 3 grid)"
+   ],
+   [
+    "Spacing",
+    "10 x weapon formation spacing"
+   ],
+   [
+    "Chance",
+    "3.5% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot fired"
+   ]
+  ],
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other formation mods ([Double Shot](Double_Shot.md), [Triple Shot](Triple_Shot.md), [Arc Shot](Arc_Shot.md), [X Shot](X_Shot.md), Square Shot); all that trigger fire together.",
+   "On a single-shot weapon the formation replaces the normal shot. A weapon's own formation (shotguns, [Crossbow](Crossbow.md), [Marksman Rifle](Marksman_Rifle.md) ...) is fired as well, and [Firepower](Firepower.md) shots are added on top. See [Shooting](Shooting.md#formations).",
+   "Every shot of the formation is a full normal shot: all weapon mods, on-hit rolls and its own Split / Scatter / Homing rolls.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [
+   "9 shots means 9 chances for every on-hit mod."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4ee40: type 73 -> AppendFormation(Square=16, spacing = FormationSpacing x spreadScale x 10)",
+   "0x140d18090 case 16: 9 offsets: (+-s|0, +-s|0) grid",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_Firepower": {
+  "summary": "Every shot fires extra shots, but your weapon gets more spread.",
+  "effect": "Every time you fire, you fire **1 extra shot per level** in the same direction. The extra shots are full normal shots. Your weapon's base spread goes up by a flat **2.5** (the same at every level), so all shots scatter a bit more.",
+  "stats": [
+   [
+    "Extra shots",
+    "1 x level per shot fired"
+   ],
+   [
+    "Spread",
+    "+2.5 base spread (flat)"
+   ]
+  ],
+  "secondary": "",
+  "details": [
+   "Not chance based: works on every shot.",
+   "The +2.5 is added after the spread scale, so [Grip Tape](Grip_Tape.md) and [Blind Fire](Blind_Fire.md) do not change it.",
+   "Added on top of any formation ([Triple Shot](Triple_Shot.md), [Arc Shot](Arc_Shot.md) ...). Each extra shot can trigger on-hit mods and rolls its own Split / Scatter / Homing chances.",
+   "It does not add extra lesser projectiles: \"along with your shots\" mods ([Torpedo Shot](Torpedo_Shot.md), [Dagger Arc](Dagger_Arc.md) ...) still roll once per shot fired."
+  ],
+  "interactions": [
+   "Multiplies the value of [Aura Shot](Aura_Shot.md), [Damage Shot](Damage_Shot.md) and every on-hit mod."
+  ],
+  "notes": [
+   "Probably uses no extra ammo (ammo is taken once per shot fired); not tested in game."
+  ],
+  "code": [
+   "0x140d4ee40: if HasWeaponMod(72) (0x140d05cd0): push round(TrigBuff(72)) zero offsets into the formation array, then weapon+0x338 (base spread) += 2.5",
+   "0x140d08490 / 0x140d153e0: TrigBuff = GetBuff(DA, level) = 1 x level"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_DamageShot": {
+  "summary": "Your shots deal much more damage.",
+  "effect": "Your weapon's shots deal **+200% damage per level**. The bonus is added to the other weapon damage bonuses (for example [Orbiting Shot](Orbiting_Shot.md) and [Juiced](Juiced.md)), so they add up instead of multiplying:\n\n`weapon damage multiplier = (1 + sum of weapon damage mods) x (1 - Brawler) x (1 + Ring Of Power) x (1 - Trigger Ring)`",
+  "stats": [
+   [
+    "Damage",
+    "+200% x level (added to other weapon damage bonuses)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text = your weapon's base projectile damage x 2 x level (for example [Sniper](Sniper.md) 150 -> +300 at level 1), without other bonuses.",
+  "secondary_l1": "2x your weapon's base damage",
+  "details": [
+   "Boosts normal shots and their copies (formations, [Firepower](Firepower.md), Split / Scatter / Targeting).",
+   "Does not boost extra projectiles from other mods ([Torpedo Shot](Torpedo_Shot.md), [Dagger Arc](Dagger_Arc.md) ...), [Aura Shot](Aura_Shot.md) auras, storms or strikes."
+  ],
+  "interactions": [
+   "The other parts of the formula: [Brawler](Brawler.md), [Ring Of Power](Ring_Of_Power.md), [Trigger Ring](Trigger_Ring.md).",
+   "With [Splash Damage](Splash_Damage.md) the boosted damage hits every enemy in the splash."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d08090: weapon damage multiplier (sums TrigBuff of many weapon mods incl. 56 DamageShot, 57 OrbitingShot, 59 Juiced; x relic 33 buff, x (1 - relic 76 debuff), x (1 - melee mod 17 debuff))",
+   "0x140d45be0 start: projectile +0x280 *= 0x140d08090 (only normal shots / duplicates)",
+   "0x140d3ec90 default branch: SecondaryBuff = 0x140d50060 (weapon projectile ExplosionDamage, or its ExplosionProjectileToSpawn's) x buff"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_OrbitingShot": {
+  "summary": "Your shots deal more damage but circle around you instead of flying away.",
+  "effect": "Your shots deal **+100% damage per level** (added to the other weapon damage bonuses) and **orbit around you**. To make that work every shot also gets: a lifetime of at least 2.5 s, **+3 pierces**, and an explosion radius of at least 2.5 m (250 units) so it hits enemies near its path.",
+  "stats": [
+   [
+    "Damage",
+    "+100% x level (added to other weapon damage bonuses)"
+   ],
+   [
+    "Min. lifetime",
+    "2.5 s"
+   ],
+   [
+    "Extra pierces",
+    "+3"
+   ],
+   [
+    "Min. explosion radius",
+    "2.5 m (250 units)"
+   ]
+  ],
+  "secondary": "The \"+X damage\" in the text = your weapon's base projectile damage x 1 x level.",
+  "secondary_l1": "1x your weapon's base damage",
+  "details": [
+   "Only the damage grows with level; the orbit is the same at every level.",
+   "The +3 pierces are not given to copies (Split / Scatter / Targeting) or to weapons whose projectile spawns sub-projectiles (for example [Popcorn Shotgun](Popcorn_Shotgun.md)).",
+   "Boosts normal shots and copies, not extra projectiles from other mods.",
+   "It has the AuraShot pickup tag, so owning it lets [Aura Shot](Aura_Shot.md) drop."
+  ],
+  "interactions": [
+   "Adds up with [Damage Shot](Damage_Shot.md) and [Juiced](Juiced.md).",
+   "[Aura Shot](Aura_Shot.md): long-living shots keep their auras around you."
+  ],
+  "notes": [
+   "Exact orbit radius and speed (movement component OrbitingScale +1) not decoded."
+  ],
+  "code": [
+   "0x140d45be0 type 57: LifeTime(+0x300) = max(LifeTime, 2.5); PMC OrbitingScale(+0x120) += 1; PMC orbit center (+0x128) = OwningC; if DA.ExplosionProjectileToSpawn == null and lesser type != Duplicate: PMC MaxPiercings(+0x148) += 3; ExplosionRadius(+0x318) = max(r, 250)",
+   "0x140d08090: TrigBuff(57) added to the weapon damage multiplier"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_Juiced": {
+  "summary": "More damage, faster fire rate and faster reloads.",
+  "effect": "Each level gives **+15% weapon damage**, **+15% fire rate** and **15% shorter reloads**. Each part is added to the other bonuses of the same kind.\n\nReload time = base x max(0.33, 1 - Juiced - [Adrenaline Amulet](Adrenaline_Amulet.md) - [Ring Of Reloading](Ring_Of_Reloading.md)). With Juiced alone that is 85%, 70%, 55%, 40% of the base time at levels 1-4 and the 33% floor from level 5.",
+  "stats": [
+   [
+    "Damage",
+    "+15% x level"
+   ],
+   [
+    "Fire rate",
+    "+15% x level"
+   ],
+   [
+    "Reload time",
+    "-15% x level of the base time, at least 33%"
+   ]
+  ],
+  "details": [
+   "Fire rate: multiplier = 1 + bonuses (Juiced, [Supercharged](Supercharged.md), [Rapid Fire](Rapid_Fire.md) ...) - penalties, at least 0.05; at most 500 shots per second.",
+   "The damage part only boosts normal shots and copies, not extra projectiles from other mods."
+  ],
+  "interactions": [
+   "Adds up with [Damage Shot](Damage_Shot.md), [Orbiting Shot](Orbiting_Shot.md), [Supercharged](Supercharged.md), [Adrenaline Amulet](Adrenaline_Amulet.md) and [Ring Of Reloading](Ring_Of_Reloading.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d08090: TrigBuff(59) in the weapon damage multiplier",
+   "0x140d4eb00: fire-rate multiplier += TrigBuff(59)",
+   "0x140d50ef0: reload time = ReloadDuration x max(0.33, 1 - TrigBuff(59) - relic 8 buff - relic 50 buff)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_Supercharged": {
+  "summary": "Your weapon fires faster.",
+  "effect": "Your weapon's fire rate goes up by **25% per level**, added to the other fire rate bonuses (not multiplied).",
+  "stats": [
+   [
+    "Fire rate",
+    "+25% x level (additive)"
+   ]
+  ],
+  "details": [
+   "Fire rate multiplier = 1 + Supercharged + [Juiced](Juiced.md) + [Rapid Fire](Rapid_Fire.md) + ... - penalties, at least 0.05; at most 500 shots per second.",
+   "Burst weapons also fire the shots inside a burst faster (the burst gap is divided by the same multiplier).",
+   "More shots per second means more rolls for every chance-based mod."
+  ],
+  "interactions": [
+   "Adds up with [Juiced](Juiced.md) and [Rapid Fire](Rapid_Fire.md). See [Shooting](Shooting.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4eb00: weapon+0x2c8 fire-rate multiplier += TrigBuff(58); interval = 1 / min(mult x BaseFireRate, 500); burst interval = max(TimeBetweenBurstShots / mult, 0.01)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_SplashDamage": {
+  "summary": "Your shots explode, damaging every enemy near the impact.",
+  "effect": "Each shot's explosion radius grows by **5 m (500 units) per level**, so the shot's damage hits every enemy in that radius as an [explosion](Explosions.md), not just the one it touches.\n\nBecause the radius is now above 2 m, the shot uses **explosion falloff** (full damage within 1 m, down to 25% at the edge) instead of the normal bullet range falloff.",
+  "stats": [
+   [
+    "Explosion radius",
+    "+500 x level (5 m per level)"
+   ]
+  ],
+  "details": [
+   "The bonus is added to the shot's explosion radius; [Big Shot](Big_Shot.md) only makes the bullet itself bigger, not the splash.",
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) enlarge it; [Sweet Spot](Sweet_Spot.md) removes the falloff.",
+   "Not chance based: every normal shot and copy splashes. Extra projectiles from other mods do not."
+  ],
+  "interactions": [
+   "[Damage Shot](Damage_Shot.md) and other weapon damage bonuses raise the splash damage (it is the shot's own damage)."
+  ],
+  "notes": [
+   "The visual \"SplashDamageRadius\" effect parameter is set to bonus x 1.25; the real damage radius is the projectile's explosion radius."
+  ],
+  "code": [
+   "0x140d45be0 type 76: ExplosionRadius(+0x318) += TrigBuff(76) (= 500 x level)",
+   "0x140d49520 @0x140d4acb0: ExplosionRadius *= RadiusMultiplier (+0x288); SizeMultiplier (+0x290, Big Shot) only scales the collision sphere and mesh",
+   "0x140d46990 @0x140d48e43: hit FX parameter SplashDamageRadius = buff x 1.25",
+   "0x140d0fc30: radius > 199 (checked before Magnify) uses explosion falloff (100% within 100 units to 25% at the edge) instead of weapon range falloff"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_DiceShot": {
+  "summary": "All chance-based weapon mods trigger much more often.",
+  "effect": "Every chance-based weapon mod's trigger chance is multiplied by **1 + level** (x2 at level 1, x3 at level 2 ...). The bonus is added to [Lucky Shot](Lucky_Shot.md)'s before multiplying:\n\n`chance x (1 + Lucky Shot + Dice Shot [+ Ring Of Favoritism]) x weapon trigger multiplier`",
+  "stats": [
+   [
+    "Chance multiplier",
+    "x (1 + level + Lucky Shot bonus)"
+   ]
+  ],
+  "details": [
+   "Works on every weapon mod roll: formations ([Triple Shot](Triple_Shot.md) ...), \"along with your shots\" mods ([Torpedo Shot](Torpedo_Shot.md) ...), on-hit mods ([Link Shot](Link_Shot.md) ...), [Split Shot](Split_Shot.md), [Scatter Shot](Scatter_Shot.md), [Homing Shot](Homing_Shot.md), [Popcorn Shot](Popcorn_Shot.md), [Spark Shot](Spark_Shot.md) ...",
+   "Does not affect ability mods, melee mods, perks, or weapon mods that are not chance based (storms, strikes, [Health Shot](Health_Shot.md) ...).",
+   "The inventory shows chances with Dice Shot included.",
+   "It does not make limited mods count as maxed: that check only uses the weapon's multiplier."
+  ],
+  "interactions": [
+   "Adds up with [Lucky Shot](Lucky_Shot.md); [Ring Of Favoritism](Ring_Of_Favoritism.md) can add more."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d15470: roll multiplier = 1 + TrigBuff(PS, 45 LuckyShot) + TrigBuff(PS, 96 DiceShot) [+ relic 77 buff if allowed]",
+   "0x140d156a0: same multiplier for the inventory display",
+   "0x140d06020: maxed check uses only WeaponModTriggerRollMultiplier"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_HealthShot": {
+  "summary": "Heal a little every time your shots damage an enemy.",
+  "effect": "When one of your shots damages an enemy you **heal level x your weapon's mod trigger multiplier** health, at most **once every 0.1 s**. For example 2.5 per level with the [Auto Rifle](Auto_Rifle.md), 7 per level with the [Sniper](Sniper.md), 1.5 per level with the [Minigun](Minigun.md).",
+  "stats": [
+   [
+    "Heal per hit",
+    "level x weapon mod trigger multiplier"
+   ],
+   [
+    "Limit",
+    "once per 0.1 s"
+   ]
+  ],
+  "details": [
+   "Only hits with the Health Shot tag count: your normal shots and copies (formations, Split / Scatter / Targeting), including their explosion and touch damage. Extra projectiles from other mods, auras, storms and strikes do not heal.",
+   "No heal from lesser enemies (minions spawned by other enemies). On Regenerating enemies an extra health check is made (probably so you can't heal off health they regenerate).",
+   "It is a normal heal: [Amber Resin](Amber_Resin.md) raises it, the No Healing [challenge modifier](Challenge_Modifiers.md) blocks it.",
+   "Not chance based, so [Dice Shot](Dice_Shot.md) does nothing. The inventory value already includes your weapon's multiplier."
+  ],
+  "interactions": [
+   "Best with high-multiplier weapons: [Sniper](Sniper.md) and [Rocket Launcher](Rocket_Launcher.md) x7, [Arcane Wand](Arcane_Wand.md) x5.5. See [Health](Health.md)."
+  ],
+  "notes": [
+   "The Regenerating-enemy check compares the enemy's plates + health with a stored value; meaning not fully decoded."
+  ],
+  "code": [
+   "0x140d45be0 type 54: adds damage tag 3 (HealthShot) to the shot's damage info",
+   "0x140c85540 @0x140c86255: if tag 3 and 0x140d04c90 (0.1 s since last) -> heal 0x140d05dc0 = TrigBuff(54) x PS.WeaponDA.WeaponModTriggerRollMultiplier; skipped if enemy bIsLesserEnemy; special check if EnemyBuff == Regenerating",
+   "0x140d02bb0: adds the healed amount to the mod's AccumulatedBuff (stat)",
+   "0x140c86283..0x140c86295: heal amount 0x140d05dc0 applied through the player Heal vfunc +0x948 (Amber Resin, No Healing apply); Regenerating (EnemyBuff 4) check at 0x140c86206 compares plates x plate health + health with enemy+0x968"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_MoneyShot": {
+  "summary": "Gain crystals every time your shots damage an enemy.",
+  "effect": "When one of your shots damages an enemy you gain **level x your weapon's mod trigger multiplier** [crystals](Crystals.md), rounded (for example 3 per level with the [Auto Rifle](Auto_Rifle.md), 7 with the [Sniper](Sniper.md)), at most **3 times per 0.15 s**.\n\nWeapons whose projectiles deal touch damage ([Flamethrower](Flamethrower.md), [Blade Launcher](Blade_Launcher.md), [Lightning Scepter](Lightning_Scepter.md)) use half their multiplier (at least 1).",
+  "stats": [
+   [
+    "Crystals per hit",
+    "round(level x weapon mod trigger multiplier)"
+   ],
+   [
+    "Touch-damage weapons",
+    "multiplier halved (min 1)"
+   ],
+   [
+    "Limit",
+    "3 payouts per 0.15 s"
+   ]
+  ],
+  "details": [
+   "Only hits with the Money Shot tag count: your normal shots and copies, including their explosion and touch damage. Extra projectiles from other mods, auras, storms and strikes do not pay.",
+   "Nothing from lesser enemies (minions spawned by other enemies); Regenerating enemies get the same extra check as [Health Shot](Health_Shot.md).",
+   "Not chance based, so [Dice Shot](Dice_Shot.md) does nothing. The inventory value already includes your weapon's multiplier."
+  ],
+  "interactions": [
+   "Best with high-multiplier weapons that hit often."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d45be0 type 55: adds damage tag 4 (MoneyShot); also sets the shot's CrystalMultiplier FX parameter to the level",
+   "0x140c85540 @0x140c862a8: if tag 4 and 0x140d04cf0 (window 0.15 s, max 3) -> 0x140d02830 add crystals 0x140d07470",
+   "0x140d07470: m = WeaponDA.WeaponModTriggerRollMultiplier; if weapon ProjectileDA.ProximityDamageRadius > 0: m = max(m x 0.5, 1); amount = round(TrigBuff(55) x m)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_AuraShot": {
+  "summary": "Every shot carries a damaging aura that hurts enemies near it.",
+  "effect": "Every shot you fire has an **aura with a 10 m (1000 unit) radius**. While it flies, every enemy inside takes **2 x level damage every 0.05 s**, so **40 x level damage per second per shot**.",
+  "stats": [
+   [
+    "Aura radius",
+    "10 m (1000 units)"
+   ],
+   [
+    "Tick",
+    "every 0.05 s"
+   ],
+   [
+    "Damage per tick",
+    "2 x level"
+   ],
+   [
+    "Damage per second",
+    "40 x level per shot"
+   ]
+  ],
+  "details": [
+   "Every normal shot and copy (formations, [Firepower](Firepower.md), Split / Scatter / Targeting) has its own aura. Extra projectiles from other mods have none.",
+   "Aura damage is Lesser damage and is not raised by weapon damage mods like [Damage Shot](Damage_Shot.md) (your global damage bonuses still apply).",
+   "The inventory value is already per second (2 x level x 20).",
+   "Only offered once you own an item with the AuraShot pickup tag: [Glue Shot](Glue_Shot.md) or [Orbiting Shot](Orbiting_Shot.md) (see [Loot](Loot.md))."
+  ],
+  "interactions": [
+   "[Orbiting Shot](Orbiting_Shot.md): shots live at least 2.5 s and circle you, keeping their auras close.",
+   "Slow, long-living projectiles get the most out of it."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d45be0 type 60: projectile +0x3b0 (aura damage) = TrigBuff(60) = 2 x level",
+   "0x140d49520 @0x140d4b433: AuraDamageInfo.Damage = +0x3b0, type Lesser; proximity timer 0.05 s looping",
+   "0x140d465f0: if +0x3b0 > 0: radial damage radius 1000 with AuraDamageInfo",
+   "0x140d3ec90 type 60: PrimaryBuff = buff x 20"
+  ],
+  "confidence": "code",
+  "secondary": "",
+  "primary_l1": "40"
+ },
+ "DA_WeaponMod_PumpkinShot": {
+  "summary": "Chance to also lob an exploding pumpkin when you shoot.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also lob **1 pumpkin**. It arcs down with gravity, homes in a little, bounces up to 10 times and **explodes** on an enemy or after 2.5 s: **100 x level scale** damage in a 7.5 m (750 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "100 x level scale"
+   ],
+   [
+    "Explosion radius",
+    "7.5 m (750 units)"
+   ],
+   [
+    "Speed",
+    "4000"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ],
+   [
+    "Bounces",
+    "10"
+   ],
+   [
+    "Homing",
+    "0.5 (weak)"
+   ]
+  ],
+  "secondary": "Damage of the pumpkin: 100 x level scale (100 / 150 / 200 / 250 at levels 1-4).",
+  "secondary_l1": "100",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md)."
+  ],
+  "interactions": [
+   "[Explosions](Explosions.md) rules apply to the blast."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 62: formation Single, PumpkinDA (Spawnables+0x1d0), lesser type 10",
+   "data: DA_Projectile_Pumpkin",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_DaggerArc": {
+  "summary": "Chance to also throw a fan of 7 daggers when you shoot.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also throw **7 daggers in a fan** (straight ahead and 5, 10, 15 degrees to each side). Daggers pierce and bounce, live 1.5 s and hit every enemy within 2.5 m (250 units) for **5 x level scale damage 20 times per second** (100 x level scale per second, per dagger).",
+  "stats": [
+   [
+    "Projectiles",
+    "7 (fan, ±15 degrees)"
+   ],
+   [
+    "Damage",
+    "5 per tick x level scale (100/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "5000"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Pierce / bounce",
+    "99 / 99"
+   ]
+  ],
+  "secondary": "Damage per second of one dagger: 5 x 20 x level scale (100 / 150 / 200 / 250 at levels 1-4).",
+  "secondary_l1": "100",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second).",
+   "The fan's angles scale with your weapon's spread scale ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 63: formation LargeArc (7), spacing 50 x spreadScale, DaggerDA (Spawnables+0x1d8), lesser type 11",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_Dagger",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d52721: AppendFormation(LargeArc, spacing 50 x spread scale, angle scale = spread scale weapon+0x33c); same angle scale for Piercing Wave, Arcane Blast, Mace Shot, Sharpened Axe"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_TornadoShot": {
+  "summary": "Chance to also fire a tornado that lifts enemies.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also fire **1 tornado**. It moves slowly (speed 2000), passes through enemies and destructible objects, bounces up to 3 times and lasts 3.5 s. Every enemy within 5 m (500 units) takes **10 x level scale damage 20 times per second** (200 x level scale per second) and is knocked **upwards** (knockback 2000).",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "10 per tick x level scale (200/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "5 m (500 units)"
+   ],
+   [
+    "Knockback",
+    "2000, upwards"
+   ],
+   [
+    "Speed",
+    "2000"
+   ],
+   [
+    "Lifetime",
+    "3.5 s"
+   ]
+  ],
+  "secondary": "Damage per second: 10 x 20 x level scale (200 / 300 / 400 / 500 at levels 1-4).",
+  "secondary_l1": "200",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [
+   "See [Knockback](Knockback.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 64: formation Single, TornadoDA (Spawnables+0x1e0), lesser type 12",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_TornadoShot (ExplosionDamageTag UpwardsKnockback, ExplosionKnockbackStrength 2000, bIgnoreDestructibleCollision)",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_PiercingWave": {
+  "summary": "Chance to also fire a fan of 7 slow piercing waves.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also fire **7 waves in a fan** (straight ahead and 5, 10, 15 degrees to each side). Waves are slow (speed 3000), pierce enemies and last 3 s. Every enemy within 4 m (400 units) of a wave takes **8 x level scale damage 20 times per second** (160 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "7 (fan, ±15 degrees)"
+   ],
+   [
+    "Damage",
+    "8 per tick x level scale (160/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "4 m (400 units)"
+   ],
+   [
+    "Speed",
+    "3000"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ],
+   [
+    "Pierce",
+    "99"
+   ]
+  ],
+  "secondary": "Damage per second of one wave: 8 x 20 x level scale (160 / 240 / 320 / 400 at levels 1-4).",
+  "secondary_l1": "160",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second).",
+   "The fan's angles scale with your weapon's spread scale ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 65: formation LargeArc (7), spacing 50 x spreadScale, PiercingWaveDA (Spawnables+0x1e8), lesser type 13",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_PiercingWave",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d527cf..0x140d527e0: AppendFormation(LargeArc, 50 x spread scale, angle scale = spread scale)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ArcaneBlast": {
+  "summary": "Chance to also fire 3 short-range arcane blasts.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also fire **3 arcane blasts** in a small fan (straight ahead and 10 degrees to each side). Blasts are fast (speed 7500), pierce and live only 1.5 s. Every enemy within 2.5 m (250 units) of a blast takes **6 x level scale damage and 10 [Arcane](Status_Effects.md#arcane) stacks 20 times per second** (120 x level scale damage and 200 Arcane stacks per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "3 (fan, ±10 degrees)"
+   ],
+   [
+    "Damage",
+    "6 per tick x level scale (120/s at level 1)"
+   ],
+   [
+    "Arcane stacks",
+    "10 per tick (200/s), not raised by level"
+   ],
+   [
+    "Damage radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "7500"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ]
+  ],
+  "secondary": "Damage per second of one blast: 6 x 20 x level scale (120 / 180 / 240 / 300 at levels 1-4).",
+  "secondary_l1": "120",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no elemental enhancements for this mod).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second).",
+   "The fan's angles scale with your weapon's spread scale ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it).",
+   "The blast carries 200 Arcane stacks; each touch tick applies 5% of them (10). Only the damage grows with level."
+  ],
+  "interactions": [
+   "[Potent Magic](Potent_Magic.md) and [Arcane Ring](Arcane_Ring.md) multiply the Arcane stacks ([element strength](Status_Effects.md#element-strength))."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 66: formation SmallArc (3, +-10 degrees), spacing 50 x spreadScale, ArcaneBlastDA (Spawnables+0x1f0), lesser type 14",
+   "0x140d49520 @0x140d4a5d8: lesser type 14 adds debuff {Arcane(5), 200} to the explosion damage info",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_ArcaneBlast",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d52821: angle scale = spread scale (weapon+0x33c)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ShotgunBlast": {
+  "summary": "Chance to also fire a 6-pellet shotgun blast.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also fire a **shotgun blast of 6 pellets**, scattered randomly within a 10 degree cone. Pellets are very fast (speed 15000), live 0.75 s and each deals **40 x level scale** damage to what it hits.",
+  "stats": [
+   [
+    "Projectiles",
+    "6 pellets (random, 10 degree cone)"
+   ],
+   [
+    "Damage",
+    "40 x level scale per pellet"
+   ],
+   [
+    "Speed",
+    "15000"
+   ],
+   [
+    "Lifetime",
+    "0.75 s (short range)"
+   ]
+  ],
+  "secondary": "Damage of one pellet: 40 x level scale (40 / 60 / 80 / 100 at levels 1-4).",
+  "secondary_l1": "40",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Debuff stacks on its pellets are halved: an elemental [enhancement](Enhancements.md) gives 25 stacks per pellet instead of 50."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 67: formation MediumCluster (6 entries, all straight; spread comes from the weapon's spread cone), ShotgunDA (Spawnables+0x1f8), lesser type 15",
+   "data: DA_Projectile_Shotgun",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d45b46 (enhancements applied to a projectile): lesser type 15 (Shotgun Blast) -> every debuff stack = round(0.5 x stack)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_MaceShot": {
+  "summary": "Chance to also fire 3 bouncing mace balls.",
+  "effect": "Each time you fire there is a chance (2.5% at level 1) to also fire **3 mace balls** in a small fan (straight ahead and 10 degrees to each side). They fall with gravity, bounce and pierce, and last 3 s. Every enemy within 2.5 m (250 units) of a ball takes **6 x level scale damage 20 times per second** (120 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "3 (fan, ±10 degrees)"
+   ],
+   [
+    "Damage",
+    "6 per tick x level scale (120/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "3000"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ],
+   [
+    "Pierce / bounce",
+    "99 / 99"
+   ]
+  ],
+  "secondary": "Damage per second of one ball: 6 x 20 x level scale (120 / 180 / 240 / 300 at levels 1-4).",
+  "secondary_l1": "120",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second).",
+   "The fan's angles scale with your weapon's spread scale ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 68: formation SmallArc (3), spacing 10 x spreadScale, MaceBallDA (Spawnables+0x200), lesser type 16",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_MaceBall",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d528d7: angle scale = spread scale (weapon+0x33c)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_FireworkShot": {
+  "summary": "Chance to also launch 3 wobbly exploding fireworks.",
+  "effect": "Each time you fire there is a chance (2% at level 1) to also launch **3 fireworks**. They start together and spread out on their wobbly paths (speed 5000), then explode on hit or after 3 s: **50 x level scale** damage each in a 7.5 m (750 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "3"
+   ],
+   [
+    "Damage",
+    "50 x level scale each"
+   ],
+   [
+    "Explosion radius",
+    "7.5 m (750 units)"
+   ],
+   [
+    "Speed",
+    "5000"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ]
+  ],
+  "secondary": "Damage of one firework: 50 x level scale (50 / 75 / 100 / 125 at levels 1-4).",
+  "secondary_l1": "50",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md)."
+  ],
+  "interactions": [
+   "[Explosions](Explosions.md) rules apply to the blasts."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 69: formation SmallCluster (3 entries), FireworkDA (Spawnables+0x208), lesser type 17",
+   "data: DA_Projectile_Firework (ChaoticScale 0.75)",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ThornShot": {
+  "summary": "Chance to also fire a homing thorn that sticks to an enemy.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also fire **1 thorn**. It is very fast (speed 15000), **homes in strongly** and **sticks** to the enemy it hits. For its 3 s life it hits every enemy within 1.5 m (150 units) for **3 x level scale damage 20 times per second** (60 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "3 per tick x level scale (60/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "1.5 m (150 units)"
+   ],
+   [
+    "Speed",
+    "15000"
+   ],
+   [
+    "Homing",
+    "5 (strong)"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ]
+  ],
+  "secondary": "Damage per second: 3 x 20 x level scale (60 / 90 / 120 / 150 at levels 1-4).",
+  "secondary_l1": "60",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 70: formation Single, ThornDA (Spawnables+0x218), lesser type 18",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_Thorn (bGlueToHitCharacters, HomingScale 5)",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_TorpedoShot": {
+  "summary": "Chance to also fire a homing torpedo.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also fire **1 torpedo**. It is launched **straight up**, then **homes in** on enemies (speed 5000, turns quickly). It explodes on hit or after 3 s: **250 x level scale** damage in a 2.5 m (250 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "250 x level scale"
+   ],
+   [
+    "Explosion radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "5000"
+   ],
+   [
+    "Homing",
+    "1 (fast turning)"
+   ],
+   [
+    "Lifetime",
+    "3 s"
+   ]
+  ],
+  "secondary": "Damage of the torpedo: 250 x level scale (250 / 375 / 500 / 625 at levels 1-4).",
+  "secondary_l1": "250",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 82: formation Single, TorpedoDA (Spawnables+0x248), lesser type 23",
+   "data: DA_Projectile_Torpedo (HomingScale 1, HomingLerpSpeed 10)",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d50660 (GetShotDir): lesser type 23 (TorpedoShot) gets direction (0,0,1), i.e. it is launched straight up; type 15 (ShotgunBlast) gets a random 10 degree cone; other lesser types get no spread"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_FireballShot": {
+  "summary": "Chance to also fire a burning fireball.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also fire **1 fireball** (speed 6500). It explodes on hit or after 2.5 s: **30 x level scale** damage and **100 [Fire](Status_Effects.md#fire) stacks** in a 5 m (500 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "30 x level scale"
+   ],
+   [
+    "Fire stacks",
+    "100 (not raised by level)"
+   ],
+   [
+    "Explosion radius",
+    "5 m (500 units)"
+   ],
+   [
+    "Speed",
+    "6500"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ]
+  ],
+  "secondary": "Damage of the fireball: 30 x level scale (30 / 45 / 60 / 75 at levels 1-4).",
+  "secondary_l1": "30",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no elemental enhancements for this mod).",
+   "Only the damage grows with level; the 100 Fire stacks are fixed."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Fire stacks ([Firestarter](Firestarter.md), [Fire Ring](Fire_Ring.md)); [Ice Ring](Ice_Ring.md) sets them to 0."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 83: formation Single, FireballDA (Spawnables+0x250), lesser type 24",
+   "0x140d49520 @0x140d4a7dd: lesser type 24 adds debuff {Fire(2), 100} to the explosion damage info",
+   "data: DA_Projectile_Fireball",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SharpenedAxe": {
+  "summary": "Chance to also throw 3 spinning axes.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also throw **3 axes** in a small fan (straight ahead and 10 degrees to each side). They fly for 2 s (speed 5000) and hit every enemy within 4 m (400 units) for **5 x level scale damage 20 times per second** (100 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "3 (fan, ±10 degrees)"
+   ],
+   [
+    "Damage",
+    "5 per tick x level scale (100/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "4 m (400 units)"
+   ],
+   [
+    "Speed",
+    "5000"
+   ],
+   [
+    "Lifetime",
+    "2 s"
+   ]
+  ],
+  "secondary": "Damage per second of one axe: 5 x 20 x level scale (100 / 150 / 200 / 250 at levels 1-4).",
+  "secondary_l1": "100",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second).",
+   "The fan's angles scale with your weapon's spread scale ([Grip Tape](Grip_Tape.md) narrows it, [Blind Fire](Blind_Fire.md) widens it).",
+   "Axes have no pierce in their data (MaxPiercings 0), so an axe probably stops at the first enemy it touches."
+  ],
+  "interactions": [],
+  "notes": [
+   "Unverified: whether axes really stop on the first enemy hit."
+  ],
+  "code": [
+   "0x140d525a0 type 84: formation SmallArc (3), spacing 10 x spreadScale, SharpenedAxeDA (Spawnables+0x258), lesser type 25",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_SharpenedAxe",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d52a62: angle scale = spread scale (weapon+0x33c)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_TriangleShot": {
+  "summary": "Chance to also fire a powerful exploding triangle.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also fire **1 triangle** (speed 6500). It explodes on hit or after 2.5 s: **200 x level scale** damage in a 7.5 m (750 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "200 x level scale"
+   ],
+   [
+    "Explosion radius",
+    "7.5 m (750 units)"
+   ],
+   [
+    "Speed",
+    "6500"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ]
+  ],
+  "secondary": "Damage of the triangle: 200 x level scale (200 / 300 / 400 / 500 at levels 1-4).",
+  "secondary_l1": "200",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md)."
+  ],
+  "interactions": [
+   "[Explosions](Explosions.md) rules apply."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d525a0 type 85: formation Single, TriangleDA (Spawnables+0x260), lesser type 26",
+   "data: DA_Projectile_Triangle",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_BeamShot": {
+  "summary": "Chance to also fire a slow orb that drags a long damaging beam.",
+  "effect": "Each time you fire there is a chance (3% at level 1) to also fire **1 slow orb** (speed 1000, slowing down) that lives 5 s and carries a **beam**: 2 m (200 units) thick, growing to 75 m (7500 units) long over 2 s. Enemies touching the beam take **4.5 x level scale damage every 0.033 s** (about 136 x level scale per second, about 682 x level scale over 5 s).",
+  "stats": [
+   [
+    "Projectiles",
+    "1 orb + beam"
+   ],
+   [
+    "Beam damage",
+    "4.5 x level scale every 0.033 s"
+   ],
+   [
+    "Beam size",
+    "radius 200, length up to 7500"
+   ],
+   [
+    "Duration",
+    "5 s"
+   ],
+   [
+    "Orb speed",
+    "1000 (slowing down)"
+   ]
+  ],
+  "secondary": "Total beam damage over its life: 4.5 / 0.033 x 5 (about 682) x level scale. Duration = 5 s.",
+  "secondary_l1": "682",
+  "duration_l1": "5",
+  "details": [
+   "Rolled once per shot fired (every shot of a burst rolls again), separately from the other mods.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md)."
+  ],
+  "interactions": [],
+  "notes": [
+   "Beam direction (it follows the orb) not checked in game."
+  ],
+  "code": [
+   "0x140d525a0 type 86: formation Single, BeamDA (Spawnables+0x220), lesser type 27",
+   "0x140d49520 @0x140d4b5d1: DA.AttachedBeamToSpawn -> 0x140d1a090 with damage multiplier +0x280",
+   "0x140d3ec90 type 86 -> 0x140d3e540: SecondaryBuff = Damage / DamageInterval x LifeTime x scale, Duration = LifeTime",
+   "data: BP_Beam_BeamShot, DA_Projectile_Beam",
+   "0x140d525a0 (called from weapon Fire 0x140d4f410): rolls via 0x140d50b50 and spawns lesser projectiles with 0x140d51ba0(formation, DA, lesser type)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_LinkShot": {
+  "summary": "Shots that hit enemies can burst into 2 exploding link shots.",
+  "effect": "When your shot hits an enemy there is a chance (2.5% at level 1) to spawn **2 link shots** at the hit point. They fly at random enemies within 100 m (10000 units) of the hit enemy (each picks its own, so both may pick the same one); with no other enemy they fly off in random, mostly flat directions. Each explodes on hit or after 1.5 s: **50 x level scale** damage in a 5 m (500 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "2"
+   ],
+   [
+    "Damage",
+    "50 x level scale each"
+   ],
+   [
+    "Explosion radius",
+    "5 m (500 units)"
+   ],
+   [
+    "Speed",
+    "5000"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Target search",
+    "100 m (10000 units)"
+   ]
+  ],
+  "secondary": "Damage of one link shot: 50 x level scale (50 / 75 / 100 / 125 at levels 1-4).",
+  "secondary_l1": "50",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 52: 0x140d492f0 (targets within 10000) -> 0x140d4bb00(count 2, LinkDA Spawnables+0x1b8, lesser type 7)",
+   "0x140d4bb00: random target per projectile; straight up if DA.HomingScale > 0; random dir if no targets",
+   "data: DA_Projectile_Link",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_DrillShot": {
+  "summary": "Shots that hit enemies can spawn 2 piercing drills.",
+  "effect": "When your shot hits an enemy there is a chance (2.5% at level 1) to spawn **2 drills** at the hit point. They fly at random enemies within 100 m (10000 units) of the hit enemy (each picks its own, so both may pick the same one); with no other enemy they fly off in random, mostly flat directions. Drills start very fast (speed 10000) and slow down quickly, pierce and live 1.5 s. Every enemy within 2.5 m (250 units) of a drill takes **4 x level scale damage 20 times per second** (80 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "2"
+   ],
+   [
+    "Damage",
+    "4 per tick x level scale (80/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "10000, slowing down"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Pierce",
+    "99"
+   ]
+  ],
+  "secondary": "Damage per second of one drill: 4 x 20 x level scale (80 / 120 / 160 / 200 at levels 1-4).",
+  "secondary_l1": "80",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 53: 0x140d4bb00(count 2, DrillDA Spawnables+0x1c0, lesser type 8)",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_Drill (AccelerationScale -5)",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_BubbleShot": {
+  "summary": "Shots that hit enemies can release a damaging bubble.",
+  "effect": "When your shot hits an enemy there is a chance (3% at level 1) to release **1 bubble** at the hit point. It floats slowly upward (speed 500) on a wobbly path, lives 2 s and hits every enemy within 2.5 m (250 units) for **3 x level scale damage 20 times per second** (60 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "3 per tick x level scale (60/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "500 (floats up)"
+   ],
+   [
+    "Lifetime",
+    "2 s"
+   ]
+  ],
+  "secondary": "Damage per second: 3 x 20 x level scale (60 / 90 / 120 / 150 at levels 1-4).",
+  "secondary_l1": "60",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 61: 0x140d4e1b0(count 1, BubbleDA Spawnables+0x1c8, lesser type 9, direction (0,0,1), cone 0)",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_Bubble (ChaoticScale 0.5)",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ProximityBarrage": {
+  "summary": "Shots that hit enemies can launch 3 homing missiles.",
+  "effect": "When your shot hits an enemy there is a chance (3% at level 1) to launch **3 missiles** from the hit point. They fly straight up first, then **home in** on enemies on a wobbly path (speed 3500). Each explodes on hit or after 2.5 s: **75 x level scale** damage in a 2.5 m (250 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "3"
+   ],
+   [
+    "Damage",
+    "75 x level scale each"
+   ],
+   [
+    "Explosion radius",
+    "2.5 m (250 units)"
+   ],
+   [
+    "Speed",
+    "3500"
+   ],
+   [
+    "Homing",
+    "1"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ]
+  ],
+  "secondary": "Damage of one missile: 75 x level scale (75 / 112.5 / 150 / 187.5 at levels 1-4).",
+  "secondary_l1": "75",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 78: 0x140d4bb00(count 3, ProximityBarrageDA Spawnables+0x230, lesser type 20); homing DA -> launched straight up",
+   "data: DA_Projectile_ProximityBarrage (HomingScale 1, ChaoticScale 1)",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_HomingBlades": {
+  "summary": "Shots that hit enemies can spawn a blade that hunts other enemies.",
+  "effect": "When your shot hits an enemy there is a chance (3% at level 1) to spawn **1 blade** at the hit point. It flies straight up first, then **homes in** on enemies (turns very fast), pierces and lives 2.5 s. Every enemy within 4 m (400 units) of it takes **3 x level scale damage 20 times per second** (60 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "3 per tick x level scale (60/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "4 m (400 units)"
+   ],
+   [
+    "Speed",
+    "2500"
+   ],
+   [
+    "Homing",
+    "1, fast turning"
+   ],
+   [
+    "Lifetime",
+    "2.5 s"
+   ],
+   [
+    "Pierce",
+    "99"
+   ]
+  ],
+  "secondary": "Damage per second: 3 x 20 x level scale (60 / 90 / 120 / 150 at levels 1-4).",
+  "secondary_l1": "60",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md) (no Homing enhancement for this mod).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 79: 0x140d4bb00(count 1, HomingBladeDA Spawnables+0x238, lesser type 21)",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "data: DA_Projectile_HomingBlade (HomingScale 1, HomingLerpSpeed 10)",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_BombShot": {
+  "summary": "Shots that hit enemies can throw out a cluster of 3 bombs.",
+  "effect": "When your shot hits an enemy there is a chance (2% at level 1) to throw **3 bombs** up and outward from the hit point (random directions within a 120 degree cone around straight up). Each bomb explodes when it touches an enemy, or **1 s** after it was thrown, on the ground or in the air: **100 x level scale** damage in a 12.5 m (1250 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "3"
+   ],
+   [
+    "Damage",
+    "100 x level scale each"
+   ],
+   [
+    "Explosion radius",
+    "12.5 m (1250 units)"
+   ],
+   [
+    "Explodes",
+    "on touching an enemy, or 1 s after it was thrown"
+   ]
+  ],
+  "secondary": "Damage of one bomb: 100 x level scale (100 / 150 / 200 / 250 at levels 1-4).",
+  "secondary_l1": "100",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md)."
+  ],
+  "interactions": [
+   "[Explosions](Explosions.md) rules apply."
+  ],
+  "notes": [
+   "The bomb's data also has a 2.5 s fuse that starts when it lands. It never runs out, because the 1 s lifetime is not stopped by landing and ends first."
+  ],
+  "code": [
+   "0x140d4c090 type 80: 0x140d4e1b0(count 3, BombDA Spawnables+0x240, lesser type 22, dir (0,0,1), cone 120)",
+   "0x140d4c090 @0x140d4d0f0: ExplosionDelay (+0x314) > 0 -> stop and explode after the delay",
+   "data: DA_Projectile_Bomb",
+   "0x140d4c090: projectile hit; on-hit mods run only for normal shots (lesser type 0) and Duplicates (1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "0x140d3ec90: inventory text: SecondaryBuff = level scale x DA.ExplosionDamage (x20 for proximity projectiles = per second)",
+   "0x140d4df80: lifetime timer (handle +0x460, 1 s) calls 0x140d4c070 = explode + remove; started at spawn (0x140d4b249) and not cleared or restarted on landing. The landing fuse is a second timer (+0x450, 2.5 s, 0x140d4d1a5)"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_TargetingShot": {
+  "summary": "Shots that hit an enemy can send 2 copies flying at other enemies.",
+  "effect": "When one of your normal shots hits an enemy there is a chance (**8% per level**, max 100%) to spawn **2 copies of the shot** at the hit point. The copies fly at random enemies within 100 m (10000 units) of the hit enemy (each picks its own, so both may pick the same one); with no other enemy they fly off in random, mostly flat directions.",
+  "stats": [
+   [
+    "Copies",
+    "2"
+   ],
+   [
+    "Target search",
+    "100 m (10000 units)"
+   ],
+   [
+    "Chance",
+    "8% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "per enemy hit"
+   ]
+  ],
+  "details": [
+   "Rolled each time a normal shot hits an enemy; a piercing shot rolls on every enemy it passes. Copies (from Split, Scatter or Targeting) never roll it, so there is no chain reaction.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Copies are full normal shots (damage bonuses, auras, on-hit mods, storms and strikes), but they never split, scatter or target again.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [
+   "Copies get [Aura Shot](Aura_Shot.md) auras and [Damage Shot](Damage_Shot.md) damage."
+  ],
+  "notes": [
+   "If the weapon's own projectile homes (HomingScale > 0), the copies are launched straight up and home in instead of being aimed."
+  ],
+  "code": [
+   "0x140d4c090 type 50 (lesser type 0 only): 0x140d492f0 targets within 10000 -> 0x140d4bb00(count 2, Duplicate)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)",
+   "0x140d4c3db: Targeting roll (type 50) skipped when the projectile's lesser type (+0x270) is 1 (Duplicate)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_LandmineShot": {
+  "summary": "Shots that hit enemies can drop a landmine nearby.",
+  "effect": "When your shot hits an enemy there is a chance (**4%** at level 1, hyperbolic: 7.8%, 11.5% ...) to drop **1 landmine** near the hit point (up to 5 m to the side, a few metres up; it falls to the ground). When an enemy comes within 15 m (1500 units), it explodes 0.5 s later: **200 x level** damage in a 12.5 m (1250 unit) radius.",
+  "stats": [
+   [
+    "Damage",
+    "200 x level"
+   ],
+   [
+    "Explosion radius",
+    "12.5 m (1250 units)"
+   ],
+   [
+    "Trigger radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Trigger delay",
+    "0.5 s"
+   ],
+   [
+    "Landmine health",
+    "500 (more on later islands)"
+   ],
+   [
+    "Chance",
+    "1 - 0.96^level, before multipliers"
+   ]
+  ],
+  "secondary": "Landmine damage: 200 x level (full level, not half scaling).",
+  "secondary_l1": "200",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "The landmine is a [destructible](Destructibles.md) object; melee and Lesser damage can't hurt it.",
+   "At most **300** spawned destructibles (landmines, mushrooms and barrels from mods) can exist at once; extra ones are not made. [Spore Shot](Spore_Shot.md) and the ability mods share this limit.",
+   "Spawned by the server/host. Not enhanceable.",
+   "It appears up to 5 m to each side and 2.5-7.5 m above the hit point and drops to the ground by normal physics. Its size is random (0.8x to 1.25x)."
+  ],
+  "interactions": [
+   "See [Explosions](Explosions.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d4c090 type 81: random offset +-500 sideways, +250 to +750 up (0x140d4c572-0x140d4c604), no ground trace, 0x140d1abc0(Spawnables.Landmine = BP_Destructible_LandmineShot, damage multiplier = level)",
+   "0x140d1abc0: needs level manager counter (+0x538) < limit (+0x53c = 300, set in 0x140cd5d30); counter += 1 (0x140cdaad0); 0x140cd8aa0 lowers it by 1 whenever one is removed (called from 0x140ca0b97)",
+   "0x140d3e5b0: SecondaryBuff = destructible ExplosionDamage (+0x39c) x level",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "data: BP_Destructible_LandmineShot"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SporeShot": {
+  "summary": "Shots that hit enemies can grow an exploding poison mushroom on them.",
+  "effect": "When your shot hits an enemy there is a chance (**3%** at level 1, hyperbolic: 5.9%, 8.7% ...) to grow **1 mushroom** attached to that enemy. When the mushroom is destroyed it explodes for **150 x level** damage and **25 x level** [Poison](Status_Effects.md#poison) stacks in a 10 m (1000 unit) radius.",
+  "stats": [
+   [
+    "Damage",
+    "150 x level"
+   ],
+   [
+    "Poison",
+    "25 x level stacks"
+   ],
+   [
+    "Explosion radius",
+    "10 m (1000 units)"
+   ],
+   [
+    "Mushroom health",
+    "75 (more on later islands)"
+   ],
+   [
+    "Chance",
+    "1 - 0.97^level, before multipliers"
+   ]
+  ],
+  "secondary": "Mushroom explosion damage: 150 x level (full level, not half scaling).",
+  "secondary_l1": "150",
+  "details": [
+   "Rolled each time a normal shot or a copy (Split / Scatter / Targeting) hits an enemy; a piercing shot rolls on every enemy it passes. Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "The mushroom has no proximity trigger (trigger radius 0 in its data), so it probably only explodes once it takes enough damage.",
+   "Shares the limit of 300 with [Landmine Shot](Landmine_Shot.md) landmines.",
+   "Spawned by the server/host. Not enhanceable."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Poison stacks ([Poison Ring](Poison_Ring.md)); [Lightning Ring](Lightning_Ring.md) sets them to 0. See [Status Effects](Status_Effects.md#poison)."
+  ],
+  "notes": [
+   "Unverified in game: whether the mushroom also explodes on its own (its data has a 1 s explosion delay but no trigger radius)."
+  ],
+  "code": [
+   "0x140d4c090 type 87: 0x140d1adc0(Spawnables.SporeMushroom, hit enemy, damage multiplier = level) attaches the destructible to the enemy",
+   "0x140d1adc0: same 300 cap as Landmine Shot; 0x140ca1e30 sets damage multiplier (+0x348)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "data: BP_Destructible_SporeMushroom",
+   "0x140d4c694..0x140d4c6e1: SpawnSporeMushroom (0x140d1adc0) gets damage multiplier = GetLevel(SporeShot); 0x140ca1e30 stores it at destructible+0x348",
+   "0x140ca0bb0 (destructible explode): damage = ExplosionDamage x mult (+0x348); ExplosionDebuff stacks = RoundToInt(stacks x mult), so poison = 25 x level"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_PopcornShot": {
+  "summary": "Shots can pop out an exploding popcorn piece where they land.",
+  "effect": "When one of your shots explodes or hits something there is a chance (2.5% at level 1) to pop **1 popcorn piece** upward (within a 20 degree cone). It falls back fast (strong gravity) and explodes when it touches something or after 1.75 s: **75 x level scale** damage in a 16 m (1600 unit) radius.",
+  "stats": [
+   [
+    "Projectiles",
+    "1"
+   ],
+   [
+    "Damage",
+    "75 x level scale"
+   ],
+   [
+    "Explosion radius",
+    "16 m (1600 units)"
+   ],
+   [
+    "Lifetime",
+    "1.75 s"
+   ]
+  ],
+  "secondary": "Damage of the popcorn: 75 x level scale (75 / 112.5 / 150 / 187.5 at levels 1-4).",
+  "secondary_l1": "75",
+  "details": [
+   "Rolled each time a normal shot or a copy explodes or hits something (enemy, ground or wall). Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "It is the same popcorn piece that the [Popcorn Shotgun](Popcorn_Shotgun.md)'s kernels release."
+  ],
+  "interactions": [
+   "[Explosions](Explosions.md) rules apply."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990 type 51: 0x140d4e1b0(count 1, PopcornDA, lesser type 6, dir (0,0,1), cone 20)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "data: DA_Projectile_PopcornShotgun_Popcorn"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SparkShot": {
+  "summary": "Shots can burst into 3 bouncing sparks where they land.",
+  "effect": "When one of your shots explodes or hits something there is a chance (3% at level 1) to burst into **3 sparks**, thrown upward in random directions (half sphere). They fall, bounce and pierce, and live 1.5 s. Every enemy within 2 m (200 units) of a spark takes **4 x level scale damage 20 times per second** (80 x level scale per second).",
+  "stats": [
+   [
+    "Projectiles",
+    "3"
+   ],
+   [
+    "Damage",
+    "4 per tick x level scale (80/s at level 1)"
+   ],
+   [
+    "Damage radius",
+    "2 m (200 units)"
+   ],
+   [
+    "Lifetime",
+    "1.5 s"
+   ],
+   [
+    "Pierce / bounce",
+    "99 / 99"
+   ]
+  ],
+  "secondary": "Damage per second of one spark: 4 x 20 x level scale (80 / 120 / 160 / 200 at levels 1-4).",
+  "secondary_l1": "80",
+  "details": [
+   "Rolled each time a normal shot or a copy explodes or hits something (enemy, ground or wall). Lesser projectiles never roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Half scaling: the chance and the projectile damage both grow by half the level-1 value per level (x1, x1.5, x2, x2.5 ... at levels 1-4).",
+   "The extra projectiles are [lesser projectiles](Projectiles.md#main-shots-and-lesser-projectiles): no weapon damage bonuses ([Damage Shot](Damage_Shot.md), [Sharp Shot](Sharp_Shot.md) ...), no elements, no on-hit mods, storms or strikes. They still get your global [damage](Damage.md) bonuses and can crit (Lesser crits are throttled, see [Critical Hits](Critical_Hits.md)). They carry this mod's [enhancements](Enhancements.md).",
+   "Touch damage hits every enemy in range every 0.05 s (20 times per second)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140d46990 type 77: 0x140d4e1b0(count 3, SparkDA Spawnables+0x228, lesser type 19, dir (0,0,1), cone 180)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d49520 @0x140d4b4de: proximity timer 0.05 s looping -> 0x140d465f0 (proximity damage = ExplosionDamage x ProximityDamageMultiplier, debuff stacks x 0.05 per tick)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d153e0: half-scaling chance = GetBuff(DA, 1) x (1 + 0.5 x (level - 1)); 0x140d49280: projectile level scale 1 + 0.5 x (level - 1)",
+   "0x140d49520: lesser projectile init: damage multiplier (+0x280) = level scale; ExplosionDamage = scale x DA.ExplosionDamage (0x140d4ac4c)",
+   "data: DA_Projectile_Spark"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_ScatterShot": {
+  "summary": "Shots can scatter into 3 copies when they hit something.",
+  "effect": "Each shot has a chance (**6% per level**, max 100%) to be marked when fired. When a marked shot first hits something (enemy, ground or wall), **3 copies** fly off from the impact point within a 40 degree cone (they bounce off the surface).",
+  "stats": [
+   [
+    "Copies",
+    "3"
+   ],
+   [
+    "Spread",
+    "40 degree cone"
+   ],
+   [
+    "Chance",
+    "6% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot, when fired"
+   ]
+  ],
+  "details": [
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Copies are full normal shots (damage bonuses, auras, on-hit mods, storms and strikes), but they never split, scatter or target again.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [
+   "Copies get [Aura Shot](Aura_Shot.md) auras and [Damage Shot](Damage_Shot.md) damage."
+  ],
+  "notes": [
+   "The copies' direction is most likely the flight direction mirrored off the surface (a bounce)."
+  ],
+  "code": [
+   "0x140d45be0 type 49: ProjRoll -> flag +0x311",
+   "0x140d4c090 start: if +0x311 and not yet done and lesser type != Duplicate: 0x140d4e1b0(count 3 (2 if the projectile has enhancements), Duplicate, cone 40)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)",
+   "0x140e35310(forward, hit normal): direction helper used for the Scatter copies (probably a mirror)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_SplitShot": {
+  "summary": "Shots can split into 4 right after leaving the gun.",
+  "effect": "Each shot has a chance (**6% per level**, max 100%) to **split**: 0.01 s after it is fired, **3 copies** appear and fly on within a 10 degree cone around it, so you get 4 shots in total.",
+  "stats": [
+   [
+    "Copies",
+    "3 (4 shots total)"
+   ],
+   [
+    "Spread",
+    "10 degree cone"
+   ],
+   [
+    "Delay",
+    "0.01 s"
+   ],
+   [
+    "Chance",
+    "6% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot, when fired"
+   ]
+  ],
+  "details": [
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Copies are full normal shots (damage bonuses, auras, on-hit mods, storms and strikes), but they never split, scatter or target again.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this).",
+   "Every shot of a formation ([Triple Shot](Triple_Shot.md) ...) rolls separately."
+  ],
+  "interactions": [
+   "Copies get [Aura Shot](Aura_Shot.md) auras and [Damage Shot](Damage_Shot.md) damage."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d45be0 type 74: ProjRoll -> 0x140d4d510 (timer 0.01 s; 0.25 s for lesser projectiles with the Splitting enhancement; skipped for Duplicates)",
+   "0x140d4e350: 0x140d4e1b0(count 3 (2 with enhancements), Duplicate, cone 10, forward)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_HomingShot": {
+  "summary": "Shots can home in on nearby enemies.",
+  "effect": "Each shot has a chance (**10% per level**, max 100%) to become **homing**: it locks onto an enemy within 25 m (2500 units) and curves toward it. Homing strength = the shot's speed x 0.005 (plus any homing the weapon already has), so fast bullets turn very hard.",
+  "stats": [
+   [
+    "Target range",
+    "25 m (2500 units)"
+   ],
+   [
+    "Homing strength",
+    "projectile speed x 0.005"
+   ],
+   [
+    "Chance",
+    "10% x level, max 100%, before multipliers"
+   ],
+   [
+    "Rolled",
+    "once per shot, when fired"
+   ]
+  ],
+  "details": [
+   "Normal shots and copies (Split / Scatter / Targeting) roll it.",
+   "The chance is multiplied by your weapon's mod trigger multiplier and by [Lucky Shot](Lucky_Shot.md) / [Dice Shot](Dice_Shot.md) (see [trigger chances](Weapon_Mods.md#trigger-chances)); at 100% it always triggers. The inventory shows the final chance.",
+   "Limited: once its chance x your weapon's multiplier reaches 100%, it counts as maxed and can't be picked up again (Lucky Shot and Dice Shot don't count for this)."
+  ],
+  "interactions": [],
+  "notes": [
+   "The target is picked when the shot is created; whether it picks a new one after that target dies was not traced."
+  ],
+  "code": [
+   "0x140d45be0 type 75: ProjRoll -> +0x2a0 = ProjectileDA.Speed x 0.005",
+   "0x140d49520 @0x140d4ae81: +0x2a0 += DA.HomingScale; if > 0: PMC homing scale = it, 0x140d4d700 (target search 2500 for player shots, 20000 otherwise)",
+   "0x140d15470: roll = chance x (1 + Lucky Shot + Dice Shot (+ Ring of Favoritism)) x weapon WeaponModTriggerRollMultiplier; rand(0..100) < it, always at >= 100",
+   "0x140d04bf0 / 0x140d06020: a bLimited weapon mod whose buff x weapon multiplier >= 100% counts as maxed (cannot accept more)"
+  ],
+  "confidence": "code",
+  "secondary": ""
+ },
+ "DA_WeaponMod_FireStorm": {
+  "summary": "Your shots create a fire storm (at most every 3 s) that hurts and applies Fire.",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **3 s cooldown**, a **fire storm** appears there for **5 s** with a 15 m (1500 unit) radius. Every 0.25 s each enemy inside takes **10 x level damage** and **35 x level [Fire](Status_Effects.md#fire) stacks**: 200 x level damage and 700 x level stacks over the whole storm.",
+  "stats": [
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "5 s"
+   ],
+   [
+    "Tick",
+    "every 0.25 s"
+   ],
+   [
+    "Per tick",
+    "10 x level damage, 35 x level Fire stacks"
+   ],
+   [
+    "Total per enemy",
+    "200 x level damage, 700 x level stacks"
+   ],
+   [
+    "Cooldown",
+    "3 s"
+   ]
+  ],
+  "secondary": "The text's numbers are totals per enemy: damage 10 / 0.25 x 5 x level = 200 x level; Fire stacks 35 / 0.25 x 5 x level = 700 x level. Duration = 5 s.",
+  "secondary_l1": "700",
+  "duration_l1": "5",
+  "primary_l1": "200",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the storm appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Storm hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Storms can overlap each other. Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Fire stacks; [Ice Ring](Ice_Ring.md) sets them to 0.",
+   "High fire-rate weapons don't trigger it more often, but make sure it triggers as soon as the cooldown ends."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 89 -> 0x140d1a310(Spawnables.FireStormDamageArea)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1a310: spawns the damage area at the explosion point with damage multiplier = TrigBuff (1 x level)",
+   "0x140c9ece0: damage area init: damage = Damage x multiplier",
+   "0x140d3ec90 -> 0x140d3e610: PrimaryBuff = Damage / DamageInterval x LifeTime x buff; SecondaryBuff = DebuffStack / DamageInterval x LifeTime x buff; Duration = LifeTime",
+   "data: BP_DamageArea_FireStorm"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_IceStorm": {
+  "summary": "Your shots create an ice storm (at most every 7 s) that hurts and applies Ice.",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **7 s cooldown**, an **ice storm** appears there for **4 s** with a 15 m (1500 unit) radius. Every 0.25 s each enemy inside takes **100 x level damage** and **25 x level [Ice](Status_Effects.md#ice) stacks**: 1600 x level damage and 400 x level stacks over the whole storm.",
+  "stats": [
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "4 s"
+   ],
+   [
+    "Tick",
+    "every 0.25 s"
+   ],
+   [
+    "Per tick",
+    "100 x level damage, 25 x level Ice stacks"
+   ],
+   [
+    "Total per enemy",
+    "1600 x level damage, 400 x level stacks"
+   ],
+   [
+    "Cooldown",
+    "7 s"
+   ]
+  ],
+  "secondary": "The text's numbers are totals per enemy: damage 100 / 0.25 x 4 x level = 1600 x level; Ice stacks 25 / 0.25 x 4 x level = 400 x level. Duration = 4 s.",
+  "secondary_l1": "400",
+  "duration_l1": "4",
+  "primary_l1": "1600",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the storm appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Storm hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Storms can overlap each other. Created by the server/host.",
+   "The Ice Storm deals 10x more damage per tick (100) than the other storms (10)."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Ice stacks; [Fire Ring](Fire_Ring.md) sets them to 0.",
+   "High fire-rate weapons don't trigger it more often, but make sure it triggers as soon as the cooldown ends."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 88 -> 0x140d1a310(Spawnables.IceStormDamageArea)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1a310: spawns the damage area at the explosion point with damage multiplier = TrigBuff (1 x level)",
+   "0x140c9ece0: damage area init: damage = Damage x multiplier",
+   "0x140d3ec90 -> 0x140d3e610: PrimaryBuff = Damage / DamageInterval x LifeTime x buff; SecondaryBuff = DebuffStack / DamageInterval x LifeTime x buff; Duration = LifeTime",
+   "data: BP_DamageArea_IceStorm"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_LightningStorm": {
+  "summary": "Your shots create a lightning storm (at most every 5 s) that hurts and applies Lightning.",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **5 s cooldown**, a **lightning storm** appears there for **2 s** with a 15 m (1500 unit) radius. Every 0.25 s each enemy inside takes **10 x level damage** and **150 x level [Lightning](Status_Effects.md#lightning) stacks**: 80 x level damage and 1200 x level stacks over the whole storm.",
+  "stats": [
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "2 s"
+   ],
+   [
+    "Tick",
+    "every 0.25 s"
+   ],
+   [
+    "Per tick",
+    "10 x level damage, 150 x level Lightning stacks"
+   ],
+   [
+    "Total per enemy",
+    "80 x level damage, 1200 x level stacks"
+   ],
+   [
+    "Cooldown",
+    "5 s"
+   ]
+  ],
+  "secondary": "The text's numbers are totals per enemy: damage 10 / 0.25 x 2 x level = 80 x level; Lightning stacks 150 / 0.25 x 2 x level = 1200 x level. Duration = 2 s.",
+  "secondary_l1": "1200",
+  "duration_l1": "2",
+  "primary_l1": "80",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the storm appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Storm hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Storms can overlap each other. Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Lightning stacks; [Poison Ring](Poison_Ring.md) sets them to 0.",
+   "High fire-rate weapons don't trigger it more often, but make sure it triggers as soon as the cooldown ends."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 90 -> 0x140d1a310(Spawnables.LightningStormDamageArea)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1a310: spawns the damage area at the explosion point with damage multiplier = TrigBuff (1 x level)",
+   "0x140c9ece0: damage area init: damage = Damage x multiplier",
+   "0x140d3ec90 -> 0x140d3e610: PrimaryBuff = Damage / DamageInterval x LifeTime x buff; SecondaryBuff = DebuffStack / DamageInterval x LifeTime x buff; Duration = LifeTime",
+   "data: BP_DamageArea_LightningStorm"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_PoisonStorm": {
+  "summary": "Your shots create a poison storm (at most every 4 s) that hurts and applies Poison.",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **4 s cooldown**, a **poison storm** appears there for **4 s** with a 15 m (1500 unit) radius. Every 0.25 s each enemy inside takes **10 x level damage** and **25 x level [Poison](Status_Effects.md#poison) stacks**: 160 x level damage and 400 x level stacks over the whole storm.",
+  "stats": [
+   [
+    "Radius",
+    "15 m (1500 units)"
+   ],
+   [
+    "Duration",
+    "4 s"
+   ],
+   [
+    "Tick",
+    "every 0.25 s"
+   ],
+   [
+    "Per tick",
+    "10 x level damage, 25 x level Poison stacks"
+   ],
+   [
+    "Total per enemy",
+    "160 x level damage, 400 x level stacks"
+   ],
+   [
+    "Cooldown",
+    "4 s"
+   ]
+  ],
+  "secondary": "The text's numbers are totals per enemy: damage 10 / 0.25 x 4 x level = 160 x level; Poison stacks 25 / 0.25 x 4 x level = 400 x level. Duration = 4 s.",
+  "secondary_l1": "400",
+  "duration_l1": "4",
+  "primary_l1": "160",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the storm appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Storm hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Storms can overlap each other. Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Poison stacks; [Lightning Ring](Lightning_Ring.md) sets them to 0.",
+   "High fire-rate weapons don't trigger it more often, but make sure it triggers as soon as the cooldown ends."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 91 -> 0x140d1a310(Spawnables.PoisonStormDamageArea)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1a310: spawns the damage area at the explosion point with damage multiplier = TrigBuff (1 x level)",
+   "0x140c9ece0: damage area init: damage = Damage x multiplier",
+   "0x140d3ec90 -> 0x140d3e610: PrimaryBuff = Damage / DamageInterval x LifeTime x buff; SecondaryBuff = DebuffStack / DamageInterval x LifeTime x buff; Duration = LifeTime",
+   "data: BP_DamageArea_PoisonStorm"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_FireStrike": {
+  "summary": "Your shots call down a fire strike (at most every 5 s).",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **5 s cooldown**, a **fire strike** is called down there. After 0.5 s it hits everything within 20 m (2000 units) for **500 x level damage** and **400 x level [Fire](Status_Effects.md#fire) stacks**.",
+  "stats": [
+   [
+    "Damage",
+    "500 x level"
+   ],
+   [
+    "Fire stacks",
+    "400 x level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Delay",
+    "0.5 s"
+   ],
+   [
+    "Cooldown",
+    "5 s"
+   ]
+  ],
+  "secondary": "Fire stacks: 400 x level (the damage, 500 x level, is the first number).",
+  "secondary_l1": "400",
+  "primary_l1": "500",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the strike appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The strike lands on the ground below that point (the game looks up to 50 m (5000 units) down). With no ground that close no strike appears, but the cooldown is still used.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Strike hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Fire stacks; [Ice Ring](Ice_Ring.md) sets them to 0."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 93 -> 0x140d1b6b0(Spawnables strike class)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1b6b0: trace 5000 units down; if ground found spawn the strike, 0x140d1c830 sets damage multiplier (+0x230) = TrigBuff (1 x level)",
+   "0x140d1c3e0: strike explosion: damage = Damage x multiplier, debuff stacks = round(stack x multiplier)",
+   "0x140d3ec90 -> 0x140d3ea30: PrimaryBuff = Damage x buff, SecondaryBuff = DebuffStack x buff",
+   "data: BP_Strike_Fire"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_IceStrike": {
+  "summary": "Your shots call down an ice strike (at most every 5 s).",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **5 s cooldown**, an **ice strike** is called down there. After 1 s it hits everything within 20 m (2000 units) for **500 x level damage** and **400 x level [Ice](Status_Effects.md#ice) stacks**.",
+  "stats": [
+   [
+    "Damage",
+    "500 x level"
+   ],
+   [
+    "Ice stacks",
+    "400 x level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Delay",
+    "1 s"
+   ],
+   [
+    "Cooldown",
+    "5 s"
+   ]
+  ],
+  "secondary": "Ice stacks: 400 x level (the damage, 500 x level, is the first number).",
+  "secondary_l1": "400",
+  "primary_l1": "500",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the strike appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The strike lands on the ground below that point (the game looks up to 50 m (5000 units) down). With no ground that close no strike appears, but the cooldown is still used.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Strike hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Ice stacks; [Fire Ring](Fire_Ring.md) sets them to 0."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 92 -> 0x140d1b6b0(Spawnables strike class)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1b6b0: trace 5000 units down; if ground found spawn the strike, 0x140d1c830 sets damage multiplier (+0x230) = TrigBuff (1 x level)",
+   "0x140d1c3e0: strike explosion: damage = Damage x multiplier, debuff stacks = round(stack x multiplier)",
+   "0x140d3ec90 -> 0x140d3ea30: PrimaryBuff = Damage x buff, SecondaryBuff = DebuffStack x buff",
+   "data: BP_Strike_Ice"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_LightningStrike": {
+  "summary": "Your shots call down a lightning strike (at most every 8 s).",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **8 s cooldown**, a **lightning strike** is called down there. After 1 s it hits everything within 17.5 m (1750 units) for **750 x level damage** and **1000 x level [Lightning](Status_Effects.md#lightning) stacks**.",
+  "stats": [
+   [
+    "Damage",
+    "750 x level"
+   ],
+   [
+    "Lightning stacks",
+    "1000 x level"
+   ],
+   [
+    "Radius",
+    "17.5 m (1750 units)"
+   ],
+   [
+    "Delay",
+    "1 s"
+   ],
+   [
+    "Cooldown",
+    "8 s"
+   ]
+  ],
+  "secondary": "Lightning stacks: 1000 x level (the damage, 750 x level, is the first number).",
+  "secondary_l1": "1000",
+  "primary_l1": "750",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the strike appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The strike lands on the ground below that point (the game looks up to 50 m (5000 units) down). With no ground that close no strike appears, but the cooldown is still used.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Strike hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Lightning stacks; [Poison Ring](Poison_Ring.md) sets them to 0."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 94 -> 0x140d1b6b0(Spawnables strike class)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1b6b0: trace 5000 units down; if ground found spawn the strike, 0x140d1c830 sets damage multiplier (+0x230) = TrigBuff (1 x level)",
+   "0x140d1c3e0: strike explosion: damage = Damage x multiplier, debuff stacks = round(stack x multiplier)",
+   "0x140d3ec90 -> 0x140d3ea30: PrimaryBuff = Damage x buff, SecondaryBuff = DebuffStack x buff",
+   "data: BP_Strike_Lightning"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_PoisonStrike": {
+  "summary": "Your shots call down a poison strike (at most every 6 s).",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **6 s cooldown**, a **poison strike** is called down there. After 0.75 s it hits everything within 20 m (2000 units) for **500 x level damage** and **250 x level [Poison](Status_Effects.md#poison) stacks**.",
+  "stats": [
+   [
+    "Damage",
+    "500 x level"
+   ],
+   [
+    "Poison stacks",
+    "250 x level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Delay",
+    "0.75 s"
+   ],
+   [
+    "Cooldown",
+    "6 s"
+   ]
+  ],
+  "secondary": "Poison stacks: 250 x level (the damage, 500 x level, is the first number).",
+  "secondary_l1": "250",
+  "primary_l1": "500",
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the strike appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The strike lands on the ground below that point (the game looks up to 50 m (5000 units) down). With no ground that close no strike appears, but the cooldown is still used.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage and stacks are x level. Strike hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Created by the server/host."
+  ],
+  "interactions": [
+   "Your [element strength](Status_Effects.md#element-strength) multiplies the Poison stacks; [Lightning Ring](Lightning_Ring.md) sets them to 0."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 95 -> 0x140d1b6b0(Spawnables strike class)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1b6b0: trace 5000 units down; if ground found spawn the strike, 0x140d1c830 sets damage multiplier (+0x230) = TrigBuff (1 x level)",
+   "0x140d1c3e0: strike explosion: damage = Damage x multiplier, debuff stacks = round(stack x multiplier)",
+   "0x140d3ec90 -> 0x140d3ea30: PrimaryBuff = Damage x buff, SecondaryBuff = DebuffStack x buff",
+   "data: BP_Strike_Poison"
+  ],
+  "confidence": "code"
+ },
+ "DA_WeaponMod_SpikeStrike": {
+  "summary": "Your shots make spikes erupt from the ground (at most every 4 s).",
+  "effect": "When one of your shots explodes or hits something and this mod is off its **4 s cooldown**, **spikes erupt** from the ground there. After 0.5 s they hit everything within 20 m (2000 units) for **1000 x level damage**.",
+  "stats": [
+   [
+    "Damage",
+    "1000 x level"
+   ],
+   [
+    "Radius",
+    "20 m (2000 units)"
+   ],
+   [
+    "Delay",
+    "0.5 s"
+   ],
+   [
+    "Cooldown",
+    "4 s"
+   ]
+  ],
+  "details": [
+   "Not chance based: the first time a normal shot or a copy explodes or hits something after the cooldown, the strike appears there and the cooldown restarts. Lesser projectiles never trigger it.",
+   "The strike lands on the ground below that point (the game looks up to 50 m (5000 units) down). With no ground that close no strike appears, but the cooldown is still used.",
+   "The cooldown counts down once per second, so the real wait is between (cooldown - 1) and cooldown seconds.",
+   "Damage is x level. Strike hits are Lesser damage. Area rules apply: damage falls to 25% at the edge, [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) make it bigger, [Sweet Spot](Sweet_Spot.md) removes the falloff (see [Explosions](Explosions.md)).",
+   "Created by the server/host."
+  ],
+  "interactions": [
+   "The ability mod [Spike Strike](Spike_Strike_Ability_Mod.md) spawns the same spike strike from ability explosions; this mod's cooldown does not limit it (the ability mod has no cooldown)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140d46990: type 71 -> 0x140d1b6b0(Spawnables strike class)",
+   "0x140d46990: projectile explode (storms, strikes, Popcorn, Spark; only lesser type 0/1)",
+   "0x140d14780 -> 0x140d05f70: cooldown gate (adds {DA, Cooldown} to PS.InventoryCooldowns 0x328); 0x140d0c630: 1 s looping timer decrements and removes entries",
+   "0x140d1b6b0: trace 5000 units down; if ground found spawn the strike, 0x140d1c830 sets damage multiplier (+0x230) = TrigBuff (1 x level)",
+   "0x140d1c3e0: strike explosion: damage = Damage x multiplier, debuff stacks = round(stack x multiplier)",
+   "0x140d3ec90 -> 0x140d3ea30: PrimaryBuff = Damage x buff, SecondaryBuff = DebuffStack x buff",
+   "data: BP_Strike_Spike",
+   "0x140d46990 @0x140d489ab: ability mod 58 (Spike Strike) uses the same Spawnables+0x340 class"
+  ],
+  "confidence": "code",
+  "primary_l1": "1000"
+ }
+}

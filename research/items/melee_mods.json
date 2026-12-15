@@ -1,0 +1,455 @@
+{
+ "DA_MeleeMod_SharpClaws": {
+  "summary": "Plain melee damage boost: +100% per level.",
+  "effect": "Your melee damage goes up by 100% of the base per level. It adds to [Iron Claws](Iron_Claws.md) and [Time Claws](Time_Claws.md); [Brawler](Brawler.md) then multiplies the total:\n\n`melee damage = weapon damage x (1 + Sharp + Iron + Time) x (1 + Brawler)`\n\nThe boost covers everything your melee weapon does: the main hit, the [Hammer](Hammer.md)'s damage area, the [Pickaxe](Pickaxe.md)'s quakes and [Hard Landing](Hard_Landing.md) explosions.",
+  "stats": [
+   [
+    "Melee damage",
+    "+100% per level (straight line)"
+   ]
+  ],
+  "secondary": "The extra damage this gives your current melee weapon: 100% x level x the weapon's base damage (e.g. level 1 with the [Claw](Claw.md) = +100).",
+  "secondary_l1": "1x your melee weapon's base damage",
+  "details": [
+   "Like all melee damage, the result then goes through the normal hit rules ([damage multiplier](Damage.md), [critical hits](Critical_Hits.md)) when it lands."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cf6830: melee damage multiplier",
+   "0x140d3ffd4: SecondaryBuff = buff x MeleeDA.Damage"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_IronClaws": {
+  "summary": "+300% melee damage per level, but +40% melee cooldown per level.",
+  "effect": "Your melee damage goes up by 300% of the base per level, added to [Sharp Claws](Sharp_Claws.md) and [Time Claws](Time_Claws.md). In return your melee cooldown is 40% longer per level (straight line, no cap):\n\n`cooldown = max(0.025 s, weapon cooldown x (1 + 0.4 x Iron level) x 0.8^Blender level)`\n\nAt level 1 this is 4x the damage for 1.4x the cooldown, so it is a big damage-per-second gain; each extra level adds less.",
+  "stats": [
+   [
+    "Melee damage",
+    "+300% per level"
+   ],
+   [
+    "Melee cooldown",
+    "+40% per level"
+   ],
+   [
+    "Claw example",
+    "level 1: 400 damage every 2.8 s; level 2: 700 damage every 3.6 s"
+   ]
+  ],
+  "secondary": "The extra damage for your current melee weapon: 300% x level x the weapon's base damage (e.g. level 1 with the [Claw](Claw.md) = +300).",
+  "secondary_l1": "3x your melee weapon's base damage",
+  "details": [],
+  "interactions": [
+   "[Blender](Blender.md) cancels the cooldown cost: each Blender level multiplies the cooldown by 0.8."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf6830: damage",
+   "0x140cf7405-0x140cf7450: cooldown uses GetDebuff(IronClaws)"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_TimeClaws": {
+  "summary": "+150% melee damage per level, but most of it is dealt over time.",
+  "effect": "Your melee damage goes up by 150% of the base per level (added to [Sharp Claws](Sharp_Claws.md) and [Iron Claws](Iron_Claws.md)), and every melee hit is marked as damage over time. When such a hit lands, the enemy takes only 5% right away. The other 95% is added to the enemy's damage-over-time pool, which pays out 7.5% of what is left (at least 1) every 0.15 s. About half the pool is paid after 1.35 s and 90% after about 4.4 s.\n\nThis applies to all your melee hits, including the [Pickaxe](Pickaxe.md)'s quakes, but not the [Hammer](Hammer.md)'s damage area.",
+  "stats": [
+   [
+    "Melee damage",
+    "+150% per level"
+   ],
+   [
+    "Paid at once",
+    "5% of each hit"
+   ],
+   [
+    "Paid over time",
+    "95%: every 0.15 s, 7.5% of the remaining pool (min 1)"
+   ]
+  ],
+  "secondary": "The extra damage for your current melee weapon: 150% x level x the weapon's base damage (e.g. level 1 with the [Claw](Claw.md) = +150).",
+  "secondary_l1": "1.5x your melee weapon's base damage",
+  "details": [
+   "The pool is shared with other damage-over-time sources on that enemy.",
+   "If the enemy dies first, the rest of the pool is lost."
+  ],
+  "interactions": [
+   "[Time Ring](Time_Ring.md) multiplies the pooled 95% by 2.5.",
+   "Pool ticks are DOT damage: they can crit, but at only 15% of your [crit chance](Critical_Hits.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf3036-0x140cf30a7: adds the DOT damage tag",
+   "0x140c9a140-0x140c9a1cb: 5% now, 95% to the DOT pool (Time Ring multiplies the pool part)",
+   "0x140c9c370-0x140c9c3e1: pool payout 7.5% (min 1) per tick; tick timer 0.15 s at 0x140c97e1e",
+   "0x140c99fd0: DOT-tagged hit -> 5% now, 95% x (Time Ring 2.5) into the target's pool"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_Brawler": {
+  "summary": "Greed mod: doubles melee damage per level, but your guns deal less.",
+  "effect": "Multiplies your melee damage by (1 + level): x2 at level 1, x3 at level 2. This multiplies on top of [Sharp Claws](Sharp_Claws.md), [Iron Claws](Iron_Claws.md) and [Time Claws](Time_Claws.md), so it is the strongest melee damage boost.\n\nThe cost: your weapon damage multiplier is reduced by 20% per level with diminishing returns (hyperbolic = each level takes 20% of what is left): x0.8 at level 1, x0.64 at level 2, x0.512 at level 3.",
+  "stats": [
+   [
+    "Melee damage",
+    "x(1 + level)"
+   ],
+   [
+    "Weapon damage",
+    "x0.8 per level (20%, 36%, 48.8% ... less)"
+   ]
+  ],
+  "details": [
+   "The weapon damage loss only touches your gun's main shots (the weapon damage multiplier). Abilities, melee and the extra projectiles that weapon mods spawn (lesser projectiles) are not reduced.",
+   "Greed item: it comes from the [Greed chest](Chests.md) (and, with a 5% chance per Greed item, from [shop](Shop.md) pedestals), it can't be dropped (\"CAN'T DROP GREED LOOT!\") and [Level Up](Level_Up.md) never picks it. The Greed [totem](Totems.md) only gives perks and relics, so it never gives Brawler.",
+   "See [Rarity](Rarity.md#greed)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cf68bb-0x140cf68d9: melee x (1 + Brawler)",
+   "0x140d083a0-0x140d08450: weapon damage x (1 - Brawler debuff)",
+   "0x140d08090: weapon damage multiplier x (1 - Brawler debuff); applied only to main shots and duplicates (0x140d45be0)",
+   "0x140d3f9a0 (0x140d40a2e): 'CAN'T DROP GREED LOOT!' when DA.Rarity == Greed; 0x140d0bb00: Level Up skips Greed"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_BigClaws": {
+  "summary": "+20% melee radius per level.",
+  "effect": "Your melee hit radius grows by 20% of the base per level (straight line): the [Claw](Claw.md)'s 20 m becomes 24 m at level 1. It also grows the [Hammer](Hammer.md)'s damage area and the [Pickaxe](Pickaxe.md)'s slam and quakes.",
+  "stats": [
+   [
+    "Melee radius",
+    "+20% per level"
+   ]
+  ],
+  "details": [
+   "[Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) multiply on top: radius x (1 + Big Claws) x sqrt(1 + Magnify) x 2 with AOE Ring.",
+   "It does not grow the [Hard Landing](Hard_Landing.md) explosion (fixed 25 m, but Magnify / AOE Ring do)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cf6920: range multiplier",
+   "0x140d0fd4e-0x140d0fd7b: Magnify / AOE Ring"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_KnockbackClaws": {
+  "summary": "+40% melee knockback per level.",
+  "effect": "Your melee knockback is 40% stronger per level (straight line). The [Baseball Bat](Baseball_Bat.md) gives you this mod at level 3 for free.\n\nMore knockback means enemies fly further and take more knockback damage when they hit things, which feeds [Hard Landing](Hard_Landing.md) and [Heavy Impact](Heavy_Impact.md).",
+  "stats": [
+   [
+    "Melee knockback",
+    "+40% per level"
+   ]
+  ],
+  "details": [
+   "On the [Pickaxe](Pickaxe.md)'s quakes it boosts the 750 melee part; the extra 500 from the quake itself is not boosted.",
+   "Knockback is full within 1 m of the hit point and falls to half at the edge of the radius ([Sweet Spot](Sweet_Spot.md) removes this falloff)."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cf3028-0x140cf3078: knockback = KnockbackStrength x (1 + buff)"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_Blender": {
+  "summary": "Shorter melee cooldown: each level cuts 20% of what is left.",
+  "effect": "Your melee cooldown is multiplied by 0.8 per level (hyperbolic = each level takes 20% of what is left, so it never reaches zero): 20% shorter at level 1, 36% at level 2, 48.8% at level 3, 67% at level 5, 89% at level 10.\n\n`cooldown = max(0.025 s, weapon cooldown x (1 + 0.4 x Iron Claws level) x 0.8^Blender level)`",
+  "stats": [
+   [
+    "Cooldown",
+    "x0.8 per level"
+   ],
+   [
+    "Claw cooldown",
+    "2 s, 1.6 s (L1), 1.28 s (L2), 1.02 s (L3), 0.66 s (L5), 0.21 s (L10), 0.11 s (L13)"
+   ],
+   [
+    "Minimum cooldown",
+    "0.025 s"
+   ]
+  ],
+  "details": [
+   "Special case: with the [Claw](Claw.md) and Blender level 13 or more, the hit is dealt the moment the swing starts instead of waiting for the animation.",
+   "Hold the melee button for the fastest rate: holding repeats the attack exactly when the cooldown ends, while tapping has to wait for the cooldown counter, which only counts down in 0.25 s steps.",
+   "Swinging again restarts the animation and drops hits that have not happened yet. From level 5 on that probably costs the [Dagger](Dagger.md) its last hits (the 5th comes 0.33 s into the swing)."
+  ],
+  "interactions": [
+   "Cancels the cooldown cost of [Iron Claws](Iron_Claws.md)."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf7416-0x140cf7450: cooldown",
+   "0x140cfe4fe-0x140cfe50f: Claw + level > 12 instant hit",
+   "0x140d00730: 0.25 s cooldown tick",
+   "0x140cf4310: hold-to-repeat"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_FireClaws": {
+  "summary": "Melee hits add fire stacks.",
+  "effect": "Every melee hit adds 25 fire stacks per level to the enemy, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) x4 = 100, [Dagger](Dagger.md) x0.66 = 17, [Katana](Katana.md) x1.5 = 38, [Pickaxe](Pickaxe.md) x2 = 50 (also per quake), [Baseball Bat](Baseball_Bat.md) x5 = 125, [Hammer](Hammer.md) x6 = 150 (level 1). See [Status Effects](Status_Effects.md#fire) for what fire stacks do.",
+  "stats": [
+   [
+    "Fire stacks per hit",
+    "25 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Works with [Prismatic Claws](Prismatic_Claws.md): their stacks add together on the same hit.",
+   "The Hammer's damage area does not apply it.",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) can double the stacks already on the enemy."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf3178-0x140cf3229: stacks = round(buff x MeleeModDebuffMultiplier)"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_IceClaws": {
+  "summary": "Melee hits add ice stacks.",
+  "effect": "Every melee hit adds 50 ice stacks per level to the enemy, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) 200, [Dagger](Dagger.md) 33, [Katana](Katana.md) 75, [Pickaxe](Pickaxe.md) 100 (also per quake), [Baseball Bat](Baseball_Bat.md) 250, [Hammer](Hammer.md) 300 (level 1). See [Status Effects](Status_Effects.md#ice) for what ice stacks do.",
+  "stats": [
+   [
+    "Ice stacks per hit",
+    "50 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Adds to [Prismatic Claws](Prismatic_Claws.md) ice stacks on the same hit.",
+   "The Hammer's damage area does not apply it.",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) can double the stacks already on the enemy."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf30ab-0x140cf3178"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_LightningClaws": {
+  "summary": "Melee hits add lightning stacks.",
+  "effect": "Every melee hit adds 50 lightning stacks per level to the enemy, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) 200, [Dagger](Dagger.md) 33, [Katana](Katana.md) 75, [Pickaxe](Pickaxe.md) 100 (also per quake), [Baseball Bat](Baseball_Bat.md) 250, [Hammer](Hammer.md) 300 (level 1). See [Status Effects](Status_Effects.md#lightning) for what lightning stacks do.",
+  "stats": [
+   [
+    "Lightning stacks per hit",
+    "50 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Adds to [Prismatic Claws](Prismatic_Claws.md) lightning stacks on the same hit.",
+   "The Hammer's damage area does not apply it.",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) can double the stacks already on the enemy."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf3229-0x140cf32da"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_PoisonClaws": {
+  "summary": "Melee hits add poison stacks.",
+  "effect": "Every melee hit adds 25 poison stacks per level to the enemy, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) 100, [Dagger](Dagger.md) 17, [Katana](Katana.md) 38, [Pickaxe](Pickaxe.md) 50 (also per quake), [Baseball Bat](Baseball_Bat.md) 125, [Hammer](Hammer.md) 150 (level 1). See [Status Effects](Status_Effects.md#poison) for what poison stacks do.",
+  "stats": [
+   [
+    "Poison stacks per hit",
+    "25 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Adds to [Prismatic Claws](Prismatic_Claws.md) poison stacks on the same hit.",
+   "The Hammer's damage area does not apply it.",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) can double the stacks already on the enemy."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf32da-0x140cf338b"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_ArcaneClaws": {
+  "summary": "Melee hits add arcane stacks.",
+  "effect": "Every melee hit adds 50 arcane stacks per level to the enemy, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) 200, [Dagger](Dagger.md) 33, [Katana](Katana.md) 75, [Pickaxe](Pickaxe.md) 100 (also per quake), [Baseball Bat](Baseball_Bat.md) 250, [Hammer](Hammer.md) 300 (level 1). See [Status Effects](Status_Effects.md#arcane) for what arcane stacks do.",
+  "stats": [
+   [
+    "Arcane stacks per hit",
+    "50 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Adds to [Prismatic Claws](Prismatic_Claws.md) arcane stacks on the same hit.",
+   "The Hammer's damage area does not apply it.",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) can double the stacks already on the enemy."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf338b-0x140cf3444"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_PrismaticClaws": {
+  "summary": "Melee hits add all five elemental stacks at once.",
+  "effect": "Every melee hit adds 25 stacks per level of each of ice, fire, lightning, poison and arcane, times your melee weapon's elemental multiplier (rounded): [Claw](Claw.md) 100 of each, [Dagger](Dagger.md) 17, [Katana](Katana.md) 38, [Pickaxe](Pickaxe.md) 50 (also per quake), [Baseball Bat](Baseball_Bat.md) 125, [Hammer](Hammer.md) 150 (level 1). See [Status Effects](Status_Effects.md).",
+  "stats": [
+   [
+    "Stacks of each element per hit",
+    "25 x level x weapon multiplier, rounded"
+   ]
+  ],
+  "details": [
+   "Stacks from the single-element claws are added on top in the same hit (for example Ice Claws level 1 + Prismatic level 1 on the Claw = 300 ice stacks).",
+   "The numbers are per hit. The [Dagger](Dagger.md) hits 5 times and the [Katana](Katana.md) 4 times per swing, and every hit adds the stacks."
+  ],
+  "interactions": [
+   "[Potent Claws](Potent_Claws.md) doubles all five."
+  ],
+  "notes": [],
+  "code": [
+   "0x140cf3444-0x140cf3770"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_PotentClaws": {
+  "summary": "A melee hit doubles every elemental stack on the enemy (per-enemy cooldown).",
+  "effect": "When an enemy takes melee damage from you, all of its ice, fire, lightning, poison and arcane stack counts are doubled. Each enemy then has a cooldown before Potent Claws can double its stacks again: 9 s at level 1, 1 s less per level, and no cooldown at all from level 10.",
+  "stats": [
+   [
+    "Effect",
+    "x2 all five elemental stack counts on the enemy"
+   ],
+   [
+    "Cooldown per enemy",
+    "10 - level seconds (9 s, 8 s ... 0 s at level 10+)"
+   ]
+  ],
+  "details": [
+   "The number in the item text is this cooldown in seconds.",
+   "It only triggers on Melee-type damage: the main hit and the [Pickaxe](Pickaxe.md)'s quakes, not the [Hammer](Hammer.md)'s damage area.",
+   "The cooldown belongs to the enemy, so in [multiplayer](Multiplayer.md) it is shared by all players.",
+   "Nothing happens if the enemy has no stacks."
+  ],
+  "interactions": [
+   "Best with melee or gun elemental stacks, e.g. [Prismatic Claws](Prismatic_Claws.md)."
+  ],
+  "notes": [
+   "Probably the doubling also includes the stacks added by the same hit (it runs after the hit is applied)."
+  ],
+  "code": [
+   "0x140c85c60-0x140c85d56: doubling",
+   "0x140d07930: cooldown = 10 - 10 x buff",
+   "0x140d40021-0x140d40036: shown as PrimaryBuff"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_HardLanding": {
+  "summary": "Enemies that take knockback damage may explode for 100 x your melee multiplier in a 25 m area.",
+  "effect": "When an enemy takes knockback damage that you caused (for example it was knocked into a wall or the ground, see [Knockback](Knockback.md)), there is a 15% chance per level (always at level 7+) that it explodes. The explosion is centred on the enemy, has a 25 m radius and deals 100 x your melee damage multiplier as area damage, with 2500 knockback.\n\nIt does not need the knockback to come from melee: any knockback you cause that leads to knockback damage can trigger it.",
+  "stats": [
+   [
+    "Chance",
+    "15% per level, capped at 100% (level 7)"
+   ],
+   [
+    "Explosion damage",
+    "100 x melee damage multiplier (Radial type: 100% within 1 m, falls to 25% at the edge)"
+   ],
+   [
+    "Explosion radius",
+    "25 m (2500 units), grown by [Magnify](Magnify.md) and [AOE Ring](AOE_Ring.md) but not [Big Claws](Big_Claws.md)"
+   ],
+   [
+    "Explosion knockback",
+    "2500 (falls to 50% at the edge)"
+   ]
+  ],
+  "secondary": "The explosion damage: 100 x your melee damage multiplier, (1 + Sharp + Iron + Time) x (1 + Brawler).",
+  "secondary_l1": "100",
+  "details": [
+   "The roll uses no luck.",
+   "The explosion's own knockback can cause more knockback damage, so chains are probably possible."
+  ],
+  "interactions": [
+   "[Knockback Claws](Knockback_Claws.md), the [Baseball Bat](Baseball_Bat.md) and [Heavy Impact](Heavy_Impact.md) all help."
+  ],
+  "notes": [],
+  "code": [
+   "0x140c85160-0x140c852ff: trigger on Knockback-type damage, RollChance(HardLanding), radial damage 100 x mult, radius 2500, knockback 2500",
+   "0x140d40002-0x140d4001c: SecondaryBuff = 100 x melee damage multiplier"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_CrystalClaws": {
+  "summary": "+75% crystals per level from enemies you melee'd in the last 3 seconds.",
+  "effect": "When an enemy dies within 3 s of taking melee damage, its crystal drop multiplier gets +75% per level (added to your other crystal bonuses such as [Bonus Crystals](Bonus_Crystals.md)). See [Crystals](Crystals.md).",
+  "stats": [
+   [
+    "Crystal bonus",
+    "+75% per level"
+   ],
+   [
+    "Window",
+    "3 s after the enemy's last melee hit"
+   ]
+  ],
+  "details": [
+   "The melee hit can come from any player and the killing blow can be anything (a gun shot too); the Crystal Claws level of the player who lands the kill is used.",
+   "Melee hits = Melee-type damage: the main hit and [Pickaxe](Pickaxe.md) quakes, not the [Hammer](Hammer.md)'s damage area."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140c85c11: enemy last melee time",
+   "0x140c85ddc-0x140c85e26: crystal multiplier + buff if < 3 s"
+  ],
+  "confidence": "code"
+ },
+ "DA_MeleeMod_Vampire": {
+  "summary": "Heal when an enemy you melee'd in the last 3 seconds dies.",
+  "effect": "When you get the kill on an enemy that took melee damage in the last 3 s, you heal 5 health per level, times the enemy's size: x1 small, x2 medium, x5 large, x10 elite and boss enemies.",
+  "stats": [
+   [
+    "Heal",
+    "5 x level x size"
+   ],
+   [
+    "Size multiplier",
+    "Easy x1, Medium x2, Hard x5, Elite / Boss x10"
+   ],
+   [
+    "Window",
+    "3 s after the enemy's last melee hit"
+   ]
+  ],
+  "details": [
+   "The killing blow can be anything; only the enemy's last melee hit must be recent. The melee hit can be from any player, but the heal goes to the player who gets the kill (if that player has Vampire).",
+   "Small extra enemies that bosses or others spawn (\"lesser\" enemies) never heal you.",
+   "You must be alive."
+  ],
+  "interactions": [],
+  "notes": [],
+  "code": [
+   "0x140cc4e4c-0x140cc4ef0: Vampire heal",
+   "0x140c82860: melee within 3 s",
+   "0x140cf7780: heal = buff x size"
+  ],
+  "confidence": "code"
+ }
+}
