@@ -4,6 +4,8 @@ A complete guide to **Crab Champions**: every system, item, enemy and number in 
 
 Everything here comes from the game itself. The values were read out of the running game, and the rules were read from the game's code. Nothing is copied from old wikis. See [Game Data Sources](Game_Data_Sources.md) for how, and which game version this covers.
 
+> **Disclaimer:** this wiki was vibecoded (made with AI) and could contain mistakes.
+
 New to the game? Start with [Runs](Runs.md), then [The Crab](Crab.md), [Controls](Controls.md) and [Items](Items.md).
 
 ---
