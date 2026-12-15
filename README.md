@@ -2,7 +2,7 @@
 
 A complete, up-to-date wiki for the game **Crab Champions**, built from the game's own data and code.
 
-> **Disclaimer:** this wiki was vibecoded (made with AI) and could contain mistakes.
+# DISCLAIMER: THIS WIKI WAS COMPLETELY VIBECODED (MADE WITH AI) AND COULD CONTAIN MISTAKES
 
 **Read the wiki: [docs/README.md](docs/README.md)**
 
